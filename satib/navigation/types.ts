@@ -173,6 +173,7 @@ export type AppStackParamList = {
     initialItemId?: string;
   };
   RealtyMap: {
+    categoryId?: string;
     initialSubcategory?: 'all' | 'buy-home' | 'travel' | 'long-rent' | 'commercial' | 'other';
   } | undefined;
   Notifications: undefined;

@@ -16,6 +16,7 @@ jest.mock('@/api/ads', () => ({
   adsApi: {
     searchMap: jest.fn(),
     searchMapPoint: jest.fn(),
+    getAdDetails: jest.fn(),
   },
 }));
 
@@ -93,6 +94,7 @@ const BASE_MARKER: MapMarker = {
 describe('RealtyMap.integration', () => {
   const mockSearchMap = adsApi.searchMap as jest.MockedFunction<typeof adsApi.searchMap>;
   const mockSearchMapPoint = adsApi.searchMapPoint as jest.MockedFunction<typeof adsApi.searchMapPoint>;
+  const mockGetAdDetails = adsApi.getAdDetails as jest.MockedFunction<typeof adsApi.getAdDetails>;
   const mockUseRoute = useRoute as jest.MockedFunction<typeof useRoute>;
   const mockRequestUserGeolocation = requestUserGeolocation as jest.MockedFunction<typeof requestUserGeolocation>;
 
@@ -109,6 +111,35 @@ describe('RealtyMap.integration', () => {
       priceLabel: '120 000',
       categorySlug: 'realty',
       subcategorySlug: 'buy-home',
+      isFavorite: false,
+    });
+    mockGetAdDetails.mockResolvedValue({
+      id: '1',
+      title: 'Listing 1',
+      priceText: '120 000',
+      statusTags: [],
+      locationTitle: 'Ташкент',
+      locationSubtitle: 'Чиланзар',
+      latitude: 41.31,
+      longitude: 69.24,
+      description: '',
+      characteristics: [],
+      seller: {
+        id: 'seller-1',
+        name: 'Seller',
+        ratingText: '',
+        reviewsText: '',
+        lastSeenText: '',
+        replySpeedText: '',
+      },
+      quickQuestions: [],
+      listingMeta: {
+        listingNumber: '1',
+        publishedAt: '',
+        views: 0,
+      },
+      similarItems: [],
+      images: [],
       isFavorite: false,
     });
     mockUseRoute.mockReturnValue({
@@ -156,7 +187,6 @@ describe('RealtyMap.integration', () => {
     });
     expect(mockSearchMap).toHaveBeenCalledWith(
       expect.objectContaining({
-        categorySlug: 'realty',
         subcategorySlug: 'buy-home',
       }),
     );
@@ -168,7 +198,7 @@ describe('RealtyMap.integration', () => {
     fireEvent.press(screen.getByTestId('realty-marker-1'));
 
     await waitFor(() => {
-      expect(mockSearchMapPoint).toHaveBeenCalledWith({ listingId: '1' });
+      expect(mockSearchMapPoint).toHaveBeenCalledWith({ lat: 41.31, lng: 69.24 });
     });
     expect(screen.getByTestId('realty-map-point-card')).toBeTruthy();
 

@@ -240,7 +240,7 @@ describe('HomeSearch.connected', () => {
     });
   });
 
-  it('shows map CTA and opens map picker for real-estate context', () => {
+  it('shows map CTA and opens RealtyMap for real-estate context', () => {
     const homeNav = makeHomeNavigation();
     const { getByTestId } = renderWithProviders(
       <HomeSearchEntryScreen
@@ -261,11 +261,8 @@ describe('HomeSearch.connected', () => {
 
     fireEvent.press(getByTestId('home-search-show-on-map-button'));
 
-    expect(mockAppNavigate).toHaveBeenCalledWith('CategoryFiltersMapPicker', {
-      source: 'webview',
-      initialAddress: 'Ташкент, Мирзо-Улугбек',
-      cityLabel: 'Ташкент',
-      activeFiltersCount: undefined,
+    expect(mockAppNavigate).toHaveBeenCalledWith('RealtyMap', {
+      categoryId: 'cat-real-estate',
     });
   });
 

@@ -57,6 +57,14 @@ function normalizeMapMarkerDto(raw: unknown): MapMarker | null {
     priceObject?.display && typeof priceObject.display === 'object'
       ? pickString(priceObject.display as Record<string, unknown>, 'currency')
       : null;
+  const categoryObject =
+    source.category && typeof source.category === 'object' ? (source.category as Record<string, unknown>) : null;
+  const inferredCategorySlug = (() => {
+    const rawName = pickString(categoryObject ?? {}, 'name');
+    if (!rawName) return null;
+    const normalized = rawName.toLowerCase();
+    return normalized.includes('недвиж') ? 'realty' : null;
+  })();
 
   return {
     listingId,
@@ -65,7 +73,7 @@ function normalizeMapMarkerDto(raw: unknown): MapMarker | null {
     price,
     currency: nestedCurrency ?? pickString(source, 'currency'),
     priceLabel: pickString(source, 'priceLabel'),
-    categorySlug: pickString(source, 'categorySlug', 'category_slug'),
+    categorySlug: pickString(source, 'categorySlug', 'category_slug') ?? inferredCategorySlug,
     subcategorySlug: pickString(source, 'subcategorySlug', 'subcategory_slug'),
     isFavorite: parseFavoriteFlag(source.isFavorite ?? source.is_favorite),
     title: pickString(source, 'title'),

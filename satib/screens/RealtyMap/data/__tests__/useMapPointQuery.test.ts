@@ -31,21 +31,20 @@ describe('useMapPointQuery', () => {
     };
   }
 
-  it('composes query key with trimmed listing id', async () => {
+  it('composes query key from coordinates', async () => {
     mockSearchMapPoint.mockResolvedValueOnce(null);
 
-    renderHook(() => useMapPointQuery({ listingId: '  listing-42  ' }), {
+    renderHook(() => useMapPointQuery({ lat: 41.3123456, lng: 69.2789012 }), {
       wrapper: wrapper(),
     });
 
     await waitFor(() => expect(mockSearchMapPoint).toHaveBeenCalledTimes(1));
-    expect(mockSearchMapPoint).toHaveBeenCalledWith({ listingId: 'listing-42' });
-    expect(queryClient.getQueryData(['map-point', 'listing-42'])).toBeNull();
-    expect(queryClient.getQueryData(['map-point', '  listing-42  '])).toBeUndefined();
+    expect(mockSearchMapPoint).toHaveBeenCalledWith({ lat: 41.3123456, lng: 69.2789012 });
+    expect(queryClient.getQueryData(['map-point', '41.312346:69.278901'])).toBeNull();
   });
 
-  it('does not call adsApi.searchMapPoint when listingId is empty and enabled=false', async () => {
-    const { result } = renderHook(() => useMapPointQuery({ listingId: '   ', enabled: false }), {
+  it('does not call adsApi.searchMapPoint when coordinates are invalid and enabled=false', async () => {
+    const { result } = renderHook(() => useMapPointQuery({ lat: null, lng: null, enabled: false }), {
       wrapper: wrapper(),
     });
 
@@ -54,14 +53,14 @@ describe('useMapPointQuery', () => {
     expect(mockSearchMapPoint).not.toHaveBeenCalled();
   });
 
-  it('calls adsApi.searchMapPoint with listingId when enabled=true', async () => {
+  it('calls adsApi.searchMapPoint with coordinates when enabled=true', async () => {
     mockSearchMapPoint.mockResolvedValueOnce(null);
 
-    renderHook(() => useMapPointQuery({ listingId: 'listing-99', enabled: true }), {
+    renderHook(() => useMapPointQuery({ lat: 41.31, lng: 69.27, enabled: true }), {
       wrapper: wrapper(),
     });
 
     await waitFor(() => expect(mockSearchMapPoint).toHaveBeenCalledTimes(1));
-    expect(mockSearchMapPoint).toHaveBeenCalledWith({ listingId: 'listing-99' });
+    expect(mockSearchMapPoint).toHaveBeenCalledWith({ lat: 41.31, lng: 69.27 });
   });
 });

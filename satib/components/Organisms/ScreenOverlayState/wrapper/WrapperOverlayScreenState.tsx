@@ -1,0 +1,168 @@
+import React from 'react';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
+import { OverlayErrorBoundary } from './OverlayErrorBoundary';
+
+export type ScreenOverlayMode = 'refreshing' | 'initialLoading' | 'error' | 'empty' | 'none';
+
+type RenderSlot = React.ReactNode | (() => React.ReactNode);
+
+type OverlayRenderers = {
+  loading?: RenderSlot;    // сюда можно передать skeleton
+  empty?: RenderSlot;
+  error?: RenderSlot;
+  refreshing?: RenderSlot;
+};
+
+type OverlayTitles = {
+  initialLoading: { title: string; subtitle: string };
+  error: { title: string; subtitle: string };
+  empty: { title: string; subtitle: string };
+};
+
+type WrapperOverlayScreenStateProps = {
+  children: React.ReactNode;
+  mode: ScreenOverlayMode;
+  title: OverlayTitles;
+  customStyles?: ViewStyle;
+  renderers?: OverlayRenderers;
+  pointerEventsMode?: 'auto' | 'none';
+  withErrorBoundary?: boolean;
+  boundaryFallback?: React.ReactNode;
+  onBoundaryError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+};
+
+function resolveSlot(slot?: RenderSlot): React.ReactNode | null {
+  if (!slot) return null;
+  return typeof slot === 'function' ? slot() : slot;
+}
+
+function AnimatedOverlay({
+  children,
+  component,
+  customStyles,
+  pointerEventsMode = 'auto',
+}: {
+  children: React.ReactNode;
+  component: React.ReactNode;
+  customStyles?: ViewStyle;
+  pointerEventsMode?: 'auto' | 'none';
+}) {
+  return (
+    <Animated.View
+      entering={FadeIn.duration(320)}
+      exiting={FadeOut.duration(320)}
+      pointerEvents={pointerEventsMode}
+      style={[styles.root, customStyles]}
+    >
+      {children}
+      <View style={styles.overlay}>{component}</View>
+    </Animated.View>
+  );
+}
+
+export function WrapperOverlayScreenState({
+  children,
+  mode,
+  title,
+  customStyles,
+  renderers,
+  pointerEventsMode = 'auto',
+  withErrorBoundary = true,
+  boundaryFallback,
+  onBoundaryError,
+}: WrapperOverlayScreenStateProps) {
+  const safeChildren = withErrorBoundary ? (
+    <OverlayErrorBoundary fallback={boundaryFallback} onError={onBoundaryError}>
+      {children}
+    </OverlayErrorBoundary>
+  ) : (
+    children
+  );
+
+  if (mode === 'none') return <>{safeChildren}</>;
+
+  if (mode === 'refreshing') {
+    const refreshingNode = resolveSlot(renderers?.refreshing) ?? <HomeRefreshOverlay />;
+    return (
+      <AnimatedOverlay
+        children={safeChildren}
+        customStyles={customStyles}
+        component={refreshingNode}
+        pointerEventsMode='none'
+      />
+    );
+  }
+
+  if (mode === 'initialLoading') {
+    const loadingNode = resolveSlot(renderers?.loading) ?? (
+      <AppStateSurface
+        status='loading'
+        title={title.initialLoading.title}
+        subtitle={title.initialLoading.subtitle}
+        testID='screen-overlay-initial-loading'
+      />
+    );
+
+    return (
+      <AnimatedOverlay
+        children={safeChildren}
+        customStyles={customStyles}
+        component={loadingNode}
+        pointerEventsMode={pointerEventsMode}
+      />
+    );
+  }
+
+  if (mode === 'error') {
+    const errorNode = resolveSlot(renderers?.error) ?? (
+      <AppStateSurface
+        status='error'
+        title={title.error.title}
+        subtitle={title.error.subtitle}
+        testID='screen-overlay-error'
+      />
+    );
+
+    return (
+      <AnimatedOverlay
+        children={safeChildren}
+        customStyles={customStyles}
+        component={errorNode}
+        pointerEventsMode={pointerEventsMode}
+      />
+    );
+  }
+
+  // empty
+  const emptyNode = resolveSlot(renderers?.empty) ?? (
+    <AppStateSurface
+      status='empty'
+      title={title.empty.title}
+      subtitle={title.empty.subtitle}
+      testID='screen-overlay-empty'
+    />
+  );
+
+  return (
+    <AnimatedOverlay
+      children={safeChildren}
+      customStyles={customStyles}
+      component={emptyNode}
+      pointerEventsMode={pointerEventsMode}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    position: 'relative',
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1,
+  },
+});

@@ -16,8 +16,6 @@ export type HomeSearchCopy = {
 export type HomeSearchViewProps = {
   headerCopy: HomeSearchHeaderCopy;
   copy: HomeSearchCopy;
-  /** Строка активных фильтров (категория, регион, цена) под панелью сортировки. */
-  filterSummaryLine?: string | null;
   filterSummaryTags?: { id: string; label: string }[];
   query: string;
   onChangeQuery: (value: string) => void;

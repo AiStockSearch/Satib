@@ -30,7 +30,6 @@ import { uiLogInfo } from '@/core/logger/uiLog';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
 import { mapHomeSearchSortIdToPublicSort } from './data/mapHomeSearchSortIdToPublicSort';
-import { marketToSearchDisplayCurrency } from './data/marketToSearchDisplayCurrency';
 import { initialHomeSearchUiReducerState, reduceHomeSearchUi } from './flow/homeSearchUi.reducer';
 import { HomeSearchView } from './HomeSearch.screen';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
@@ -230,11 +229,6 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     () => mapHomeSearchSortIdToPublicSort(selectedSortId),
     [selectedSortId]
   );
-  const displayCurrency = React.useMemo(
-    () => marketToSearchDisplayCurrency(market),
-    [market]
-  );
-
   const adsQuery = useHomeSearchAdsData({
     query: submittedQuery,
     sortId: selectedSortId,
@@ -542,30 +536,10 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     [filterSummaryTags, initialCategoryLabel, searchCategoryId]
   );
   const onPressShowOnMap = React.useCallback(() => {
-    appNavigation.navigate(APP_ROUTER.DetailsMap, {
-      source: 'search',
-      query: {
-        query: submittedQuery || undefined,
-        sortBy: backendSortBy ?? 'views:desc',
-        categoryId: searchCategoryId || undefined,
-        region: searchRegion || undefined,
-        minPrice: searchMinPrice ?? undefined,
-        maxPrice: searchMaxPrice ?? undefined,
-        dynamicAttributes: searchDynamicAttributes as Record<string, string | number | boolean>,
-        displayCurrency,
-      },
+    appNavigation.navigate(APP_ROUTER.RealtyMap, {
+      categoryId: 'cat-real-estate',
     });
-  }, [
-    appNavigation,
-    backendSortBy,
-    displayCurrency,
-    searchCategoryId,
-    searchDynamicAttributes,
-    searchMaxPrice,
-    searchMinPrice,
-    searchRegion,
-    submittedQuery,
-  ]);
+  }, [appNavigation]);
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
   const canLoadMore = Boolean(adsQuery.hasNextPage) && !hideLoadMoreByResponse;
   const handleLoadMore = React.useCallback(async () => {
@@ -602,7 +576,6 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
           sortButtonLabel: i18n._(t`Сортировать`),
           filtersButtonLabel: i18n._(t`Фильтры`),
         }}
-        filterSummaryLine={filterSummaryLine || null}
         filterSummaryTags={filterSummaryTags}
         query={queryDraft ?? ''}
         onChangeQuery={(value) => dispatchSearchUi({ type: 'SET_QUERY_DRAFT', draft: value })}

@@ -95,12 +95,15 @@ export type SearchMapParams = {
   ne_lng: number;
   sw_lat: number;
   sw_lng: number;
-  categorySlug: 'realty';
+  categoryId?: string;
   subcategorySlug?: string;
 };
 
 export type SearchMapPointParams = {
-  listingId: string;
+  lat: number;
+  lng: number;
+  categoryId?: string;
+  subcategorySlug?: string;
 };
 
 export type MapMarkerDto = {

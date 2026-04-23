@@ -8,7 +8,8 @@ import { realtyMapQueryKeys } from './realtyMapQueryKeys';
 
 type UseMapMarkersQueryParams = {
   bbox: BoundingBox;
-  subcategory: string;
+  categoryId?: string;
+  subcategory?: string;
   zoomBucket?: number;
   enabled?: boolean;
 };
@@ -18,19 +19,21 @@ const MARKERS_GC_TIME_MS = 10 * 60_000;
 
 export function useMapMarkersQuery({
   bbox,
+  categoryId,
   subcategory,
   zoomBucket = 0,
   enabled = true,
 }: UseMapMarkersQueryParams) {
   const bboxKey = serializeBoundingBox(bbox);
-  const normalizedSubcategory = subcategory.trim();
+  const normalizedCategoryId = (categoryId ?? '').trim();
+  const normalizedSubcategory = (subcategory ?? '').trim();
 
   return useQuery({
-    queryKey: realtyMapQueryKeys.markers(bboxKey, normalizedSubcategory, zoomBucket),
+    queryKey: realtyMapQueryKeys.markers(bboxKey, normalizedCategoryId, normalizedSubcategory, zoomBucket),
     queryFn: () =>
       adsApi.searchMap({
         ...bbox,
-        categorySlug: 'realty',
+        categoryId: normalizedCategoryId.length > 0 ? normalizedCategoryId : undefined,
         subcategorySlug: normalizedSubcategory.length > 0 ? normalizedSubcategory : undefined,
       }),
     enabled,

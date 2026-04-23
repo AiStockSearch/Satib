@@ -52,16 +52,11 @@ describe('adsApi map endpoints', () => {
       ne_lng: 69.4,
       sw_lat: 41.2,
       sw_lng: 69.2,
-      categorySlug: 'realty',
     });
 
     expect(mockPublicGet).toHaveBeenCalledWith('/ads/search/map', {
       params: {
-        ne_lat: 41.4,
-        ne_lng: 69.4,
-        sw_lat: 41.2,
-        sw_lng: 69.2,
-        categorySlug: 'realty',
+        bbox: '69.2,41.2,69.4,41.4',
       },
     });
     expect(result).toEqual([
@@ -93,7 +88,6 @@ describe('adsApi map endpoints', () => {
       ne_lng: 69.5,
       sw_lat: 41.2,
       sw_lng: 69.1,
-      categorySlug: 'realty',
     });
 
     expect(result).toEqual([
@@ -121,10 +115,10 @@ describe('adsApi map endpoints', () => {
     } as never);
     const api = createAdsApi();
 
-    const result = await api.searchMapPoint({ listingId: 'listing-1' });
+    const result = await api.searchMapPoint({ lat: 41.31, lng: 69.27 });
 
     expect(mockPublicGet).toHaveBeenCalledWith('/ads/search/map/point', {
-      params: { id: 'listing-1' },
+      params: { lat: 41.31, lng: 69.27 },
     });
     expect(result).toEqual(
       expect.objectContaining({
@@ -139,10 +133,10 @@ describe('adsApi map endpoints', () => {
     );
   });
 
-  it('returns null and skips request for empty listingId in searchMapPoint', async () => {
+  it('returns null and skips request for invalid coordinates in searchMapPoint', async () => {
     const api = createAdsApi();
 
-    const result = await api.searchMapPoint({ listingId: '   ' });
+    const result = await api.searchMapPoint({ lat: Number.NaN, lng: 69.27 });
 
     expect(result).toBeNull();
     expect(mockPublicGet).not.toHaveBeenCalled();

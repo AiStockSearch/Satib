@@ -99,6 +99,7 @@ export const ListingImageGalleryModal = memo(function ListingImageGalleryModal({
         image: {
           width: '100%',
           height: '100%',
+          resizeMode: 'contain',
         },
         pager: {
           position: 'absolute',
@@ -206,7 +207,7 @@ export const ListingImageGalleryModal = memo(function ListingImageGalleryModal({
             <View style={styles.slide}>
               <GestureDetector gesture={composed}>
                 <Animated.View style={[styles.imageContainer, imageAnimatedStyle]}>
-                  <AppImage source={{ uri: item }} containerStyle={styles.imageContainer} imageStyle={styles.image} />
+                  <AppImage source={{ uri: item }}  containerStyle={styles.imageContainer} imageStyle={styles.image} />
                 </Animated.View>
               </GestureDetector>
             </View>

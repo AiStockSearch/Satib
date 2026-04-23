@@ -555,31 +555,60 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
 
   async function searchMap(params: SearchMapParams): Promise<MapMarker[]> {
     const query: Record<string, number | string> = {
-      ne_lat: params.ne_lat,
-      ne_lng: params.ne_lng,
-      sw_lat: params.sw_lat,
-      sw_lng: params.sw_lng,
-      categorySlug: params.categorySlug,
+      bbox: `${params.sw_lng},${params.sw_lat},${params.ne_lng},${params.ne_lat}`,
     };
+    if (params.categoryId != null && params.categoryId.trim().length > 0) {
+      query.categoryId = params.categoryId.trim();
+    }
     if (params.subcategorySlug != null && params.subcategorySlug.trim().length > 0) {
-      query.subcategorySlug = params.subcategorySlug.trim();
+      query.af = params.subcategorySlug.trim();
     }
     if (shouldLog) logger.info('ads.searchMap.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getSearchMapAdsPath(), { params: query });
     if (shouldLog) {
       logger.info('ads.searchMap.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data) }));
     }
-    return normalizeMapMarkersResponse(resp.data);
+    const normalized = normalizeMapMarkersResponse(resp.data);
+    if (__DEV__) {
+      const rawList = Array.isArray((resp.data as any)?.items)
+        ? (resp.data as any).items
+        : Array.isArray((resp.data as any)?.data)
+          ? (resp.data as any).data
+          : [];
+      const rawCount = rawList.length;
+      const withoutCoordinates = rawList.filter((item: any) => {
+        const lat = Number(item?.lat ?? item?.latitude ?? NaN);
+        const lng = Number(item?.lng ?? item?.longitude ?? NaN);
+        return !Number.isFinite(lat) || !Number.isFinite(lng);
+      }).length;
+      logger.info(
+        'ads.searchMap.counts',
+        redactFields({
+          rawCount,
+          normalizedCount: normalized.length,
+          droppedWithoutCoordinates: withoutCoordinates,
+        }),
+      );
+    }
+    return normalized;
   }
 
   async function searchMapPoint(params: SearchMapPointParams): Promise<MapPoint | null> {
-    const listingId = String(params.listingId ?? '').trim();
-    if (!listingId) return null;
-    if (shouldLog) logger.info('ads.searchMapPoint.request', redactFields({ listingId }));
+    const lat = Number(params.lat);
+    const lng = Number(params.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    const query: Record<string, number | string> = { lat, lng };
+    if (params.categoryId != null && params.categoryId.trim().length > 0) {
+      query.categoryId = params.categoryId.trim();
+    }
+    if (params.subcategorySlug != null && params.subcategorySlug.trim().length > 0) {
+      query.af = params.subcategorySlug.trim();
+    }
+    if (shouldLog) logger.info('ads.searchMapPoint.request', redactFields({ lat, lng }));
     const resp = await publicHttp.get(getSearchMapPointAdsPath(), {
-      params: { id: listingId },
+      params: query,
     });
-    if (shouldLog) logger.info('ads.searchMapPoint.response', redactFields({ status: resp.status, listingId }));
+    if (shouldLog) logger.info('ads.searchMapPoint.response', redactFields({ status: resp.status, lat, lng }));
     return normalizeMapPointResponse(resp.data);
   }
 

@@ -1,12 +1,10 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo } from 'react';
 import { StyleSheet } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
-import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
-import type { AppRestyleTheme } from '@/theme';
+import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import { colors as colorsConstants } from '@/constants/Colors';
 
 export type ScreenOverlayCopy = {
@@ -41,6 +39,15 @@ export type ScreenOverlayStateProps = {
   children: React.ReactNode;
 };
 
+
+const styles = StyleSheet.create({
+  wrap: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+})
+
 export const ScreenOverlayState = memo(function ScreenOverlayState({
   mode,
   copy,
@@ -50,17 +57,6 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
 }: ScreenOverlayStateProps) {
   const overlayCanvasBg = overlayBackgroundColor ?? colorsConstants.mainColor.background;
 
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        wrap: {
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-        },
-      }),
-    [],
-  );
 
   if (mode === 'none') return (<>{children}</>);
 
@@ -139,11 +135,11 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
             retryAction={
               onRetry
                 ? {
-                    label: copy.errorActionLabel ?? copy.emptyActionLabel ?? 'Обновить',
-                    onPress: onRetry,
-                    testID: copy.errorActionTestID ?? copy.emptyActionTestID,
-                    variant: copy.errorActionVariant ?? copy.emptyActionVariant,
-                  }
+                  label: copy.errorActionLabel ?? copy.emptyActionLabel ?? 'Обновить',
+                  onPress: onRetry,
+                  testID: copy.errorActionTestID ?? copy.emptyActionTestID,
+                  variant: copy.errorActionVariant ?? copy.emptyActionVariant,
+                }
                 : undefined
             }
             illustration={
@@ -176,11 +172,11 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
           retryAction={
             onRetry
               ? {
-                  label: copy.emptyActionLabel ?? 'Обновить',
-                  onPress: onRetry,
-                  testID: copy.emptyActionTestID,
-                  variant: copy.emptyActionVariant,
-                }
+                label: copy.emptyActionLabel ?? 'Обновить',
+                onPress: onRetry,
+                testID: copy.emptyActionTestID,
+                variant: copy.emptyActionVariant,
+              }
               : undefined
           }
           illustration={

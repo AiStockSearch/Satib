@@ -15,7 +15,10 @@ export function filterRealtyMarkers<T extends MarkerLike>(
   markers: readonly T[],
   subcategory: RealtySubcategoryFilter,
 ): T[] {
-  const realtyOnly = markers.filter((marker) => marker.categorySlug === 'realty');
+  const hasExplicitCategory = markers.some((marker) => marker.categorySlug != null && marker.categorySlug.length > 0);
+  const realtyOnly = hasExplicitCategory
+    ? markers.filter((marker) => marker.categorySlug === 'realty')
+    : [...markers];
   if (subcategory === 'all') {
     return [...realtyOnly];
   }

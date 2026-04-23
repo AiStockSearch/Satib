@@ -1,17 +1,23 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute } from '@react-navigation/native';
+import { useQuery } from '@tanstack/react-query';
 import type { Region } from 'react-native-maps';
 
-import type { MapMarker } from '@/api/ads/ads.types';
+import { adsApi, favoritesApi } from '@/api/ads';
+import type { AdListItemDto, MapMarker, MapPoint } from '@/api/ads/ads.types';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useMapMarkersQuery } from '@/screens/RealtyMap/data/useMapMarkersQuery';
 import { useMapPointQuery } from '@/screens/RealtyMap/data/useMapPointQuery';
+import { realtyMapQueryKeys } from '@/screens/RealtyMap/data/realtyMapQueryKeys';
 import { mergeMarkersByListingId } from '@/screens/RealtyMap/domain/mergeMarkersByListingId';
-import { filterRealtyMarkers, type RealtySubcategoryFilter } from '@/screens/RealtyMap/domain/realtyCategoryFilter';
+import type { RealtySubcategoryFilter } from '@/screens/RealtyMap/domain/realtyCategoryFilter';
 import { useRealtyMapController } from '@/screens/RealtyMap/hooks/useRealtyMapController';
 import { MIN_CAMERA_ZOOM } from '@/screens/RealtyMap/RealtyMap.types';
+import { useDetailsMapCard } from '@/screens/DetailsMap/hooks/useDetailsMapCard';
+import { uiLogInfo, uiLogWarn } from '@/core/logger';
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
+import type { RealtyMapCanvasHandle } from './components/RealtyMapCanvas/RealtyMapCanvas';
 import { RealtyMapScreen } from './RealtyMap.screen';
 
 const DEFAULT_INITIAL_REGION: Region = {
@@ -20,15 +26,42 @@ const DEFAULT_INITIAL_REGION: Region = {
   latitudeDelta: 0.08,
   longitudeDelta: 0.08,
 };
+const ZOOM_STEP_RATIO = 0.7;
+const MIN_REGION_DELTA = 0.0005;
+const MAX_REGION_DELTA = 120;
+const REALTY_CATEGORY_ID = 'cat-real-estate';
+const CATEGORY_PRELOAD_LIMIT = 200;
+
+function mapAdListItemToMapMarker(item: AdListItemDto): MapMarker | null {
+  const lat = Number(item.latitude ?? item.locationSnapshot?.latitude ?? NaN);
+  const lng = Number(item.longitude ?? item.locationSnapshot?.longitude ?? NaN);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return null;
+  }
+  return {
+    listingId: item.id,
+    latitude: lat,
+    longitude: lng,
+    price: typeof item.price === 'number' && Number.isFinite(item.price) ? item.price : null,
+    currency: item.currency ?? null,
+    priceLabel: null,
+    categorySlug: null,
+    subcategorySlug: null,
+    isFavorite: false,
+    title: item.title ?? null,
+  };
+}
 
 export const RealtyMapConnected = memo(function RealtyMapConnected() {
   const route = useRoute();
   const params = route.params as HomeStackParamList['RealtyMap'] | undefined;
   const selectedSubcategory: RealtySubcategoryFilter = params?.initialSubcategory ?? 'all';
-  const mapRef = useRef<any>(null);
+  const selectedCategoryId = (params?.categoryId ?? REALTY_CATEGORY_ID).trim() || REALTY_CATEGORY_ID;
+  const canvasRef = useRef<RealtyMapCanvasHandle | null>(null);
   const mergedMarkersRef = useRef<MapMarker[]>([]);
   const [initialRegion, setInitialRegion] = useState<Region>(DEFAULT_INITIAL_REGION);
   const [pointPrefetchMarker, setPointPrefetchMarker] = useState<MapMarker | null>(null);
+  const [favoriteOverrides, setFavoriteOverrides] = useState<Record<string, boolean>>({});
 
   const resolveAndSetInitialRegion = useCallback(async () => {
     const geo = await requestUserGeolocation();
@@ -46,44 +79,100 @@ export const RealtyMapConnected = memo(function RealtyMapConnected() {
     void resolveAndSetInitialRegion();
   }, [resolveAndSetInitialRegion]);
 
-  const adjustZoom = useCallback(async (delta: number) => {
-    if (!mapRef.current?.getCamera || !mapRef.current?.animateCamera) {
+  const adjustZoom = useCallback((delta: number) => {
+    if (!canvasRef.current) {
       return;
     }
-    const camera = await mapRef.current.getCamera();
-    const currentZoom = typeof camera?.zoom === 'number' ? camera.zoom : MIN_CAMERA_ZOOM;
-    const nextZoom = Math.max(MIN_CAMERA_ZOOM, currentZoom + delta);
-    mapRef.current.animateCamera({ ...camera, zoom: nextZoom }, { duration: 180 });
-  }, []);
+    const currentRegion = canvasRef.current.getCurrentRegion() ?? initialRegion;
+    const isZoomIn = delta > 0;
+    const ratio = isZoomIn ? ZOOM_STEP_RATIO : 1 / ZOOM_STEP_RATIO;
+    const nextLatitudeDelta = Math.max(
+      MIN_REGION_DELTA,
+      Math.min(MAX_REGION_DELTA, currentRegion.latitudeDelta * ratio),
+    );
+    const nextLongitudeDelta = Math.max(
+      MIN_REGION_DELTA,
+      Math.min(MAX_REGION_DELTA, currentRegion.longitudeDelta * ratio),
+    );
+
+    canvasRef.current.animateToRegion(
+      {
+        ...currentRegion,
+        latitudeDelta: nextLatitudeDelta,
+        longitudeDelta: nextLongitudeDelta,
+      },
+      180,
+    );
+  }, [initialRegion]);
 
   const controller = useRealtyMapController({
     actions: {
       onMyLocation: () => {
-        mapRef.current?.animateToRegion?.(initialRegion, 220);
+        canvasRef.current?.animateToRegion(initialRegion, 220);
       },
       onZoomIn: () => {
-        void adjustZoom(1);
+        adjustZoom(1);
       },
       onZoomOut: () => {
-        void adjustZoom(-1);
+        adjustZoom(-1);
       },
     },
   });
 
   const markersQuery = useMapMarkersQuery({
     bbox: controller.debouncedBbox ?? { ne_lat: 0, ne_lng: 0, sw_lat: 0, sw_lng: 0 },
-    subcategory: selectedSubcategory === 'all' ? '' : selectedSubcategory,
+    categoryId: selectedCategoryId,
+    subcategory: selectedSubcategory === 'all' ? undefined : selectedSubcategory,
     zoomBucket: MIN_CAMERA_ZOOM,
     enabled: controller.mapReady && Boolean(controller.debouncedBbox),
   });
+  const initialCategoryQuery = useQuery({
+    queryKey: realtyMapQueryKeys.categoryInitial(selectedCategoryId),
+    queryFn: async () => {
+      const response = await adsApi.searchAds({
+        categoryId: selectedCategoryId,
+        limit: CATEGORY_PRELOAD_LIMIT,
+      });
+      return response.data.map(mapAdListItemToMapMarker).filter((item): item is MapMarker => item != null);
+    },
+    enabled: selectedCategoryId.length > 0,
+    staleTime: 60_000,
+    gcTime: 10 * 60_000,
+  });
 
   const markerDataset = useMemo(() => {
-    const incoming = markersQuery.data ?? [];
-    const realtyOnly = filterRealtyMarkers(incoming, selectedSubcategory);
-    const merged = mergeMarkersByListingId(mergedMarkersRef.current, realtyOnly);
-    mergedMarkersRef.current = merged;
-    return merged;
-  }, [markersQuery.data, selectedSubcategory]);
+    const incoming =
+      markersQuery.data ??
+      (controller.mapReady ? [] : initialCategoryQuery.data ?? []);
+    const merged = mergeMarkersByListingId(mergedMarkersRef.current, incoming);
+    const withFavoriteOverrides = merged.map((marker) => {
+      const override = favoriteOverrides[marker.listingId];
+      return typeof override === 'boolean' ? { ...marker, isFavorite: override } : marker;
+    });
+    mergedMarkersRef.current = withFavoriteOverrides;
+    return withFavoriteOverrides;
+  }, [controller.mapReady, favoriteOverrides, initialCategoryQuery.data, markersQuery.data]);
+
+  useEffect(() => {
+    if (!__DEV__) return;
+    uiLogInfo('realty_map.dataset.counts', {
+      mapReady: controller.mapReady,
+      hasDebouncedBbox: Boolean(controller.debouncedBbox),
+      rawFromQuery: markersQuery.data?.length ?? 0,
+      rawFromCategoryInit: initialCategoryQuery.data?.length ?? 0,
+      mergedForRender: markerDataset.length,
+      categoryId: selectedCategoryId,
+      selectedSubcategory,
+    });
+  }, [
+    controller.debouncedBbox,
+    controller.mapReady,
+    initialCategoryQuery.data?.length,
+    markerDataset.length,
+    markersQuery.data?.length,
+    selectedCategoryId,
+    selectedSubcategory,
+  ]);
 
   const selectedListingId = controller.selectedListingId;
 
@@ -96,20 +185,85 @@ export const RealtyMapConnected = memo(function RealtyMapConnected() {
     setPointPrefetchMarker(match);
   }, [markerDataset, selectedListingId]);
 
+  const selectedMarker = useMemo(
+    () => markerDataset.find((marker) => marker.listingId === selectedListingId) ?? null,
+    [markerDataset, selectedListingId],
+  );
+
   const pointQuery = useMapPointQuery({
-    listingId: selectedListingId ?? '',
+    lat: selectedMarker?.latitude ?? null,
+    lng: selectedMarker?.longitude ?? null,
     enabled: Boolean(selectedListingId),
   });
+  const detailsCardQuery = useDetailsMapCard(selectedListingId);
+  const onToggleFavorite = useCallback(async (listingId: string, nextIsFavorite: boolean) => {
+    const safeListingId = listingId.trim();
+    if (!safeListingId) {
+      return false;
+    }
+    setFavoriteOverrides((prev) => ({ ...prev, [safeListingId]: nextIsFavorite }));
+    try {
+      if (nextIsFavorite) {
+        await favoritesApi.add(safeListingId);
+      } else {
+        await favoritesApi.remove(safeListingId);
+      }
+      return true;
+    } catch (error) {
+      setFavoriteOverrides((prev) => ({ ...prev, [safeListingId]: !nextIsFavorite }));
+      uiLogWarn('realty_map.favorite.toggle_failed', {
+        listingId: safeListingId,
+        nextIsFavorite,
+        errorMessage: error instanceof Error ? error.message : 'unknown',
+      });
+      return false;
+    }
+  }, []);
+
+  const selectedPointWithFavorite = useMemo((): MapPoint | MapMarker | null => {
+    const base = pointQuery.data ?? pointPrefetchMarker;
+    if (!base || !selectedListingId) {
+      return base ?? null;
+    }
+    const override = favoriteOverrides[selectedListingId];
+    if (typeof override !== 'boolean') {
+      return base;
+    }
+    return { ...base, isFavorite: override };
+  }, [favoriteOverrides, pointPrefetchMarker, pointQuery.data, selectedListingId]);
+
+  const selectedCardWithFavorite = useMemo(() => {
+    const card = detailsCardQuery.card ?? null;
+    if (!card || !selectedListingId) {
+      return card;
+    }
+    const override = favoriteOverrides[selectedListingId];
+    if (typeof override !== 'boolean') {
+      return card;
+    }
+    return { ...card, isFavorite: override };
+  }, [detailsCardQuery.card, favoriteOverrides, selectedListingId]);
 
   const runtimeController = useMemo(
     () => ({
       ...controller,
       markerDataset,
-      selectedPoint: pointQuery.data ?? pointPrefetchMarker,
-      isPointLoading: pointQuery.isLoading || pointQuery.isFetching,
+      selectedPoint: selectedPointWithFavorite,
+      selectedCard: selectedCardWithFavorite,
+      onToggleFavorite,
+      isPointLoading: pointQuery.isLoading || pointQuery.isFetching || detailsCardQuery.isLoading,
     }),
-    [controller, markerDataset, pointPrefetchMarker, pointQuery.data, pointQuery.isFetching, pointQuery.isLoading],
+    [
+      controller,
+      detailsCardQuery.isLoading,
+      markerDataset,
+      onToggleFavorite,
+      pointQuery.isFetching,
+      pointQuery.isLoading,
+      selectedCardWithFavorite,
+      selectedPointWithFavorite,
+    ],
   );
 
-  return <RealtyMapScreen controller={runtimeController} mapRef={mapRef} initialRegion={initialRegion} />;
+  return <RealtyMapScreen controller={runtimeController} canvasRef={canvasRef} initialRegion={initialRegion} />;
 });

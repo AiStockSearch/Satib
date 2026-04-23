@@ -43,7 +43,7 @@ describe('useMapMarkersQuery', () => {
     await waitFor(() => expect(mockSearchMap).toHaveBeenCalledTimes(1));
 
     expect(
-      queryClient.getQueryState(realtyMapQueryKeys.markers(serializeBoundingBox(bbox), 'buy-home', 12)),
+      queryClient.getQueryState(realtyMapQueryKeys.markers(serializeBoundingBox(bbox), '', 'buy-home', 12)),
     ).toBeDefined();
   });
 
@@ -63,7 +63,7 @@ describe('useMapMarkersQuery', () => {
     });
   });
 
-  it('calls adsApi.searchMap with realty category and trimmed subcategory', async () => {
+  it('calls adsApi.searchMap with trimmed subcategory', async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     });
@@ -77,8 +77,25 @@ describe('useMapMarkersQuery', () => {
     await waitFor(() => expect(mockSearchMap).toHaveBeenCalledTimes(1));
     expect(mockSearchMap).toHaveBeenCalledWith({
       ...bbox,
-      categorySlug: 'realty',
       subcategorySlug: 'buy-home',
+    });
+  });
+
+  it('handles undefined subcategory without crash', async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const wrapper = createWrapper(queryClient);
+    const bbox = { ne_lat: 41.4, ne_lng: 69.4, sw_lat: 41.2, sw_lng: 69.2 };
+
+    mockSearchMap.mockResolvedValueOnce([]);
+
+    renderHook(() => useMapMarkersQuery({ bbox, subcategory: undefined, enabled: true }), { wrapper });
+
+    await waitFor(() => expect(mockSearchMap).toHaveBeenCalledTimes(1));
+    expect(mockSearchMap).toHaveBeenCalledWith({
+      ...bbox,
+      subcategorySlug: undefined,
     });
   });
 });

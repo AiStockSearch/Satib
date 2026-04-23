@@ -397,14 +397,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       void Linking.canOpenURL(dialUrl)
         .then((supported) => {
           if (!supported) {
-            // Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
             return;
           }
           return Linking.openURL(dialUrl);
         })
       return;
     }
-    // Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
   }, [hooksCopy.sellerProfileStubMessage, hooksCopy.sellerProfileStubTitle]);
 
   const onShowAlert = useCallback((title: string, message: string) => {

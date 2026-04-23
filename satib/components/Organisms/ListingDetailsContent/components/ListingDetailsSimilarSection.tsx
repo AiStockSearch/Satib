@@ -1,15 +1,15 @@
-import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
-import { SymbolView } from 'expo-symbols';
-import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
+import { useTheme } from '@shopify/restyle';
+import { SymbolView } from 'expo-symbols';
+import { memo, useMemo } from 'react';
+import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { colors as colorsConstants } from '@/constants/Colors';
 import type { SimilarListingModel } from '../ListingDetailsContent.types';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
@@ -90,10 +90,10 @@ const SimilarCard = memo(function SimilarCard({
   const content = (
     <>
       {imageBlock}
-      <Typography variant='body' weight='bold' style={sx.similarPrice}>
+      <Typography weight='regular' style={sx.similarPrice}>
         {item.priceText}
       </Typography>
-      <Typography variant='body' weight='medium' numberOfLines={2} style={sx.similarTitle}>
+      <Typography weight='regular' numberOfLines={2} style={sx.similarTitle}>
         {item.title}
       </Typography>
       <Typography variant='caption' style={sx.similarLocation} numberOfLines={1}>
@@ -181,12 +181,18 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
           height: vs(128),
           backgroundColor: colorsConstants.footerLink.background,
         },
-        similarPrice: { marginTop: vs(8), 
-          lineHeight: vs(16),
-          fontSize: s(16) },
-        similarTitle: { marginTop: vs(4),
-          lineHeight: vs(20),
-            fontSize: 20 },
+        similarPrice: {
+          marginTop: vs(8),
+          lineHeight: vs(12),
+          fontSize: s(14),
+          color: colorsConstants.mainColor.text,
+        },
+        similarTitle: {
+          marginTop: vs(4),
+          lineHeight: vs(14),
+          fontSize: s(16),
+          color: colorsConstants.mainColor.text,
+        },
         similarLocation: {
           marginTop: vs(4),
           lineHeight: vs(12),

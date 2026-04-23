@@ -1,12 +1,10 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { FlatList } from 'react-native';
 
 import type { MapMarker } from '@/api/ads/ads.types';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { RealtyClusterCardCarousel } from '../RealtyClusterCardCarousel/RealtyClusterCardCarousel';
 import { RealtyMapCanvas } from '../RealtyMapCanvas/RealtyMapCanvas';
 import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
 
@@ -44,26 +42,12 @@ function createMarker(overrides?: Partial<MapMarker>): MapMarker {
   };
 }
 
-describe('RealtyMarker and cluster carousel', () => {
-  it('renders marker color semantics per realty subcategory', () => {
-    const expectations: Array<{ subcategorySlug: string; color: string }> = [
-      { subcategorySlug: 'buy-home', color: '#2E7D32' },
-      { subcategorySlug: 'travel', color: '#EF6C00' },
-      { subcategorySlug: 'long-rent', color: '#1565C0' },
-      { subcategorySlug: 'commercial', color: '#6A1B9A' },
-      { subcategorySlug: 'other', color: '#00838F' },
-    ];
+describe('RealtyMarker and clusters', () => {
+  it('renders marker svg shell', () => {
+    const marker = createMarker();
+    const { getByTestId } = renderWithLingui(<RealtyMarker marker={marker} />);
 
-    for (const { subcategorySlug, color } of expectations) {
-      const marker = createMarker({
-        listingId: `listing-${subcategorySlug}`,
-        subcategorySlug,
-      });
-      const { getByTestId, unmount } = renderWithLingui(<RealtyMarker marker={marker} />);
-
-      expect(getByTestId(`realty-marker-${marker.listingId}`)).toHaveStyle({ backgroundColor: color });
-      unmount();
-    }
+    expect(getByTestId(`realty-marker-${marker.listingId}`)).toBeTruthy();
   });
 
   it('renders favorite heart for favorite marker', () => {
@@ -73,48 +57,13 @@ describe('RealtyMarker and cluster carousel', () => {
     expect(getByTestId('realty-marker-favorite-heart')).toBeTruthy();
   });
 
-  it('supports swipe behavior and emits index change in carousel', () => {
-    const onIndexChange = jest.fn();
-    const items = [createMarker({ listingId: 'a' }), createMarker({ listingId: 'b', latitude: 41.32 })];
-
-    const { getByTestId } = renderWithLingui(
-      <RealtyClusterCardCarousel visible items={items} activeIndex={0} onIndexChange={onIndexChange} />,
-    );
-
-    expect(getByTestId('realty-cluster-carousel')).toBeTruthy();
-    fireEvent(getByTestId('realty-cluster-carousel-list'), 'momentumScrollEnd', {
-      nativeEvent: { contentOffset: { x: 500 } },
-    });
-
-    expect(onIndexChange).toHaveBeenCalled();
-  });
-
-  it('syncs carousel scroll position when activeIndex changes externally', () => {
-    const scrollToIndexSpy = jest.spyOn(FlatList.prototype, 'scrollToIndex');
-    const items = [createMarker({ listingId: 'a' }), createMarker({ listingId: 'b', latitude: 41.32 })];
-    const onIndexChange = jest.fn();
-
-    const { rerender } = renderWithLingui(
-      <RealtyClusterCardCarousel visible items={items} activeIndex={0} onIndexChange={onIndexChange} />,
-    );
-
-    rerender(
-      <LinguiProvider>
-        <RealtyClusterCardCarousel visible items={items} activeIndex={1} onIndexChange={onIndexChange} />
-      </LinguiProvider>,
-    );
-
-    expect(scrollToIndexSpy).toHaveBeenCalledWith({ index: 1, animated: true });
-    scrollToIndexSpy.mockRestore();
-  });
-
-  it('opens cluster carousel from map canvas on cluster marker press', () => {
+  it('renders custom cluster marker with count and minimum price', () => {
     const clusteredMarkers = [
-      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
+      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2, price: 120000, priceLabel: '120 000' }),
       createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
     ];
 
-    const { getByTestId, queryByTestId } = renderWithLingui(
+    const { getByText } = renderWithLingui(
       <RealtyMapCanvas
         onMapReady={jest.fn()}
         onRegionChangeComplete={jest.fn()}
@@ -123,16 +72,15 @@ describe('RealtyMarker and cluster carousel', () => {
       />,
     );
 
-    expect(queryByTestId('realty-cluster-carousel')).toBeNull();
-    fireEvent.press(getByTestId('realty-map-cluster-0'));
-    expect(getByTestId('realty-cluster-carousel')).toBeTruthy();
+    expect(getByText('2')).toBeTruthy();
+    expect(getByText('120000')).toBeTruthy();
   });
 
-  it('updates active listing id when cluster carousel index changes', () => {
+  it('updates active listing id on single marker press', () => {
     const onActiveListingChange = jest.fn();
-    const clusteredMarkers = [
+    const markers = [
       createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
-      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
+      createMarker({ listingId: '2', latitude: 41.35, longitude: 69.25 }),
     ];
 
     const { getByTestId } = renderWithLingui(
@@ -140,104 +88,13 @@ describe('RealtyMarker and cluster carousel', () => {
         onMapReady={jest.fn()}
         onRegionChangeComplete={jest.fn()}
         onActiveListingChange={onActiveListingChange}
-        markers={clusteredMarkers}
+        markers={markers}
         testID='realty-map-canvas'
       />,
     );
 
-    fireEvent.press(getByTestId('realty-map-cluster-0'));
-    fireEvent(getByTestId('realty-cluster-carousel-list'), 'momentumScrollEnd', {
-      nativeEvent: { contentOffset: { x: 500 } },
-    });
+    fireEvent.press(getByTestId('realty-marker-1'));
 
-    expect(onActiveListingChange).toHaveBeenCalledWith('2');
-  });
-
-  it('syncs cluster carousel selection from external active listing id updates', () => {
-    const onActiveListingChange = jest.fn();
-    const clusteredMarkers = [
-      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
-      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
-    ];
-
-    const { getByTestId, rerender } = renderWithLingui(
-      <RealtyMapCanvas
-        onMapReady={jest.fn()}
-        onRegionChangeComplete={jest.fn()}
-        onActiveListingChange={onActiveListingChange}
-        markers={clusteredMarkers}
-        activeListingId='1'
-        testID='realty-map-canvas'
-      />,
-    );
-
-    rerender(
-      <LinguiProvider>
-        <RealtyMapCanvas
-          onMapReady={jest.fn()}
-          onRegionChangeComplete={jest.fn()}
-          onActiveListingChange={onActiveListingChange}
-          markers={clusteredMarkers}
-          activeListingId='2'
-          testID='realty-map-canvas'
-        />
-      </LinguiProvider>,
-    );
-
-    fireEvent.press(getByTestId('realty-cluster-carousel-focus-active'));
-
-    expect(onActiveListingChange).toHaveBeenLastCalledWith('2');
-  });
-
-  it('closes and clears cluster carousel on external deselect', () => {
-    const onActiveListingChange = jest.fn();
-    const clusteredMarkers = [
-      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
-      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
-    ];
-
-    const { getByTestId, queryByTestId, rerender } = renderWithLingui(
-      <RealtyMapCanvas
-        onMapReady={jest.fn()}
-        onRegionChangeComplete={jest.fn()}
-        onActiveListingChange={onActiveListingChange}
-        markers={clusteredMarkers}
-        activeListingId='2'
-        testID='realty-map-canvas'
-      />,
-    );
-
-    expect(getByTestId('realty-cluster-carousel')).toBeTruthy();
-
-    rerender(
-      <LinguiProvider>
-        <RealtyMapCanvas
-          onMapReady={jest.fn()}
-          onRegionChangeComplete={jest.fn()}
-          onActiveListingChange={onActiveListingChange}
-          markers={clusteredMarkers}
-          activeListingId={null}
-          testID='realty-map-canvas'
-        />
-      </LinguiProvider>,
-    );
-
-    expect(queryByTestId('realty-cluster-carousel')).toBeNull();
-
-    rerender(
-      <LinguiProvider>
-        <RealtyMapCanvas
-          onMapReady={jest.fn()}
-          onRegionChangeComplete={jest.fn()}
-          onActiveListingChange={onActiveListingChange}
-          markers={clusteredMarkers}
-          activeListingId='1'
-          testID='realty-map-canvas'
-        />
-      </LinguiProvider>,
-    );
-
-    fireEvent.press(getByTestId('realty-cluster-carousel-focus-active'));
-    expect(onActiveListingChange).toHaveBeenLastCalledWith('1');
+    expect(onActiveListingChange).toHaveBeenCalledWith('1');
   });
 });

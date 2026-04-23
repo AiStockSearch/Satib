@@ -3,32 +3,36 @@ import { favoritesApi } from '@/api/ads/favoritesApi';
 import { chatsApi } from '@/api/chats';
 import { getHttpErrorDto, joinHttpErrorMessage } from '@/api/http/httpError';
 import { uiLogInfo, uiLogWarn } from '@/core/logger';
-import { AppImage } from '@/components/Molecules/AppImage';
-import { ListingPromoPill } from '@/components/Molecules/ListingPromoPill';
+import { DetailsMapCardOverlayState } from '@/components/Organisms/DetailsMapCardOverlayState';
+import { DetailsMapListingCard } from '@/components/Organisms/DetailsMapListingCard';
 import { ListingImageGalleryModal } from '@/components/Organisms/ListingImageGalleryModal';
 import {
   MAP_PRICE_BUBBLE_MARKER_ANCHOR,
-  MapPriceBubbleMarker,
 } from '@/components/Molecules/MapPriceBubbleMarker';
+import { RealtyMarkerBubble } from '@/screens/RealtyMap/components/RealtyMarker/RealtyMarkerBubble';
 import type { AppStackParamList } from '@/navigation/types';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { Typography } from '@/components/Typography';
 import { colors as colorConstants } from '@/constants/Colors';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { useFocusEffect } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
-import { s, vs } from '@/utils/scale';
 import { formatListingPriceText } from '@/utils/formatPrice';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { PressableLoveIsSvg } from '@/components/Molecules/HomeOfferCard/PressableLoveIsSvg';
 import { useDetailsMapListingsStream } from './hooks/useDetailsMapListingsStream';
 import { useDetailsMapCard } from './hooks/useDetailsMapCard';
-
+import { s, vs } from '@/utils/scale';
+import { SvgXml } from 'react-native-svg';
 type Props = NativeStackScreenProps<AppStackParamList, 'DetailsMap'>;
+
+const arrowLeftIcon = `
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.3174 14.9405L6.42738 10.0505C5.84988 9.47305 5.84988 8.52805 6.42738 7.95055L11.3174 3.06055" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`;
 
 export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, route }: Props) {
   const {
@@ -402,150 +406,8 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         root: { flex: 1, backgroundColor: colorConstants.mainColor.background },
         mapWrap: { flex: 1 },
         map: { flex: 1 },
-        listingCard: {
-          paddingBottom: insets.bottom + vs(14),
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 0,
-          paddingHorizontal: s(12),
-          paddingTop: vs(10),
-          backgroundColor: colorConstants.mainColor.background,
-          overflow: 'hidden',
-        },
-        imageRow: {
-          height: vs(80),
-          borderRadius: s(8),
-          overflow: 'hidden',
-        },
-        imageScrollContent: {
-          alignItems: 'stretch',
-        },
-        imageSlide: {
-          width: s(90),
-          height: vs(80),
-          marginRight: s(6),
-          borderRadius: s(8),
-          overflow: 'hidden',
-          borderWidth: 3,
-          borderColor: colorConstants.external.text,
-        },
-        image: {
-          width: '100%',
-          height: '100%',
-          resizeMode: 'cover',
-        },
-        urgentBadgeWrap: {
-          position: 'absolute',
-          top: vs(5),
-          left: s(5),
-          zIndex: 5,
-        },
-        dotsRow: {
-          position: 'absolute',
-          alignSelf: 'center',
-          bottom: vs(8),
-          flexDirection: 'row',
-          gap: s(4),
-        },
-        dot: {
-          width: s(6),
-          height: s(6),
-          borderRadius: s(3),
-          backgroundColor: colorConstants.footerLink.text,
-        },
-        dotActive: {
-          width: s(14),
-          backgroundColor: colorConstants.footerLink.text,
-        },
-        listingTitleText: {
-          marginTop: vs(8),
-          fontSize: s(16),
-          lineHeight: vs(17),
-          color: colorConstants.external.text,
-        },
-        favoriteBtn: {
-          position: 'absolute',
-          right: s(12),
-          top: vs(164),
-          borderRadius: s(8),
-          paddingHorizontal: s(8),
-          paddingVertical: vs(4),
-          backgroundColor: colorConstants.footerLink.background,
-        },
-        favoriteBtnText: {
-          fontSize: s(11),
-          lineHeight: vs(14),
-          color: colorConstants.footerLink.text,
-        },
-        listingPriceText: {
-          alignSelf: 'flex-start',
-          marginTop: vs(10),
-          paddingHorizontal: s(10),
-          paddingVertical: vs(2),
-          borderRadius: s(8),
-          fontSize: s(12),
-          lineHeight: vs(12),
-          color: colorConstants.mainColor.text,
-          backgroundColor: '#F2DA7B',
-        },
-        characteristicsText: {
-          marginTop: vs(8),
-          fontSize: s(14),
-          lineHeight: vs(19),
-          color: colorConstants.footerLink.text,
-        },
-        addressText: {
-          marginTop: vs(4),
-          fontSize: s(12),
-          lineHeight: vs(14),
-          color: colorConstants.footerLink.text,
-        },
-        imagesCollapsedHint: {
-          marginTop: vs(6),
-          fontSize: s(12),
-          lineHeight: vs(14),
-          color: colorConstants.external.text,
-        },
-        loadingPlaceholder: {
-          marginTop: vs(6),
-          borderRadius: s(8),
-          paddingHorizontal: s(10),
-          paddingVertical: vs(8),
-          backgroundColor: colorConstants.footerLink.background,
-        },
-        loadingPlaceholderBar: {
-          width: '60%',
-          height: vs(8),
-          borderRadius: s(4),
-          backgroundColor: colorConstants.mainColor.background,
-          opacity: 0.7,
-        },
-        actionsRow: {
-          marginTop: vs(12),
-          flexDirection: 'row',
-          gap: s(8),
-        },
-        actionBtn: {
-          flex: 1,
-          borderRadius: s(10),
-          paddingVertical: vs(11),
-          alignItems: 'center',
-          justifyContent: 'center',
-        },
-        callBtn: {
-          backgroundColor: '#63C57A',
-        },
-        chatBtn: {
-          backgroundColor: '#4DA3E6',
-        },
-        actionText: {
-          color: '#FFFFFF',
-          fontSize: s(12),
-          lineHeight: vs(17),
-        },
       }),
-    [insets.bottom],
+    [],
   );
 
   const onPressBack = () => {
@@ -754,9 +616,19 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     focusMarkerToTopThird();
   }, [activeImageIndex, effectiveItemId, focusMarkerToTopThird, safeImageUris.length]);
 
-  return (
+  const hasCardData = useMemo(
+    () =>
+      !streamMode ||
+      safeImageUris.length > 0 ||
+      safeTitle.length > 0 ||
+      safeAddress.length > 0 ||
+      safePriceLabel.length > 0,
+    [safeAddress.length, safeImageUris.length, safePriceLabel.length, safeTitle.length, streamMode],
+  );
+
+  return (<>
+
     <View style={styles.root}>
-      <AppHeader title='' canGoBack onPressBack={onPressBack} />
       <View style={styles.mapWrap}>
         <MapView
           ref={mapRef}
@@ -782,148 +654,68 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         >
           {streamMode
             ? stream.markers.map((m) => {
-                const label = priceLabelById.get(m.id) ?? 'Цена не указана';
-                return (
-                  <Marker
-                    key={m.id}
-                    coordinate={{ latitude: m.displayLat, longitude: m.displayLng }}
-                    draggable={false}
-                    anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-                    onPress={() => onPressStreamMarker(m.id)}
-                  >
-                    <MapPriceBubbleMarker label={label} />
-                  </Marker>
-                );
-              })
-            : (
+              const label = priceLabelById.get(m.id) ?? 'Цена не указана';
+              const isSelectedMarker = stream.selectedId === m.id;
+              const markerVariant = isSelectedMarker && isFavorite ? 'favorite' : 'default';
+              return (
                 <Marker
-                  coordinate={{ latitude: mapLatitude, longitude: mapLongitude }}
+                  key={m.id}
+                  coordinate={{ latitude: m.displayLat, longitude: m.displayLng }}
                   draggable={false}
                   anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-                  onPress={onPressSingleMarker}
+                  onPress={() => onPressStreamMarker(m.id)}
                 >
-                  <MapPriceBubbleMarker label={safePriceLabel} />
+                  <RealtyMarkerBubble variant={markerVariant} label={label} />
                 </Marker>
-              )}
+              );
+            })
+            : (
+              <Marker
+                coordinate={{ latitude: mapLatitude, longitude: mapLongitude }}
+                draggable={false}
+                anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+                onPress={onPressSingleMarker}
+              >
+                <RealtyMarkerBubble variant={isFavorite ? 'favorite' : 'default'} label={safePriceLabel} />
+              </Marker>
+            )}
         </MapView>
-        <Pressable style={styles.listingCard} onPress={onPressCard}>
-          {streamMode && !stream.isInitLoading && stream.markers.length === 0 ? (
-            <Typography style={styles.imagesCollapsedHint}>Ничего не найдено на карте</Typography>
-          ) : null}
-          {streamMode && stream.isInitLoading ? (
-            <Typography style={styles.imagesCollapsedHint}>Загрузка объявлений…</Typography>
-          ) : null}
-          {streamMode && stream.error ? (
-            <Typography style={styles.imagesCollapsedHint}>{stream.error}</Typography>
-          ) : null}
-          {streamMode && mapCard.isLoading ? (
-            <View style={styles.loadingPlaceholder} testID='details-map-card-loading-placeholder'>
-              <Typography style={styles.imagesCollapsedHint}>Загрузка карточки…</Typography>
-              <View style={styles.loadingPlaceholderBar} />
-            </View>
-          ) : null}
-          {streamMode && mapCard.error ? (
-            <View style={{ marginTop: vs(6), gap: vs(4) }}>
-              <Typography style={styles.imagesCollapsedHint}>
-                {joinHttpErrorMessage(mapCard.error.message) || 'Не удалось загрузить карточку'}
-              </Typography>
-              <Pressable
-                testID='details-map-card-retry'
-                onPress={() => {
-                  void mapCard.refetch();
-                }}
-              >
-                <Typography weight='medium' style={styles.imagesCollapsedHint}>
-                  Повторить
-                </Typography>
-              </Pressable>
-            </View>
-          ) : null}
-          {safeImageUris.length > 0 ? (
-            isImagesExpanded ? (
-            <View style={styles.imageRow}>
-              <ScrollView
-                horizontal
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.imageScrollContent}
-                onMomentumScrollEnd={(event) => {
-                  const offsetX = event.nativeEvent.contentOffset.x;
-                  const page = Math.round(offsetX / s(170));
-                  setActiveImageIndex(page);
-                }}
-              >
-                {safeImageUris.map((uri, index) => (
-                  <View key={`${uri}-${index}`} style={[styles.imageSlide]}>
-                    <AppImage source={{ uri }} containerStyle={styles.image} imageStyle={styles.image} />
-                  </View>
-                ))}
-              </ScrollView>
-              {safeUrgentLabel ? (
-                <View style={styles.urgentBadgeWrap}>
-                  <ListingPromoPill
-                    label={safeUrgentLabel}
-                    iconKind='lightning'
-                    sizePreset='cover'
-                    testID='details-map-urgent'
-                  />
-                </View>
-              ) : null}
-              {safeImageUris.length > 1 ? (
-                <View style={styles.dotsRow}>
-                  {safeImageUris.map((_, index) => (
-                    <View key={`dot-${index}`} style={[styles.dot, index === activeImageIndex && styles.dotActive]} />
-                  ))}
-                </View>
-              ) : null}
-            </View>
-            ) : (
-              <Pressable
-                onPress={() => {
-                  uiLogInfo('details_map.images.expand_from_hint', { itemId: effectiveItemId });
-                  setIsImagesExpanded(true);
-                }}
-              >
-                <Typography style={styles.imagesCollapsedHint}>Посмотреть фото</Typography>
-              </Pressable>
-            )
-          ) : null}
-          <PressableLoveIsSvg
+        <DetailsMapCardOverlayState
+          streamMode={streamMode}
+          hasData={hasCardData}
+          isInitLoading={stream.isInitLoading}
+          isCardLoading={mapCard.isLoading}
+          streamMarkersCount={stream.markers.length}
+          streamError={stream.error}
+          cardErrorMessage={mapCard.error?.message}
+          onRetryCard={() => {
+            void mapCard.refetch();
+          }}
+        >
+          <DetailsMapListingCard
+            safeImageUris={safeImageUris}
+            isImagesExpanded={isImagesExpanded}
+            activeImageIndex={activeImageIndex}
+            safeUrgentLabel={safeUrgentLabel}
             favoriteA11yLabel={favoriteA11yLabel}
-            onPressFavorite={onToggleFavorite}
-            testID={favoriteTestID}
-            size={s(20)}
+            favoriteTestID={favoriteTestID}
             isFavorite={isFavorite}
+            safePriceLabel={safePriceLabel}
+            safeTitle={safeTitle}
+            safeCharacteristics={safeCharacteristics}
+            safeAddress={safeAddress}
+            bottomInset={insets.bottom}
+            onPressCard={onPressCard}
+            onExpandImages={() => {
+              uiLogInfo('details_map.images.expand_from_hint', { itemId: effectiveItemId });
+              setIsImagesExpanded(true);
+            }}
+            onToggleFavorite={onToggleFavorite}
+            onPressCall={onPressCall}
+            onPressChat={onPressChat}
+            onActiveImageIndexChange={setActiveImageIndex}
           />
-          <Typography weight='medium' style={styles.listingPriceText}>
-            {safePriceLabel}
-          </Typography>
-          {safeTitle.length > 0 ? (
-            <Typography weight='medium' style={styles.listingTitleText} numberOfLines={2}>
-              {safeTitle}
-            </Typography>
-          ) : null}
-          {safeCharacteristics.length > 0 ? (
-            <Typography weight='medium' style={styles.characteristicsText} numberOfLines={1}>
-              {safeCharacteristics}
-            </Typography>
-          ) : null}
-          <Typography weight='medium' style={styles.addressText}>
-            {safeAddress.length > 0 ? safeAddress : 'Адрес не указан'}
-          </Typography>
-          <View style={styles.actionsRow}>
-            <Pressable style={[styles.actionBtn, styles.callBtn]} onPress={onPressCall}>
-              <Typography weight='medium' style={styles.actionText}>
-                Позвонить
-              </Typography>
-            </Pressable>
-            <Pressable style={[styles.actionBtn, styles.chatBtn]} onPress={onPressChat}>
-              <Typography weight='medium' style={styles.actionText}>
-                Написать
-              </Typography>
-            </Pressable>
-          </View>
-        </Pressable>
+        </DetailsMapCardOverlayState>
         <ListingImageGalleryModal
           visible={isGalleryVisible}
           imageUris={safeImageUris}
@@ -931,6 +723,22 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           onRequestClose={() => setIsGalleryVisible(false)}
         />
       </View>
+      <Pressable
+        onPress={onPressBack}
+        style={{
+          top: insets.top + vs(10),
+          width: 50,
+          height: 50,
+          position: 'absolute',
+          left: s(16),
+          backgroundColor: '#FFFFFFFF',
+          borderRadius: vs(10),
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <SvgXml xml={arrowLeftIcon} color={colorConstants.external.text} />
+      </Pressable>
     </View>
+  </>
   );
 });
