@@ -1,0 +1,37 @@
+import type {
+  BoundingBox,
+  BoundingBoxClampLimits,
+} from '@/screens/RealtyMap/domain/mapViewportGuards';
+
+export type RealtyMapRegion = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
+
+export const MIN_CAMERA_ZOOM = 10 as const;
+export const MAX_BBOX_LAT_DELTA = 0.8 as const;
+export const MAX_BBOX_LNG_DELTA = 0.8 as const;
+export const REALTY_MAP_VIEWPORT_DEBOUNCE_MS = 1500 as const;
+
+export const REALTY_MAP_BBOX_LIMITS: BoundingBoxClampLimits = {
+  maxLatDelta: MAX_BBOX_LAT_DELTA,
+  maxLngDelta: MAX_BBOX_LNG_DELTA,
+};
+
+export type RealtyMapControllerState = {
+  mapReady: boolean;
+  bboxInput: BoundingBox | null;
+  debouncedBbox: BoundingBox | null;
+};
+
+export type RealtyMapControllerDebugState = {
+  lastFetchBboxKey: string | null;
+};
+
+export type RealtyMapController = RealtyMapControllerState & {
+  onMapReady: () => void;
+  onRegionChangeComplete: (region: RealtyMapRegion) => void;
+  debug: RealtyMapControllerDebugState;
+};
