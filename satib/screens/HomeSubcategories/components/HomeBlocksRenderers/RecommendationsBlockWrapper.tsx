@@ -3,7 +3,7 @@ import React from 'react';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { WrapperOverlayScreenState } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import { resolveOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/resolveOverlayMode';
-
+import { View } from 'react-native';
 type Props = {
   title: string;
   items: Parameters<typeof HomeRecommendationsGrid>[0]['items'];
@@ -44,6 +44,11 @@ export function RecommendationsBlockWrapper({
         empty: { title: 'Рекомендации пока пусты', subtitle: 'Вернитесь чуть позже' },
       }}
       withErrorBoundary
+      customStyles={{
+        width: '100%',
+        height: 290,
+        backgroundColor: 'red',
+      }}
     >
       <HomeRecommendationsGrid
         title={title}

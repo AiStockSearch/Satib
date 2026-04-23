@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
-import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { useMemo } from 'react';
+import { View } from 'react-native';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
@@ -105,7 +105,7 @@ export function PublishListingProgressModalScreen({
             >
               {runTitle}
             </Typography>
-            <View style={styles.logContainer} testID={`${testIDPrefix}-log`}>
+            {/* <View style={styles.logContainer} testID={`${testIDPrefix}-log`}>
               {entries.map((entry, index) => {
                 const colorStyle =
                   entry.kind === 'error'
@@ -124,7 +124,7 @@ export function PublishListingProgressModalScreen({
                   </Typography>
                 );
               })}
-            </View>
+            </View> */}
             {errorSummary ? (
               <View style={styles.errorSummaryBox} testID={`${testIDPrefix}-error-summary`}>
                 <Typography style={styles.errorSummaryLabel}>

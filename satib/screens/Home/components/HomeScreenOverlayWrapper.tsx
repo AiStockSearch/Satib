@@ -3,7 +3,7 @@ import React from 'react';
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import { WrapperOverlayScreenState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 type OverlayCopy = {
   emptyTitle: string;
   emptySubtitle: string;
@@ -44,6 +44,12 @@ export function HomeScreenOverlayWrapper({ mode, copy, onRetry, children }: Home
           title: copy.emptyTitle,
           subtitle: copy.emptySubtitle,
         },
+      }}
+      customStyles={mode==='refreshing' ? {
+      } : {
+        backgroundColor: colorsConstants.mainColor.background,
+        width: '100%',
+        flex:1
       }}
       renderers={{
         error: (

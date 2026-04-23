@@ -58,13 +58,6 @@ export function ResilientBlockShell({
     return <View testID={`${blockId}-error`}>{node}</View>;
   }
 
-  if (status.isEmpty) {
-    if (emptyPolicy === 'hide') return null;
-    const node = renderEmpty?.() ?? null;
-    if (!node) return null;
-    return <View testID={`${blockId}-empty`}>{node}</View>;
-  }
-
   return renderContent();
 }
 

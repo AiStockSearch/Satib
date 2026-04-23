@@ -1,5 +1,5 @@
 import React from 'react';
-
+   
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { WrapperOverlayScreenState } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import { resolveOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/resolveOverlayMode';
@@ -27,6 +27,10 @@ export function SubcategoriesBlockWrapper({ categories, status, onPressCategory,
         initialLoading: { title: 'Загрузка категорий', subtitle: 'Подождите, мы готовим разделы' },
         error: { title: 'Не удалось загрузить категории', subtitle: 'Попробуйте обновить экран позже' },
         empty: { title: 'Категории пока пусты', subtitle: 'Скоро здесь появятся новые разделы' },
+      }}
+      customStyles={{
+        width: '100%',
+        height: 290
       }}
       withErrorBoundary
     >

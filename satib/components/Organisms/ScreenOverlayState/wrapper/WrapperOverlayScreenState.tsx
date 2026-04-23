@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { Dimensions, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
@@ -67,6 +67,8 @@ function AnimatedOverlay({
   customStyles?: ViewStyle;
   pointerEventsMode?: 'auto' | 'none';
 }) {
+
+  console.log('component', customStyles);
   return (
     <Animated.View
       entering={FadeIn.duration(320)}
@@ -74,8 +76,10 @@ function AnimatedOverlay({
       pointerEvents={pointerEventsMode}
       style={[styles.root, customStyles]}
     >
-      {children}
-      <View style={styles.overlay}>{component}</View>
+      {component}
+      <View style={styles.overlay}>
+        {children}
+      </View>
     </Animated.View>
   );
 }
@@ -84,9 +88,7 @@ export function WrapperOverlayScreenState({
   children,
   mode,
   title,
-  customStyles = {
-    backgroundColor: colorsConstants.mainColor.background,
-  },
+  customStyles,
   renderers,
   pointerEventsMode = 'auto',
   withErrorBoundary = true,
@@ -101,19 +103,20 @@ export function WrapperOverlayScreenState({
     children
   );
 
-  if (mode === 'none') return <>{safeChildren}</>;
+  if (mode === 'none') return <View>{safeChildren}</View>;
 
   if (mode === 'refreshing') {
-    const refreshingNode = resolveSlot(renderers?.refreshing) ?? <HomeRefreshOverlay />;
-    return (
-      <AnimatedOverlay
-        children={safeChildren}
-        customStyles={customStyles}
-        component={refreshingNode}
-        pointerEventsMode='none'
-      />
-    );
-  }
+    return <>
+      {safeChildren}
+      <View style={{
+        position: 'absolute',
+        top: 10,
+        left: '48%'
+      }}>
+        <HomeRefreshOverlay />
+      </View>
+    </>
+  };
 
   if (mode === 'initialLoading') {
     const loadingNode = resolveSlot(renderers?.loading) ?? (
@@ -124,6 +127,7 @@ export function WrapperOverlayScreenState({
         testID='screen-overlay-initial-loading'
       />
     );
+
 
     return (
       <AnimatedOverlay
@@ -155,6 +159,7 @@ export function WrapperOverlayScreenState({
     );
   }
 
+
   // empty
   const emptyNode = resolveSlot(renderers?.empty) ?? (
     <AppStateSurface
@@ -178,10 +183,17 @@ export function WrapperOverlayScreenState({
 const styles = StyleSheet.create({
   root: {
     position: 'relative',
+    flex: 1,
+    width: Dimensions.get('window').width,
+    backgroundColor: 'red'
   },
   overlay: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 1,
+    zIndex: 1000,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
     backgroundColor: colorsConstants.mainColor.background,
   },
 });

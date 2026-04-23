@@ -11,7 +11,7 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
     card: {
       width: '100%',
       borderRadius: ms(18),
-      backgroundColor: colors.modalSheetCanvasBg,
+      backgroundColor: colorsConstants.mainColor.background,
       paddingHorizontal: s(16),
       paddingVertical: vs(16),
       gap: vs(12),
@@ -20,11 +20,11 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
       maxHeight: publishConfirmSheetMaxHeight,
     },
     title: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       textAlign: 'center',
     },
     description: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.footerLink.text,
       textAlign: 'center',
     },
     actions: {
@@ -38,7 +38,7 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
       borderRadius: ms(12),
       borderWidth: ms(1),
       borderColor: colors.borderSubtle,
-      backgroundColor: colors.backgroundSurface,
+      backgroundColor: colorsConstants.mainColor.background,
       maxHeight: vs(260),
       paddingHorizontal: s(12),
       paddingVertical: vs(10),
@@ -47,7 +47,7 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
     errorSummaryBox: {
       borderRadius: ms(12),
       padding: s(12),
-      backgroundColor: colors.backgroundSurface,
+      backgroundColor: colorsConstants.mainColor.background,
       gap: vs(6),
     },
     errorSummaryLabel: {
