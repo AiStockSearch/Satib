@@ -25,6 +25,7 @@ import type {
 } from '@/types/advertisementScreen.types';
 
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { uiLogInfo } from '@/core/logger';
 import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -40,7 +41,7 @@ import { useAdvertisementMyAdsPagination } from '@/screens/advertisement-screen/
 import { buildAdvertisementFallbackCatalogItem } from '@/screens/advertisement-screen/advertisementCardStatusSpec';
 
 import type { PromotionAdSelectItem } from './domain';
-import { buildPaidServicesPromotionAdSelectVm } from './domain';
+import { buildPaidServicesPromotionAdSelectVm, filterSelectedAdIdsForPromotionApi } from './domain';
 import { createPromotionAdSelectionHandlers } from './flow';
 
 import { PaidServicesPromotionAdSelectView } from './PaidServicesPromotionAdSelect.screen';
@@ -349,30 +350,65 @@ function PaidServicesPromotionAdSelectScreenBase() {
       return;
     }
 
+    const selectableIds = filterSelectedAdIdsForPromotionApi(items, vm.selectedAdIds);
+    if (selectableIds.length === 0) {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion_ad_select.proceed_pay.blocked_no_selectable',
+        screen: 'PaidServicesPromotionAdSelect',
+        target: 'ProceedToPayment',
+        selectedRawCount: vm.selectedAdIds.length,
+      });
+      Alert.alert(
+        i18n._(t`Нельзя продолжить`),
+        i18n._(t`Среди выбранных нет объявлений, доступных для продвижения. Обновите список и выберите снова.`),
+      );
+      return;
+    }
+    if (selectableIds.length < vm.selectedAdIds.length) {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion_ad_select.proceed_pay.filtered_selection',
+        screen: 'PaidServicesPromotionAdSelect',
+        target: 'ProceedToPayment',
+        beforeCount: vm.selectedAdIds.length,
+        afterCount: selectableIds.length,
+      });
+      dispatch({
+        type: 'promotionAdSelection/set',
+        payload: {
+          selectedAdIds: selectableIds,
+          singleSelectedAdId:
+            state.promotionAdSelection.selectedMode === 'single' ? (selectableIds[0] ?? null) : null,
+        },
+      });
+    }
+
     uiLogInfo('ui.action', {
       actionId: 'paid_services_promotion_ad_select.proceed_pay.press',
       screen: 'PaidServicesPromotionAdSelect',
       target: 'ProceedToPayment',
-      selectedCount: vm.selectedAdIds.length,
+      selectedCount: selectableIds.length,
     });
 
-    const payAmount = vm.totals.totalPrice;
+    const payAmount = pricingPerAdRaw * selectableIds.length;
     pendingPromoteRef.current = {
-      selectedAdIds: [...vm.selectedAdIds],
+      selectedAdIds: selectableIds,
       services,
       payAmount,
     };
     setFrozenPromotionPayAmount(payAmount);
     showPromotionPaymentModal();
   }, [
+    dispatch,
     i18n,
     isPromoteSubmitting,
+    items,
+    pricingPerAdRaw,
     showPromotionPaymentModal,
     state.promotion,
     state.promotionAdSelection.checkoutTermsAccepted,
+    state.promotionAdSelection.selectedMode,
     vm.canContinue,
     vm.selectedAdIds,
-    vm.totals.totalPrice,
   ]);
 
   const onSubmitPromotionPayment = useCallback(
@@ -403,13 +439,37 @@ function PaidServicesPromotionAdSelectScreenBase() {
       const idempotencyKey = generateIdempotencyKey();
       const preferredCurrency = 'UZS' as const;
 
+      const apiSelectedIds = filterSelectedAdIdsForPromotionApi(items, pending.selectedAdIds);
+      if (apiSelectedIds.length === 0) {
+        uiLogInfo('ui.action', {
+          actionId: 'paid_services_promotion_ad_select.promote.blocked_empty_after_guard',
+          screen: 'PaidServicesPromotionAdSelect',
+          target: 'PaymentMethodModal',
+          pendingCount: pending.selectedAdIds.length,
+        });
+        Alert.alert(
+          i18n._(t`Нельзя продолжить`),
+          i18n._(t`Выбранные объявления больше не доступны для продвижения. Вернитесь и обновите выбор.`),
+        );
+        return;
+      }
+      if (apiSelectedIds.length < pending.selectedAdIds.length) {
+        uiLogInfo('ui.action', {
+          actionId: 'paid_services_promotion_ad_select.promote.filtered_pending_ids',
+          screen: 'PaidServicesPromotionAdSelect',
+          target: 'PaymentMethodModal',
+          beforeCount: pending.selectedAdIds.length,
+          afterCount: apiSelectedIds.length,
+        });
+      }
+
       try {
         const hasRedirect = (value: unknown): value is { redirectUrl: string } =>
           Boolean(value && typeof value === 'object' && 'redirectUrl' in value && typeof (value as { redirectUrl?: unknown }).redirectUrl === 'string');
 
         let result: { redirectUrl?: string; status?: string; orderId?: string; groupOrderId?: string };
-        if (pending.selectedAdIds.length === 1) {
-          const adId = pending.selectedAdIds[0];
+        if (apiSelectedIds.length === 1) {
+          const adId = apiSelectedIds[0];
           result = await adsApi.promoteAd(adId, {
             method: apiMethod,
             services: pending.services,
@@ -421,7 +481,7 @@ function PaidServicesPromotionAdSelectScreenBase() {
             method: apiMethod,
             preferredCurrency,
             idempotencyKey,
-            items: pending.selectedAdIds.map((adId) => ({ adId, services: pending.services })),
+            items: apiSelectedIds.map((adId) => ({ adId, services: pending.services })),
           });
         }
 
@@ -465,6 +525,7 @@ function PaidServicesPromotionAdSelectScreenBase() {
       hidePromotionPaymentModal,
       i18n,
       isPromoteSubmitting,
+      items,
       finalizePromotionCheckoutSuccess,
       openExternalUrls,
       startWaiting,
@@ -525,6 +586,22 @@ function PaidServicesPromotionAdSelectScreenBase() {
 
   const onToggleItemLogged = useCallback(
     (adId: string) => {
+      const row = vm.pageItems.find((x) => x.id === adId);
+      if (row && !row.selectable) {
+        const message =
+          row.status === 'moderation'
+            ? i18n._(t`Объявление на модерации — его нельзя выбрать для продвижения.`)
+            : copy.disabledReasonLabel;
+        showBriefHintToast(message);
+        uiLogInfo('ui.action', {
+          actionId: 'paid_services_promotion_ad_select.item.toggle.blocked',
+          screen: 'PaidServicesPromotionAdSelect',
+          target: 'AdCheckbox',
+          adId,
+          status: row.status,
+        });
+        return;
+      }
       uiLogInfo('ui.action', {
         actionId: 'paid_services_promotion_ad_select.item.toggle',
         screen: 'PaidServicesPromotionAdSelect',
@@ -533,7 +610,7 @@ function PaidServicesPromotionAdSelectScreenBase() {
       });
       handlers.onToggleItem(adId);
     },
-    [handlers.onToggleItem]
+    [copy.disabledReasonLabel, handlers.onToggleItem, i18n, vm.pageItems]
   );
 
   const onToggleAllOnPageLogged = useCallback(() => {

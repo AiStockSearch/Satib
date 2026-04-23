@@ -73,7 +73,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
     expect(vm.pageItems[0].display.images).toEqual([]);
   });
 
-  it('marks non-selectable statuses as disabled in VM', () => {
+  it('marks active as selectable in VM', () => {
     const state = createInitialPaidServicesFlowState();
     const vm = buildPaidServicesPromotionAdSelectVm(state, [
       {
@@ -83,8 +83,21 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
       },
     ], promotedBadgeText);
 
-    expect(vm.pageItems[0].selectable).toBe(false);
+    expect(vm.pageItems[0].selectable).toBe(true);
     expect(vm.pageItems[0].checked).toBe(false);
+  });
+
+  it('marks moderation as non-selectable in VM', () => {
+    const state = createInitialPaidServicesFlowState();
+    const vm = buildPaidServicesPromotionAdSelectVm(state, [
+      {
+        id: 'ad-mod',
+        status: 'moderation',
+        title: 'Mod',
+      },
+    ], promotedBadgeText);
+
+    expect(vm.pageItems[0].selectable).toBe(false);
   });
 
   it('single-mode item toggle keeps only tapped id', () => {
@@ -100,7 +113,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
       },
       [
         { id: 'ad-1', status: 'moderation', title: 'One' },
-        { id: 'ad-2', status: 'advertised', title: 'Two' },
+        { id: 'ad-2', status: 'active', title: 'Two' },
       ],
       promotedBadgeText
     );

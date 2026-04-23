@@ -1,3 +1,4 @@
+export { filterSelectedAdIdsForPromotionApi, filterVisibleAds, isAdSelectable, toggleAllSelectableOnPage } from './adSelectionRules';
 export {
   buildNextSelectedAdIdsOnItemToggle,
   buildNextSelectedAdIdsOnToggleAll,

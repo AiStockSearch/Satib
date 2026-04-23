@@ -14,15 +14,17 @@ jest.mock('@/wrapper/Modal/wrapper.modal', () => {
       visible,
       children,
       onClose,
+      bottomSheet,
     }: {
       visible: boolean;
       children: React.ReactNode;
       onClose?: () => void;
+      bottomSheet?: boolean;
     }) =>
       visible
         ? React.createElement(
             View,
-            { testID: 'modal-wrapper-mock' },
+            { testID: bottomSheet ? 'modal-wrapper-bottom-sheet' : 'modal-wrapper-mock' },
             React.createElement(
               Pressable,
               { testID: 'modal-backdrop', onPress: onClose, accessibilityRole: 'button' },
@@ -63,7 +65,7 @@ describe('PublishListingProgressModalScreen', () => {
       />,
     );
 
-    expect(getByTestId('modal-wrapper-mock')).toBeTruthy();
+    expect(getByTestId('modal-wrapper-bottom-sheet')).toBeTruthy();
     expect(getByText('Publish listing?')).toBeTruthy();
     expect(getByText('This action will send your listing to moderation.')).toBeTruthy();
 

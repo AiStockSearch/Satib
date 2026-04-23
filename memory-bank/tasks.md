@@ -4,6 +4,77 @@
 **Updated**: 2026-04-22 — **`/reflect` `details-complaint-submit-contract-alignment-2026-04-22`** (Level 2, complaints payload contract aligned to backend `objectType/objectId/reason`; Details report flow decoupled from chat fallback copy; targeted tests + runtime API probe green) **|** 2026-04-22 — **`/van` `listing-location-snapshot-rollout-2026-04-22`** (source: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, complexity: Level 2, route: `/plan`, focus: persisted `locationSnapshot` rollout for `CreateListing/Home/HomeSearch/Details`) **|** 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
 **Updated**: 2026-04-16 — **`/reflect` `faq-grouped-my-profile-2026-04-16`** (Level 2, grouped `my-profile` nested accordion + mode-based FAQ contract + grouped-aware search/filter/tests)
 
+## VAN init (2026-04-23) — `create-listing-wizard-promotion-ux-epic-2026-04-23`
+
+- [x] Source context: `/van` intake — единый эпик по флоу создания объявления + продвижение + инвестиционный слой (UI-Kit / Cosmos / GEST). Пункты 1–8 (адрес/модалка, контакты, alert заголовка, категории без «уточнения», publish bottom sheet, back на список объявлений, скрыть Reels/блог-превью, инверсия выбора объявления на шаге 2 продвижения); п.9 — качество экранов продвижения (UI-Kit → Cosmos → сценарные тесты).
+- [x] Complexity: **Level 4** (несколько навигационных поверхностей, модалки/sheets, валидация категорий, paid-services/promotion, риск регрессий API черновика; опционально новая инфраструктура Cosmos/UI-kit путь может конфликтовать с текущей структурой `satib/components`).
+- [x] Route decision: **RFC-first** для всего эпика *или* декомпозиция на два RFC: **Wave A** UX 1–8 (обязательный продуктовый ответ по п.4) и **Wave B** п.9 (инфраструктура + тесты). До согласования п.4 и целевого слоя UI-kit — не `/build`.
+- [ ] Open product questions (ожидают ответа в чате / PR): (A) обязательные post-subcategory «уточнения»; (B) политика черновика при повторном входе (§RFC 2.4); (C) ~~канон UI-kit~~ **закрыто RFC §7 ADR-PUX-2** → `satib/components/**`, не `src/components/ui-kit`.
+- [x] **`/step1_business` (2026-04-23)** — value/NFR и unknowns зафиксированы в `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md` § Summary + Business requirements; якорь `satib/screens/CreateListing`: `MapsSelectWizard/AddressModal.tsx` (`ORDERED_FIELD_IDS`), `flow/CreateListingFlowStack.tsx` (`CreateListingDraftResumeGate` + `Alert`).
+- [x] **`/step2_scan` (2026-04-23)** — impact map, риски, переиспользуемые примитивы и тестовые точки: RFC §3 `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md`. Ключевые находки: `isAdSelectable` = только `advertised|moderation` (**`active` не выбирается**); publish confirm через `ModalWrapper` без `bottomSheet`; Cosmos уже в `satib/package.json`; `@gorhom/bottom-sheet` отсутствует.
+- [x] **`/step3_data` (2026-04-23)** — data flow и контракты: RFC §4 `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md` (`ListingWizardDraft`/`ListingWizardManualAddressForm`, ephemeral `cachedCreateListingDraftState`, `ListingWizardStep2Gate` + `CategoryAttrDto`, `PromotionDraft`/`PromotionAdSelectionState`, `AdvertisementStatus`, `DirectPromoteAdDto`/`PromoteGroupDto`, маршрут `APP_ROUTER.Advertisement`, perf budget).
+- [x] **`/step4_edge` (2026-04-23)** — edge cases, degradation, acceptance checklist, observability: RFC §5 `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md`.
+- [x] **`/generate_rfc` (2026-04-23)** — полный execution plan + DoD + ADR-черновики + open questions: RFC §6–10 `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md`.
+- [x] **`/sync_rfc` (2026-04-23)** — согласование Memory Bank: RFC **synced**, ADR snapshot, микротаски в `tasks.md`.
+- [x] **`/microtasks` (2026-04-23)** — нормализация чеклиста: фазы исполнения, **DoD** на строку, явные **deps/tags**; out-of-scope вынесен в `## Backlog` (`[discovered-by: microtasks]`).
+- [ ] Next command: **`/build` Phase 1b** (CL-PUX-A1–A2) + **Phase 2** (A6–A7); A3–A4 — после ответа продукта; при расширении scope — RFC §8–10 + ADR.
+
+### Microtasks — `create-listing-wizard-promotion-ux-epic-2026-04-23`
+
+**Канон:** `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md` **§8** (таблица Wave A/B). Ниже — атомные чекбоксы для **`/build`**.
+
+#### Phase 1 — низкая связность с картой / продуктом (параллельно с A1–A2)
+
+- [x] **CL-PUX-A5** — Publish confirm как bottom sheet + `Keyboard.dismiss` перед показом. **RFC:** §8 row A5 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** режим `confirm` рендерится через `ModalWrapper` + `bottomSheet`, высота ограничена; тест `PublishListingProgressModal` зелёный; ручной smoke iOS/Android без overlap клавиатуры. **Verify `/build` 2026-04-23:** `PublishListingProgressModal.test.tsx` + `useCreateListingStepPropsVm.test.tsx` green.
+- [x] **CL-PUX-A8** — Back с `PaidServicesPromotion` → `APP_ROUTER.Advertisement` (+ ветки стека по матрице). **RFC:** §8 row A8 · **deps:** — · **tags:** `mobile` `nav` `tests` · **DoD:** после publish-flow back ведёт на список объявлений, не в `CreateListing`; задокументированы 2+ входа в экран; регресс тест или чеклист в PR. **Verify `/build` 2026-04-23:** `PaidServicesPromotion.connected.test.tsx` — `onPressBack` → `APP_ROUTER.Advertisement`; матрица входов остаётся в backlog step4_edge.
+- [x] **CL-PUX-A9** — Выбор объявлений: `isAdSelectable`, select-all, toast на disabled, filter `selectedAdIds` перед promote. **RFC:** §8 row A9 · **deps:** — · **tags:** `mobile` `tests` `api-safety` · **DoD:** `adSelectionRules.test.ts` отражает правило; `active` selectable, `moderation` нет; guard перед `promoteAd`/`promoteGroup`; продукт **`advertised`** зафиксирован в коде + тесте или отложен follow-up id в PR. **Verify `/build` 2026-04-23:** `advertised`+`active` selectable; `filterSelectedAdIdsForPromotionApi`; toast на `moderation`; `PaidServicesPromotionAdSelect.connected.test.tsx` + displayModel + rules green.
+
+#### Phase 1b — карта (можно параллельно Phase 1)
+
+- [ ] **CL-PUX-A1** — Порядок полей + условный индекс в `AddressModal`. **RFC:** §8 row A1 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** порядок рендера соответствует §5.1; ключи `ListingWizardManualAddressForm` без rename; тест на порядок/условный postal при наличии.
+- [ ] **CL-PUX-A2** — Overlay полей + `focusedField` + один mount модалки + отступы/header. **RFC:** §8 row A2 · **deps:** `CL-PUX-A1` · **tags:** `mobile` `tests` · **DoD:** тап по каждому полю открывает ту же модалку без второго mount; safe padding ≥20pt; `MapsSelectWizard` тесты зелёные.
+
+#### Phase 2 — остальной Wave A
+
+- [ ] **CL-PUX-A6** — Title + contacts не сбрасываются между шагами. **RFC:** §8 row A6 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** воспроизведённый баг устранён; регресс в `useCreateListingStepPropsVm` / step3 или интеграционный тест.
+- [ ] **CL-PUX-A7** — Убрать Reels + preview/blog + почистить analytics. **RFC:** §8 row A7 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** UI не показывает Reels/лишний preview; нет crash при `previewChannel`; `PaidServicesPromotion.connected.test` зелёный.
+
+#### Phase 3 — заблокировано продуктом (разблокировать до старта)
+
+- [ ] **CL-PUX-A3** — Политика resume черновика без `Alert`. **RFC:** §8 row A3 · **deps:** ответ продукта (B) · **tags:** `mobile` `tests` · **DoD:** поведение соответствует выбранной политике §2.4; тест или документированный ручной чек.
+- [ ] **CL-PUX-A4** — Категории / «уточнение» + step2. **RFC:** §8 row A4 · **deps:** ответ продукта (A) · **tags:** `mobile` `tests` · **DoD:** нет лишнего модального шага; `listingWizardCanGoToStep` / step2 validation согласованы; тесты gate без регресса.
+
+#### Wave B (после стабилизации A7–A9, отдельный PR допустим)
+
+- [ ] **CL-PUX-B1** — Colocation вынесенных UI в `satib/components/**`. **RFC:** §8 Wave B · **deps:** желательно `A7` `A9` · **tags:** `mobile` · **DoD:** 1–2 компонента с props-only API + colocation index/fixture.
+- [ ] **CL-PUX-B2** — Cosmos фикстуры для B1. **RFC:** §8 Wave B · **deps:** `CL-PUX-B1` · **tags:** `mobile` `tests` · **DoD:** фикстуры подхватываются существующим `cosmos:` workflow.
+- [ ] **CL-PUX-B3** — GEST/RNTL сценарии. **RFC:** §8 Wave B · **deps:** `CL-PUX-A5` `CL-PUX-A9` (+ частично B1) · **tags:** `tests` `ci` · **DoD:** ≥1 сценарий promote-select + ≥1 publish confirm; CI `runInBand` стабилен.
+
+### Backlog `[discovered-by: step4_edge 2026-04-23]`
+
+- [ ] Матрица навигации: зафиксировать в Execution Plan минимум 3 входа в `PaidServicesPromotion` (после publish из Create; из профиля; из пуша/дееплинка) и ожидаемый `back` для каждого. `scope: mobile|nav` `[discovered-by: step4_edge]`
+
+### Backlog `[discovered-by: step3_data 2026-04-23]`
+
+- [ ] Продукт: для **`advertised`** — разрешать повторный выбор к оплате или трактовать как «уже продвигается» и disabled (сейчас VM показывает badge «продвигается»). `scope: product|mobile` `[discovered-by: step3_data]`
+
+### Backlog `[discovered-by: step2_scan 2026-04-23]`
+
+- [ ] Уточнить продуктово: «лишнее окно уточнения» после подкатегории — это **только** `CategoryTreeSearchModal` slot1 или **Step2 / CharacteristicWizard** (или оба). `scope: product|mobile` `[discovered-by: step2_scan]`
+- [x] При смене правил `isAdSelectable` — явный **client guard** перед `adsApi.promoteAd` / `promoteGroup` + copy / toast — **вошло в микротаску `CL-PUX-A9`** (`[supersedes: step2_scan backlog]`)
+
+### Epic checklist (intake — не микротаски)
+
+1. Адрес: порядок полей (индекс при наличии → округ → город → улица → дом), full-screen модал при тапе на любое поле, заголовок «Адрес на карте» ослаблен/скрыт, safe-area + padding top/bottom 20, без повторного открытия модалки, смена focused-поля при тапе другого.
+2. Контакты: не терять название объявления и имя пользователя (навигация/store/unmount).
+3. Заголовок: удалить alert/модал «продолжить подачу / новое» на focus/change.
+4. Категории: убрать модал «уточнение» после подкатегории; скорректировать `validateStep` — **требует продуктового решения** по обязательным атрибутам.
+5. Публикация: `Keyboard.dismiss` + bottom sheet подтверждения (30–50% высоты), Да/Нет.
+6. Продвижение: back → список «мои/рекламные» объявления (`reset`/`navigate` по фактическому роутеру).
+7. Продвижение UI: убрать «Показать в Reels» и блок «Блог…» (+ аналитика/побочные вызовы).
+8. Шаг 2 продвижения: активные — selectable; модерация — disabled + toast/bottom-sheet; сервер-side guard при оплате.
+9. Инвестиции: UI-Kit слой, Cosmos фикстуры, GEST (RNTL) — отдельный execution plan после Wave A или как Wave B.
+
 ## VAN init (2026-04-23) — `create-listing-geo-backend-yandex-replacement-2026-04-23`
 
 - [x] Source context: `/van` intake (user priority: заменить Yandex геосервисы на backend `geo/reverse` + `geo/suggest` для `CreateListing` / `location-kit`)
@@ -4229,6 +4300,9 @@ Follow-up пункты перенесены в `## Backlog (Future Sprints)` с 
     - `memory-bank/archive/2026-04-14T2359-home-subcategories-favorites-feature-flags-and-card-tap-2026-04-14/README.md`
 
 ## Backlog
+
+- [ ] **Feature hub для эпика PUX** — создать `memory-bank/features/create-listing-wizard-promotion-ux-epic-2026-04-23/README.md` (ссылки: RFC, ADR sync, tasks §Microtasks, test-matrix placeholder). `priority: low` `scope: docs` `[discovered-by: microtasks]`
+- [ ] **Test matrix вынести из RFC §5** — при росте PR: `memory-bank/features/create-listing-wizard-promotion-ux-epic-2026-04-23/test-matrix.md` из чеклиста acceptance. `priority: low` `scope: docs` `[discovered-by: microtasks]`
 
 - [ ] **CreateListing preview: NaN-guard contract test** — добавить targeted test на `hasValidPreviewPriceText` для edge-case `NaN` и malformed priceText, чтобы избежать silent regressions при смене форматтера. `scope: tests|mobile` `[discovered-by: reflect 2026-04-16]`
 - [ ] **CreateListing preview: seller avatar fallback step7 assertion** — добавить integration assertion в step7 UI на fallback avatar path (не только connected-level), чтобы закрыть e2e-gap по seller block. `scope: tests|mobile` `[discovered-by: reflect 2026-04-16]`

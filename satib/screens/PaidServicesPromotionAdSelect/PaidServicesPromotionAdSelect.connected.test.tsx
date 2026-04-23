@@ -7,9 +7,9 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import { createInitialPaidServicesFlowState } from '@/screens/PaidServices/flow/paidServicesFlowInitialState';
 
-import {
-  PaidServicesPromotionAdSelectScreen,
-} from './PaidServicesPromotionAdSelect.connected';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+
+import { PaidServicesPromotionAdSelectScreen } from './PaidServicesPromotionAdSelect.connected';
 
 const mockPromoteAd = jest.fn(async () => ({}));
 const mockPromoteGroup = jest.fn(async () => ({}));
@@ -23,6 +23,10 @@ jest.mock('@/api/ads', () => ({
 
 jest.mock('@/api/users', () => ({
   invalidateUserBalanceQueries: jest.fn(),
+}));
+
+jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
+  showBriefHintToast: jest.fn(),
 }));
 
 jest.mock('@/hooks/useExternalBrowserFlow', () => ({
@@ -216,20 +220,27 @@ describe('PaidServicesPromotionAdSelect.connected', () => {
   it('renders selectable/disabled checkbox states by status', () => {
     const { getByTestId } = renderScreen();
     expect(getByTestId('paid-services-ad-select-checkbox-ad-advertised-1').props.accessibilityState.disabled).toBe(false);
-    expect(getByTestId('paid-services-ad-select-checkbox-ad-moderation-1').props.accessibilityState.disabled).toBe(false);
-    expect(getByTestId('paid-services-ad-select-checkbox-ad-active-1').props.accessibilityState.disabled).toBe(true);
+    expect(getByTestId('paid-services-ad-select-checkbox-ad-active-1').props.accessibilityState.disabled).toBe(false);
+    expect(getByTestId('paid-services-ad-select-checkbox-ad-moderation-1').props.accessibilityState.disabled).toBe(true);
+  });
+
+  it('shows toast when moderation row is pressed', () => {
+    const { getByTestId } = renderScreen();
+    fireEvent.press(getByTestId('paid-services-ad-select-checkbox-ad-moderation-1'));
+    expect(showBriefHintToast).toHaveBeenCalled();
+    expect(mockDispatch).not.toHaveBeenCalled();
   });
 
   it('dispatches promotionAdSelection/set when selectable checkbox pressed', () => {
     const { getByTestId } = renderScreen();
-    fireEvent.press(getByTestId('paid-services-ad-select-checkbox-ad-active-1'));
-    expect(mockDispatch).toHaveBeenCalledTimes(0);
+    fireEvent.press(getByTestId('paid-services-ad-select-checkbox-ad-moderation-1'));
+    expect(mockDispatch).not.toHaveBeenCalled();
 
-    fireEvent.press(getByTestId('paid-services-ad-select-checkbox-ad-advertised-1'));
+    fireEvent.press(getByTestId('paid-services-ad-select-checkbox-ad-active-1'));
     expect(mockDispatch).toHaveBeenCalledTimes(1);
     expect(mockDispatch).toHaveBeenCalledWith({
       type: 'promotionAdSelection/set',
-      payload: { selectedAdIds: ['ad-advertised-1'], singleSelectedAdId: null },
+      payload: { selectedAdIds: ['ad-active-1'], singleSelectedAdId: null },
     });
   });
 
@@ -283,7 +294,7 @@ describe('PaidServicesPromotionAdSelect.connected', () => {
       },
       promotionAdSelection: {
         ...mockState.promotionAdSelection,
-        selectedAdIds: ['ad-advertised-1', 'ad-moderation-1'],
+        selectedAdIds: ['ad-advertised-1', 'ad-active-1'],
         checkoutTermsAccepted: true,
       },
     };
@@ -330,7 +341,7 @@ describe('PaidServicesPromotionAdSelect.connected', () => {
     expect(mockDispatch).toHaveBeenCalledWith({
       type: 'promotionAdSelection/set',
       payload: {
-        selectedAdIds: ['p1-advertised', 'p2-moderation', 'p2-advertised'],
+        selectedAdIds: ['p1-advertised', 'p2-active', 'p2-advertised'],
         singleSelectedAdId: null,
       },
     });

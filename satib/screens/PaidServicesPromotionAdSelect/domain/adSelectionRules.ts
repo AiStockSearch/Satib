@@ -11,8 +11,21 @@ export function filterVisibleAds<T extends AdSelectionItemLike>(items: T[]): T[]
   );
 }
 
+/** ADR-PUX-3 / RFC: опубликованные объявления можно продвигать; модерация и прочие — нет. */
 export function isAdSelectable(status: AdvertisementStatus | string): boolean {
-  return status === 'advertised' || status === 'moderation';
+  return status === 'active' || status === 'advertised';
+}
+
+/** Client guard перед promote: только id со статусом из {@link isAdSelectable}. */
+export function filterSelectedAdIdsForPromotionApi<T extends AdSelectionItemLike>(
+  catalogItems: T[],
+  selectedAdIds: string[],
+): string[] {
+  const statusById = new Map(catalogItems.map((i) => [i.id, i.status]));
+  return selectedAdIds.filter((id) => {
+    const st = statusById.get(id);
+    return st !== undefined && isAdSelectable(st);
+  });
 }
 
 export function toggleAllSelectableOnPage<T extends AdSelectionItemLike>(

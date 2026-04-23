@@ -1,7 +1,9 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+
+const publishConfirmSheetMaxHeight = Math.round(Dimensions.get('window').height * 0.48);
 
 export function createPublishListingProgressModalStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -12,6 +14,9 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
       paddingHorizontal: s(16),
       paddingVertical: vs(16),
       gap: vs(12),
+    },
+    cardConfirmBottomSheet: {
+      maxHeight: publishConfirmSheetMaxHeight,
     },
     title: {
       color: colors.foregroundRegular,

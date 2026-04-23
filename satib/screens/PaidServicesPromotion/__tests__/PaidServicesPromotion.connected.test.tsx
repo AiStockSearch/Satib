@@ -2,6 +2,7 @@
 import React from 'react';
 import { act, render, screen } from '@testing-library/react-native';
 
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import { createInitialPaidServicesFlowState } from '@/screens/PaidServices/flow/paidServicesFlowInitialState';
@@ -252,6 +253,15 @@ describe('PaidServicesPromotion.connected', () => {
         }),
       ]),
     );
+  });
+
+  it('navigates to Advertisement list on header back', () => {
+    renderPromotion();
+    act(() => {
+      capturedProps?.onPressBack();
+    });
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Advertisement);
+    expect(mockGoBack).not.toHaveBeenCalled();
   });
 
   it('dispatches promotion/set when preview channel changes', () => {

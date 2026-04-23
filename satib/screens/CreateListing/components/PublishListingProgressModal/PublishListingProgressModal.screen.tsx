@@ -43,14 +43,22 @@ export function PublishListingProgressModalScreen({
     }
   };
 
+  const confirmAsBottomSheet = mode === 'confirm';
+
   return (
     <ModalWrapper
       visible={visible}
       onClose={onRequestClose}
-      withCenter
+      withCenter={!confirmAsBottomSheet}
       useScrollView={mode === 'publishRun'}
+      bottomSheet={confirmAsBottomSheet}
+      flattenBottomCorners={confirmAsBottomSheet}
+      backgroundColor={confirmAsBottomSheet ? 'transparent' : undefined}
     >
-      <View style={styles.card} testID={`${testIDPrefix}-modal`}>
+      <View
+        style={[styles.card, confirmAsBottomSheet && styles.cardConfirmBottomSheet]}
+        testID={`${testIDPrefix}-modal`}
+      >
         {mode === 'confirm' ? (
           <>
             <Typography

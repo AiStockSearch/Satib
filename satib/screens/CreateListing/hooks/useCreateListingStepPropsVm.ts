@@ -1,5 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Keyboard } from 'react-native';
 
 import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
@@ -315,6 +316,7 @@ export function useCreateListingStepPropsVm({
 
   const requestPublish = useCallback(() => {
     uiLogInfo('listingWizard.publish.modal.open', { flowMode: flowOpts.flowMode });
+    Keyboard.dismiss();
     setPublishModal({ phase: 'confirm', log: [] });
   }, [flowOpts.flowMode]);
 

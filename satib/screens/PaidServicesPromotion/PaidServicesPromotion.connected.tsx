@@ -30,6 +30,7 @@ import { PaidServicesPromotionView } from './PaidServicesPromotion.screen';
 import type { PromotionServiceKey } from './types';
 import { usePaidServicesPromotionCustomText } from './usePaidServicesPromotionCustomText';
 import { usePaidServicesPromotionConfig } from './usePaidServicesPromotionConfig';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 function PaidServicesPromotionScreenBase() {
@@ -148,7 +149,7 @@ function PaidServicesPromotionScreenBase() {
       screen: 'PaidServicesPromotion',
       target: 'HeaderBack',
     });
-    navigation.goBack();
+    navigation.navigate(APP_ROUTER.Advertisement as never);
   }, [navigation]);
 
   const onToggleService = useCallback(
