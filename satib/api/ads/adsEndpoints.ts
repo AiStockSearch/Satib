@@ -6,6 +6,14 @@ export function getSearchAdsPath(): string {
   return '/search/ads';
 }
 
+export function getSearchMapAdsPath(): string {
+  return '/ads/search/map';
+}
+
+export function getSearchMapPointAdsPath(): string {
+  return '/ads/search/map/point';
+}
+
 export function getResolveLocationPath(): string {
   return '/ads/resolve';
 }

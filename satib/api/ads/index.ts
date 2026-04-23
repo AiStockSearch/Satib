@@ -18,6 +18,8 @@ export {
   type SearchAdsListValidationErrorKey,
 } from './parseSearchAdsListValidationError';
 export { normalizeAdListItemDto } from './normalizeAdListItemDto';
+export { normalizeMapMarkersResponse, normalizeMapMarkerDto } from './normalizeMapMarkerDto';
+export { normalizeMapPointResponse } from './normalizeMapPointDto';
 export {
   favoritesApi,
   createFavoritesApi,
@@ -39,6 +41,12 @@ export type {
   AdListResponseDto,
   AdDetailsResponseDto,
   AdsCursorPaginationResponseDto,
+  MapMarkerDto,
+  MapMarker,
+  MapPointDto,
+  MapPoint,
+  SearchMapParams,
+  SearchMapPointParams,
   AdsServiceAdStatus,
   ArchiveAdResponseDto,
   BumpFreeResponseDto,

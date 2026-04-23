@@ -90,6 +90,83 @@ export type AdsCursorPaginationResponseDto = {
   hasMore?: boolean;
 };
 
+export type SearchMapParams = {
+  ne_lat: number;
+  ne_lng: number;
+  sw_lat: number;
+  sw_lng: number;
+  categorySlug: 'realty';
+  subcategorySlug?: string;
+};
+
+export type SearchMapPointParams = {
+  listingId: string;
+};
+
+export type MapMarkerDto = {
+  id?: string;
+  listingId?: string;
+  lat?: number | string;
+  lng?: number | string;
+  latitude?: number | string;
+  longitude?: number | string;
+  price?: number | string | { amount?: number | string; display?: { amount?: number | string; currency?: string } };
+  currency?: string;
+  priceLabel?: string;
+  categorySlug?: string;
+  category_slug?: string;
+  subcategorySlug?: string;
+  subcategory_slug?: string;
+  isFavorite?: boolean;
+  is_favorite?: boolean;
+  title?: string;
+};
+
+export type MapMarker = {
+  listingId: string;
+  latitude: number;
+  longitude: number;
+  price: number | null;
+  currency: string | null;
+  priceLabel: string | null;
+  categorySlug: string | null;
+  subcategorySlug: string | null;
+  isFavorite: boolean;
+  title: string | null;
+};
+
+export type MapPointDto = {
+  id?: string;
+  listingId?: string;
+  lat?: number | string;
+  lng?: number | string;
+  latitude?: number | string;
+  longitude?: number | string;
+  title?: string;
+  price?: number | string | { amount?: number | string; display?: { amount?: number | string; currency?: string } };
+  currency?: string;
+  priceLabel?: string;
+  categorySlug?: string;
+  category_slug?: string;
+  subcategorySlug?: string;
+  subcategory_slug?: string;
+  isFavorite?: boolean;
+  is_favorite?: boolean;
+};
+
+export type MapPoint = {
+  listingId: string;
+  latitude: number | null;
+  longitude: number | null;
+  title: string | null;
+  price: number | null;
+  currency: string | null;
+  priceLabel: string | null;
+  categorySlug: string | null;
+  subcategorySlug: string | null;
+  isFavorite: boolean;
+};
+
 export type PromoteAdMethodDto = 'INTERNAL' | 'CLICK' | 'PAYME';
 
 export type PromoteAdServiceCodeDto =

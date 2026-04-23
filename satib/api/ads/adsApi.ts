@@ -11,6 +11,8 @@ import {
   getPromoteGroupPath,
   getRecommendedAdsPath,
   getResolveLocationPath,
+  getSearchMapAdsPath,
+  getSearchMapPointAdsPath,
   getSearchAdsPath,
   getUpdateAdPath,
 } from '@/api/ads/adsEndpoints';
@@ -18,6 +20,8 @@ import { ConsoleLogger, redactFields } from '@/core/logger';
 import { formatListingPriceText } from '@/utils/formatPrice';
 
 import { normalizeAdListItemDto } from './normalizeAdListItemDto';
+import { normalizeMapMarkersResponse } from './normalizeMapMarkerDto';
+import { normalizeMapPointResponse } from './normalizeMapPointDto';
 
 import type {
   AdListItemDto,
@@ -36,6 +40,10 @@ import type {
   PromoteGroupResponseDto,
   PromoteAdResponseDto,
   ResolveLocationResponseDto,
+  MapMarker,
+  MapPoint,
+  SearchMapParams,
+  SearchMapPointParams,
   UpdateAdDto,
 } from './ads.types';
 
@@ -545,6 +553,36 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return normalizeCursorAdsResponse(resp.data);
   }
 
+  async function searchMap(params: SearchMapParams): Promise<MapMarker[]> {
+    const query: Record<string, number | string> = {
+      ne_lat: params.ne_lat,
+      ne_lng: params.ne_lng,
+      sw_lat: params.sw_lat,
+      sw_lng: params.sw_lng,
+      categorySlug: params.categorySlug,
+    };
+    if (params.subcategorySlug != null && params.subcategorySlug.trim().length > 0) {
+      query.subcategorySlug = params.subcategorySlug.trim();
+    }
+    if (shouldLog) logger.info('ads.searchMap.request', redactFields({ queryKeys: Object.keys(query) }));
+    const resp = await publicHttp.get(getSearchMapAdsPath(), { params: query });
+    if (shouldLog) {
+      logger.info('ads.searchMap.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data) }));
+    }
+    return normalizeMapMarkersResponse(resp.data);
+  }
+
+  async function searchMapPoint(params: SearchMapPointParams): Promise<MapPoint | null> {
+    const listingId = String(params.listingId ?? '').trim();
+    if (!listingId) return null;
+    if (shouldLog) logger.info('ads.searchMapPoint.request', redactFields({ listingId }));
+    const resp = await publicHttp.get(getSearchMapPointAdsPath(), {
+      params: { id: listingId },
+    });
+    if (shouldLog) logger.info('ads.searchMapPoint.response', redactFields({ status: resp.status, listingId }));
+    return normalizeMapPointResponse(resp.data);
+  }
+
   async function getRecommendedAds(): Promise<AdListResponseDto> {
     if (shouldLog) logger.info('ads.recommended.request', redactFields({}));
     // /ads/recommended требует Bearer JWT (см. swagger.security: bearer).
@@ -685,6 +723,8 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   return {
     getAds,
     searchAds,
+    searchMap,
+    searchMapPoint,
     getRecommendedAds,
     getAdDetails,
     getMyAds,
