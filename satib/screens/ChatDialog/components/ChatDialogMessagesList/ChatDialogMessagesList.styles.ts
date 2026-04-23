@@ -2,11 +2,13 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createChatDialogMessagesListStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     list: { flex: 1 },
     content: {
+      backgroundColor: colorsConstants.footerLink.background,
       paddingHorizontal: s(16),
       paddingTop: vs(10),
       paddingBottom: vs(12),
@@ -18,10 +20,10 @@ export function createChatDialogMessagesListStyles(colors: AppRestyleTheme['colo
       paddingHorizontal: s(14),
       minHeight: vs(24),
       borderRadius: 12,
-      backgroundColor: colors.chatDialogDayChipBg,
+      backgroundColor:  colorsConstants.external.text,
       justifyContent: 'center',
     },
-    dayText: { color: colors.chatDialogDayChipText },
+    dayText: { color: colorsConstants.footerLink.background },
     messageGap: { height: vs(8) },
     loadMoreWrap: {
       alignSelf: 'center',

@@ -16,7 +16,7 @@ type ChatListItemProps = {
   onPress?: () => void;
 };
 
-function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
+function createChatListItemStyles() {
   return StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -24,7 +24,6 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       paddingHorizontal: s(10),
       paddingVertical: vs(10),
       gap: s(8),
-      flex: 1,
       minHeight: vs(54),
       backgroundColor: colorsConstants.mainColor.background,
     },
@@ -48,6 +47,9 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: s(8),
+      position: 'absolute',
+      bottom: -10,
+      right: 10,
     },
     title: {
       color: colorsConstants.mainColor.text,
@@ -97,7 +99,7 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
 
 export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatListItemProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createChatListItemStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createChatListItemStyles(), [theme.colors]);
 
   return (
     <Pressable style={styles.row} testID={`chat-item-${item.id}`} accessibilityRole='button' onPress={onPress}>
@@ -117,13 +119,6 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
         </Typography>
       </View>
       <View style={styles.center}>
-        <View style={styles.metaRow}>
-          <ChatListRowMetaRight
-            unreadCount={item.unreadCount}
-            isPinned={item.isPinned}
-            testID={`chat-item-${item.id}-meta`}
-          />
-        </View>
         <Typography weight='bold' style={styles.companionName} numberOfLines={1}>
           {item.title}
         </Typography>
@@ -134,6 +129,13 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
           {item.previewText}
         </Typography>
       </View>
+        <View style={styles.metaRow}>
+          <ChatListRowMetaRight
+            unreadCount={item.unreadCount}
+            isPinned={item.isPinned}
+            testID={`chat-item-${item.id}-meta`}
+          />
+        </View>
     </Pressable>
   );
 });

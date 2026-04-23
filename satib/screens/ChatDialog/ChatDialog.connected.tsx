@@ -1,8 +1,8 @@
-import React, { memo } from 'react';
-import { t } from '@lingui/macro';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
+import { t } from '@lingui/macro';
+import { memo } from 'react';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import { useChatDialogController } from './hooks/useChatDialogController';

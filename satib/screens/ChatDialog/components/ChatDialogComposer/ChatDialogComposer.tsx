@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { SvgXml } from 'react-native-svg';
 import { createChatDialogComposerStyles } from './ChatDialogComposer.styles';
 
@@ -50,7 +50,7 @@ export const SendBtn = ({ onPressSend, draftMessage }: {
     >
       <SvgXml
         xml={svg}
-        color={'#4CB1F3'}
+        color={colorsConstants.external.text}
         width={20}
         height={20}
       />
@@ -67,19 +67,13 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
   onInputFocus,
 }: ChatDialogComposerProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const insets = useSafeAreaInsets();
-  const composerBottomPad = Math.max(insets.bottom, vs(10)) + vs(8);
   const styles = useMemo(
-    () => createChatDialogComposerStyles(theme.colors, composerBottomPad),
-    [theme.colors, composerBottomPad]
+    () => createChatDialogComposerStyles(),
+    [theme.colors]
   );
 
   return (
-    <KeyboardAvoidingView
-      style={styles.composerKeyboardWrap}
-      behavior='padding'
-      keyboardVerticalOffset={insets.bottom * 2 + vs(20)}
-    >
+    <View>
       {composerStatusHint ? (
         <View style={styles.statusHint} accessibilityLiveRegion='polite'>
           <Text style={[styles.statusHintText, { color: theme.colors.chatDialogMetaTime }]}>{composerStatusHint}</Text>
@@ -106,6 +100,6 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
           />
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 });

@@ -17,14 +17,10 @@ export type ChatDialogMessagesListProps = {
   canLoadMore?: boolean;
   isLoadingMore?: boolean;
   onLoadMore?: () => void;
-  receiptTint: string;
 };
 
 function ChatDialogListHeader({
   copy,
-  canLoadMore,
-  isLoadingMore,
-  onLoadMore,
   styles,
 }: {
   copy: Pick<ChatDialogCopy, 'loadMore' | 'loadMoreLoading' | 'dayChipToday'>;
@@ -34,32 +30,17 @@ function ChatDialogListHeader({
   styles: ReturnType<typeof createChatDialogMessagesListStyles>;
 }) {
   return (
-    <View>
-      {canLoadMore ? (
-        <Pressable
-          accessibilityRole='button'
-          onPress={onLoadMore}
-          style={styles.loadMoreWrap}
-          testID='chat-load-more'
-          disabled={Boolean(isLoadingMore)}
-        >
-          <Typography variant='caption' weight='regular' style={styles.loadMoreText}>
-            {isLoadingMore ? copy.loadMoreLoading : copy.loadMore}
-          </Typography>
-        </Pressable>
-      ) : null}
       <View style={styles.dayChip}>
         <Typography variant='caption' weight='regular' style={styles.dayText}>
           {copy.dayChipToday}
         </Typography>
       </View>
-    </View>
   );
 }
 
 export const ChatDialogMessagesList = memo(
   forwardRef<FlatList<ChatDialogMessageModel>, ChatDialogMessagesListProps>(function ChatDialogMessagesList(
-    { messages, copy, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore, receiptTint },
+    { messages, copy, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore,   },
     ref
   ) {
     const { i18n } = useLingui();
@@ -89,9 +70,9 @@ export const ChatDialogMessagesList = memo(
 
     const renderItem = useCallback(
       ({ item }: { item: ChatDialogMessageModel }) => (
-        <ChatDialogMessageRow item={item} searchQuery={q} receiptTint={receiptTint} />
+        <ChatDialogMessageRow item={item} searchQuery={q} />
       ),
-      [q, receiptTint]
+      [q]
     );
 
     const ListHeader = useMemo(

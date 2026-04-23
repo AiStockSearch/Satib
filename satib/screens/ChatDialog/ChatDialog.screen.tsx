@@ -1,13 +1,14 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
-import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppRestyleTheme } from '@/theme';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { useTheme } from '@shopify/restyle';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
 
+import { colors as colorsConstants } from '@/constants/Colors';
+import { KeyboardAvoidingView } from 'react-native';
+import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 import { ChatDialogComposer } from './components/ChatDialogComposer';
 import { ChatDialogMessagesList } from './components/ChatDialogMessagesList';
-import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
-import { colors as colorsConstants } from '@/constants/Colors';
 
 function createChatDialogScreenStyles(screenBg: string) {
   return StyleSheet.create({
@@ -42,18 +43,15 @@ export const ChatDialogView = memo(function ChatDialogView({
   onPressAttachImage,
   onPressAttachFile,
 }: ChatDialogViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const listRef = useRef<FlatList<ChatDialogMessageModel>>(null);
-  const styles = useMemo(() => createChatDialogScreenStyles(screenBg), [screenBg]);
-  const receiptTint = theme.colors.ctaSuccessBg || theme.colors.chatDialogReceiptIconTint;
   const lastHandledScrollNonce = useRef<number | null>(null);
-
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  
   const scheduleScrollToEnd = useCallback(() => {
     if (scrollTimer.current) clearTimeout(scrollTimer.current);
     scrollTimer.current = setTimeout(() => {
       listRef.current?.scrollToEnd({ animated: true });
-    }, 500);
+    }, 1000);
   }, []);
 
   useEffect(() => {
@@ -88,7 +86,9 @@ export const ChatDialogView = memo(function ChatDialogView({
   const handleInputFocus = () => scheduleScrollToEnd();
 
   return (
-    <View style={styles.screen}>
+    <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={0}
+      style={{ flex: 1, backgroundColor: colorsConstants.footerLink.background }}
+    >
       <AppHeader
         title={title}
         canGoBack
@@ -108,7 +108,6 @@ export const ChatDialogView = memo(function ChatDialogView({
         ]}
       />
 
-      <View style={styles.body}>
         <ChatDialogMessagesList
           ref={listRef}
           messages={messages}
@@ -117,22 +116,20 @@ export const ChatDialogView = memo(function ChatDialogView({
           canLoadMore={canLoadMore}
           isLoadingMore={isLoadingMore}
           onLoadMore={onLoadMore}
-          receiptTint={receiptTint}
         />
-        {showComposer ? (
-          <ChatDialogComposer
-            draftMessage={draftMessage}
-            composerStatusHint={composerStatusHint}
-            placeholder={copy.messagePlaceholder}
-            onChangeDraftMessage={onChangeDraftMessage}
-            onPressSend={onPressSend}
-            attachmentActionsEnabled={attachmentActionsEnabled}
-            onPressAttachImage={onPressAttachImage}
-            onPressAttachFile={onPressAttachFile}
-            onInputFocus={handleInputFocus}
-          />
-        ) : null}
-      </View>
-    </View>
+      {showComposer ? (
+        <ChatDialogComposer
+          draftMessage={draftMessage}
+          composerStatusHint={composerStatusHint}
+          placeholder={copy.messagePlaceholder}
+          onChangeDraftMessage={onChangeDraftMessage}
+          onPressSend={onPressSend}
+          attachmentActionsEnabled={attachmentActionsEnabled}
+          onPressAttachImage={onPressAttachImage}
+          onPressAttachFile={onPressAttachFile}
+          onInputFocus={handleInputFocus}
+        />
+      ) : null}
+    </KeyboardAvoidingView>
   );
 });

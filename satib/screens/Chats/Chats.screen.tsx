@@ -1,12 +1,9 @@
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { colors as colorsConstants } from '@/constants/Colors';
-import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { useLingui } from '@lingui/react';
-import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 import { memo, useCallback, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
@@ -15,13 +12,12 @@ import type { ChatItemModel, ChatsViewProps } from './Chats.types';
 import { ChatListItem } from './components/ChatListItem';
 import { ChatSupportCard } from './components/ChatSupportCard';
 import { emptyMessage } from './emptyMessage';
-  
 
-function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number, screenBg: string) {
+function createChatsHubStyles() {
   return StyleSheet.create({
     screen: {
       flex: 1,
-      backgroundColor: screenBg,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     filterRow: {
       flexDirection: 'row',
@@ -37,7 +33,6 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       flex: 1,
       minHeight: vs(42),
       borderRadius: 10,
-      backgroundColor: colors.chatsHubFilterSurface,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -50,11 +45,9 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       width: s(42),
       height: s(42),
       borderRadius: 10,
-      backgroundColor: colorsConstants.mainColor.background,
-      borderColor: colorsConstants.footerLink.background,
-      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: colorsConstants.mainColor.background,
     },
     content: {
       paddingHorizontal: s(12),
@@ -67,7 +60,7 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
     itemGap: {
       height: vs(6),
     },
-    listFooter: { height: listFooterHeight },
+    listFooter: { height: vs(199) },
     emptyWrap: {
       flex: 1,
       justifyContent: 'center',
@@ -80,7 +73,6 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
 }
 
 export const ChatsView = memo(function ChatsView({
-  screenBg,
   title,
   filterLabel,
   supportTitle,
@@ -97,12 +89,7 @@ export const ChatsView = memo(function ChatsView({
   onPressNotifications,
 }: ChatsViewProps) {
   const { i18n } = useLingui();
-  const theme = useTheme<AppRestyleTheme>();
-  const listFooterHeight = TAB_BAR_HEIGHT + vs(20);
-  const styles = useMemo(
-    () => createChatsHubStyles(theme.colors, listFooterHeight, screenBg),
-    [theme.colors, listFooterHeight, screenBg],
-  );
+  const styles = createChatsHubStyles()
   const chromeIcon = colorsConstants.mainColor.text;
   const renderItem = useCallback(
     ({ item }: { item: ChatItemModel }) => <ChatListItem item={item} onPress={() => onPressChat(item)} />,
@@ -153,23 +140,23 @@ export const ChatsView = memo(function ChatsView({
           },
         ]}
       />
-
+<View style={styles.screen}>
       <View style={styles.filterRow}>
-        <View style={{flex:1}}>
-        <AppTextField
-          mode='picker'
-          testID='chats-filter'
-          value={filterLabel}
-          onChangeText={() => null}
-          inputRowStyle={{
-            flex:1,
-            backgroundColor:colorsConstants.mainColor.background,
-            borderColor:colorsConstants.footerLink.background,
-            borderWidth: 1,
-          }}
-          onPress={onPressFilter}
+        <View style={{ flex: 1 }}>
+          <AppTextField
+            mode='picker'
+            testID='chats-filter'
+            value={filterLabel}
+            onChangeText={() => null}
+            inputRowStyle={{
+              flex: 1,
+              backgroundColor: colorsConstants.mainColor.background,
+              borderColor: colorsConstants.footerLink.background,
+              borderWidth: 1,
+            }}
+            onPress={onPressFilter}
           />
-          </View>
+        </View>
         <Pressable accessibilityRole='button' onPress={onPressSearch} style={styles.searchBtn} testID='chats-search'>
           <SymbolView name='magnifyingglass' size={18} tintColor={chromeIcon} />
         </Pressable>
@@ -187,6 +174,8 @@ export const ChatsView = memo(function ChatsView({
         ListEmptyComponent={ListEmptyComponent}
         ListFooterComponent={<View style={styles.listFooter} />}
       />
+</View>
+
     </>
 
   );

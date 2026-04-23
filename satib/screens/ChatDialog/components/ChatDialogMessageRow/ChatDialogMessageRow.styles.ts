@@ -1,9 +1,8 @@
+import { colors as colorsConstants } from '@/constants/Colors';
+import { s, vs } from '@/utils/scale';
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
-
-export function createChatDialogMessageRowStyles(colors: AppRestyleTheme['colors']) {
+export function createChatDialogMessageRowStyles() {
   return StyleSheet.create({
     row: { width: '100%' },
     rowOther: { alignItems: 'flex-start' },
@@ -15,9 +14,9 @@ export function createChatDialogMessageRowStyles(colors: AppRestyleTheme['colors
       paddingTop: vs(4),
       paddingBottom: vs(4),
     },
-    otherBubble: { backgroundColor: colors.chatDialogBubbleIncoming },
-    mineBubble: { backgroundColor: colors.chatDialogBubbleIncoming },
-    messageText: { color: colors.chatDialogMessageText },
+    otherBubble: { backgroundColor: '#FFFFFF',minWidth: s(90) },
+    mineBubble: { backgroundColor: '#027BD51A',minWidth: s(90) },
+    messageText: { color: colorsConstants.footerLink.text },
     metaRow: {
       marginTop: vs(4),
       flexDirection: 'row',
@@ -25,7 +24,7 @@ export function createChatDialogMessageRowStyles(colors: AppRestyleTheme['colors
       justifyContent: 'flex-end',
       gap: s(4),
     },
-    timeText: { color: colors.chatDialogMetaTime, fontSize: s(10), lineHeight: vs(10) },
-    messageHighlight: { fontWeight: '400', fontSize: s(14), lineHeight: vs(16), letterSpacing: -0.4 },
+    timeText: { color: colorsConstants.footerLink.text, fontSize: s(10), lineHeight: vs(10),fontFamily: 'InterLight' },
+    messageHighlight: { color: colorsConstants.mainColor.text, fontWeight: '400', fontSize: s(14), lineHeight: vs(16), letterSpacing: -0.4 },
   });
 }

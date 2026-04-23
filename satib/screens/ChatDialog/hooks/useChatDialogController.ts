@@ -6,7 +6,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-
+import { Keyboard } from 'react-native';
 import type { AppRestyleTheme } from '@/theme';
 import { parseApiError } from '@/api/http/httpError';
 import {
@@ -17,14 +17,6 @@ import {
   writeChatBlockedByMe,
 } from '@/api/chats';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
-import { chatRealtimeBus } from '@/api/chats/chatRealtimeBus';
-import {
-  emitChatReadIfConnected,
-  emitChatSendMessageIfConnected,
-  emitChatTypingIfConnected,
-  isSatibChatRealtimeEnabled,
-} from '@/api/chats/chatSocketService';
-import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -42,8 +34,6 @@ import { buildChatSearchModalItems } from '../domain/buildChatSearchModalItems';
 const CHAT_SEARCH_ROW_CLEAR = '__clear__';
 const CHAT_SEARCH_ROW_NOMATCH = '__nomatch__';
 const MESSAGE_SEARCH_PREVIEW_MAX_LEN = 100;
-const OUTGOING_TYPING_DEBOUNCE_MS = 450;
-const OUTGOING_TYPING_IDLE_STOP_MS = 3000;
 
 const CHAT_DIALOG_MENU_IDS = {
   SEARCH_MESSAGES: 'search-messages',
@@ -112,22 +102,33 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   const copy = useChatDialogCustomText();
   const [readSyncNonce, setReadSyncNonce] = useState(0);
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
-  const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
-  const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
-  const { visible: deleteChatVisible, show: showDeleteChat, hide: hideDeleteChat } = useModalVisible();
+  const {
+    visible: blockConfirmVisible,
+    show: showBlockConfirm,
+    hide: hideBlockConfirm,
+  } = useModalVisible();
+  const {
+    visible: blockedVisible,
+    show: showBlockedSuccess,
+    hide: hideBlockedSuccess,
+  } = useModalVisible();
+  const {
+    visible: deleteChatVisible,
+    show: showDeleteChat,
+    hide: hideDeleteChat,
+  } = useModalVisible();
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
   const { visible: sendErrorVisible, show: showSendError, hide: hideSendError } = useModalVisible();
   const [sendErrorDescription, setSendErrorDescription] = useState('');
   const [sendErrorBlockedByMe, setSendErrorBlockedByMe] = useState(false);
   const [draftMessage, setDraftMessage] = useState('');
   const [messagesSearch, setMessagesSearch] = useState('');
-  const [scrollToMessageRequest, setScrollToMessageRequest] = useState<{ messageId: string; nonce: number } | null>(
-    null
-  );
+  const [scrollToMessageRequest, setScrollToMessageRequest] = useState<{
+    messageId: string;
+    nonce: number;
+  } | null>(null);
   const scrollJumpNonceRef = useRef(0);
   const LIMIT = 50;
-  const outgoingTypingDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const outgoingTypingIdleRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { chatId, title, listingId: listingIdRaw, blockedByMe: blockedByMeParam } = route.params;
   const listingId = (listingIdRaw ?? '').trim();
@@ -137,46 +138,9 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   });
   const effectiveBlockedByMe = blockedByMeLocal;
 
-  const clearOutgoingTypingTimers = useCallback(() => {
-    if (outgoingTypingDebounceRef.current) {
-      clearTimeout(outgoingTypingDebounceRef.current);
-      outgoingTypingDebounceRef.current = null;
-    }
-    if (outgoingTypingIdleRef.current) {
-      clearTimeout(outgoingTypingIdleRef.current);
-      outgoingTypingIdleRef.current = null;
-    }
+  const onComposerDraftChange = useCallback((text: string) => {
+    setDraftMessage(text);
   }, []);
-
-  const flushOutgoingTypingFalse = useCallback(() => {
-    clearOutgoingTypingTimers();
-    const id = String(chatId).trim();
-    if (!id || effectiveBlockedByMe) return;
-    emitChatTypingIfConnected({ chatId: id, typing: false });
-  }, [chatId, clearOutgoingTypingTimers, effectiveBlockedByMe]);
-
-  const onComposerDraftChange = useCallback(
-    (text: string) => {
-      setDraftMessage(text);
-      if (effectiveBlockedByMe || !String(chatId).trim()) return;
-      clearOutgoingTypingTimers();
-      if (!isSatibChatRealtimeEnabled()) return;
-      const id = String(chatId).trim();
-      if (!text.trim()) {
-        emitChatTypingIfConnected({ chatId: id, typing: false });
-        return;
-      }
-      outgoingTypingDebounceRef.current = setTimeout(() => {
-        outgoingTypingDebounceRef.current = null;
-        emitChatTypingIfConnected({ chatId: id, typing: true });
-      }, OUTGOING_TYPING_DEBOUNCE_MS);
-      outgoingTypingIdleRef.current = setTimeout(() => {
-        outgoingTypingIdleRef.current = null;
-        emitChatTypingIfConnected({ chatId: id, typing: false });
-      }, OUTGOING_TYPING_IDLE_STOP_MS);
-    },
-    [chatId, clearOutgoingTypingTimers, effectiveBlockedByMe],
-  );
 
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   useFocusEffect(
@@ -184,10 +148,9 @@ export function useChatDialogController(): UseChatDialogControllerResult {
       hideBottomTabs();
       setReadSyncNonce((n) => n + 1);
       return () => {
-        flushOutgoingTypingFalse();
         showBottomTabs();
       };
-    }, [flushOutgoingTypingFalse, hideBottomTabs, showBottomTabs]),
+    }, [hideBottomTabs, showBottomTabs])
   );
 
   useEffect(() => {
@@ -206,35 +169,6 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     showBriefHintToast(i18n._(t`Не удалось открыть чат`));
     navigation.replace(APP_ROUTER.Chats as 'Chats');
   }, [chatId, i18n, navigation]);
-
-  const [companionTypingHint, setCompanionTypingHint] = useState<string | null>(null);
-  const typingClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const unsub = chatRealtimeBus.on('chat:typing', (p) => {
-      if (p.chatId !== chatId) return;
-      const mine = normalizeChatUserId(myUserId);
-      const actor = normalizeChatUserId(p.userId ?? undefined);
-      if (mine && actor && actor === mine) return;
-      if (typingClearTimerRef.current) {
-        clearTimeout(typingClearTimerRef.current);
-        typingClearTimerRef.current = null;
-      }
-      if (!p.typing) {
-        setCompanionTypingHint(null);
-        return;
-      }
-      setCompanionTypingHint(i18n._(t`Собеседник печатает…`));
-      typingClearTimerRef.current = setTimeout(() => {
-        setCompanionTypingHint(null);
-        typingClearTimerRef.current = null;
-      }, 4000);
-    });
-    return () => {
-      unsub();
-      if (typingClearTimerRef.current) clearTimeout(typingClearTimerRef.current);
-    };
-  }, [chatId, i18n, myUserId]);
 
   const messagesQuery = useInfiniteQuery({
     queryKey: ['chats', 'messages', chatId],
@@ -258,8 +192,21 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   const flatMessages = useMemo(() => {
     const pages = messagesQuery.data?.pages ?? [];
     const mergedDesc = pages.flat();
-    const asc = [...mergedDesc].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-    return asc;
+    const asc = [...mergedDesc].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+
+    // API pagination may return boundary overlaps; keep only first occurrence per message id.
+    const seenIds = new Set<string>();
+    const uniqueAsc = asc.filter((message) => {
+      const id = String(message.id ?? '').trim();
+      if (!id) return true;
+      if (seenIds.has(id)) return false;
+      seenIds.add(id);
+      return true;
+    });
+
+    return uniqueAsc;
   }, [messagesQuery.data]);
 
   const searchMatchDtos = useMemo(
@@ -291,9 +238,7 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   const incomingMessageIds = useMemo(() => {
     const mine = normalizeChatUserId(myUserId);
     if (!mine) return [] as string[];
-    return flatMessages
-      .filter((m) => normalizeChatUserId(m.senderId) !== mine)
-      .map((m) => m.id);
+    return flatMessages.filter((m) => normalizeChatUserId(m.senderId) !== mine).map((m) => m.id);
   }, [flatMessages, myUserId]);
 
   const incomingMessagesFingerprint = useMemo(() => {
@@ -301,24 +246,26 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     const head = incomingMessageIds[0];
     const tail = incomingMessageIds[incomingMessageIds.length - 1];
     return `${chatId}:${incomingMessageIds.length}:${head}:${tail}`;
-  }, [chatId, incomingMessageIds.length, incomingMessageIds[0], incomingMessageIds[incomingMessageIds.length - 1]]);
+  }, [
+    chatId,
+    incomingMessageIds.length,
+    incomingMessageIds[0],
+    incomingMessageIds[incomingMessageIds.length - 1],
+  ]);
 
   useEffect(() => {
-    if (!chatId || !normalizeChatUserId(myUserId) || !messagesQuery.isSuccess || incomingMessageIds.length === 0) {
+    if (
+      !chatId ||
+      !normalizeChatUserId(myUserId) ||
+      !messagesQuery.isSuccess ||
+      incomingMessageIds.length === 0
+    ) {
       return;
     }
     let cancelled = false;
-    const cid = String(chatId).trim();
     void (async () => {
-      const results = await Promise.allSettled(incomingMessageIds.map((id) => chatsApi.markMessageRead(id)));
+      await Promise.allSettled(incomingMessageIds.map((id) => chatsApi.markMessageRead(id)));
       if (cancelled) return;
-      if (isSatibChatRealtimeEnabled() && cid) {
-        results.forEach((res, idx) => {
-          if (res.status === 'fulfilled' && res.value?.ok) {
-            emitChatReadIfConnected({ chatId: cid, messageId: incomingMessageIds[idx] });
-          }
-        });
-      }
       invalidateChatsOnRemoteUpdate(qc, chatId);
     })();
     return () => {
@@ -327,16 +274,8 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   }, [chatId, myUserId, messagesQuery.isSuccess, incomingMessagesFingerprint, readSyncNonce, qc]);
 
   const sendMutation = useMutation({
-    mutationFn: async (content: string) => {
-      const tempId = generateIdempotencyKey();
-      const id = String(chatId).trim();
-      if (isSatibChatRealtimeEnabled() && id) {
-        emitChatSendMessageIfConnected({ chatId: id, content, tempId });
-      }
-      return chatsApi.sendMessage(chatId, content, { tempId });
-    },
+    mutationFn: async (content: string) => chatsApi.sendMessage(chatId, content),
     onSuccess: () => {
-      flushOutgoingTypingFalse();
       void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
       void qc.invalidateQueries({ queryKey: ['chats', 'list'] });
     },
@@ -454,8 +393,12 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     () => [
       { id: CHAT_DIALOG_MENU_IDS.SEARCH_MESSAGES, label: i18n._(t`Поиск по сообщениям`) },
       {
-        id: effectiveBlockedByMe ? CHAT_DIALOG_MENU_IDS.UNBLOCK_USER : CHAT_DIALOG_MENU_IDS.BLOCK_USER,
-        label: effectiveBlockedByMe ? i18n._(t`Разблокировать пользователя`) : i18n._(t`Заблокировать пользователя`),
+        id: effectiveBlockedByMe
+          ? CHAT_DIALOG_MENU_IDS.UNBLOCK_USER
+          : CHAT_DIALOG_MENU_IDS.BLOCK_USER,
+        label: effectiveBlockedByMe
+          ? i18n._(t`Разблокировать пользователя`)
+          : i18n._(t`Заблокировать пользователя`),
       },
       { id: CHAT_DIALOG_MENU_IDS.DELETE_CHAT, label: i18n._(t`Удалить чат`) },
     ],
@@ -482,7 +425,7 @@ export function useChatDialogController(): UseChatDialogControllerResult {
         void messagesQuery.fetchNextPage();
       },
       draftMessage,
-      composerStatusHint: companionTypingHint,
+      composerStatusHint: undefined,
       onPressBack,
       onPressMenu,
       onPressTitle: listingId ? onPressListingTitle : undefined,
@@ -492,22 +435,20 @@ export function useChatDialogController(): UseChatDialogControllerResult {
       onPressSend: () => {
         const text = draftMessage.trim();
         if (!text || !chatId) return;
-        flushOutgoingTypingFalse();
-        setDraftMessage('');
         sendMutation.mutate(text);
+        setDraftMessage('');
+        Keyboard.dismiss();
       },
       showComposer: !effectiveBlockedByMe,
     }),
     [
       chatId,
       copy,
-      flushOutgoingTypingFalse,
       handleScrollToMessageRequestHandled,
       onComposerDraftChange,
       listingId,
       onPressListingTitle,
       draftMessage,
-      companionTypingHint,
       flatMessages,
       tailMessageId,
       scrollToMessageRequest,
@@ -560,7 +501,9 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     blockedVisible,
     hideBlockedSuccess,
     sendErrorVisible,
-    sendErrorTitle: sendErrorBlockedByMe ? i18n._(t`Пользователь заблокирован`) : i18n._(t`Сообщение не отправлено`),
+    sendErrorTitle: sendErrorBlockedByMe
+      ? i18n._(t`Пользователь заблокирован`)
+      : i18n._(t`Сообщение не отправлено`),
     sendErrorPrimaryLabel: sendErrorBlockedByMe ? i18n._(t`ОК`) : i18n._(t`Понятно`),
     sendErrorSecondaryLabel: sendErrorBlockedByMe ? i18n._(t`Разблокировать`) : undefined,
     sendErrorDescription,
@@ -590,4 +533,3 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     viewProps,
   };
 }
-

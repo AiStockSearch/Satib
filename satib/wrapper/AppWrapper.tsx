@@ -6,7 +6,6 @@ import {
   FavoriteReconcileEventBridge,
   FavoriteRemoteSyncProvider,
 } from '@/core/favorites';
-import { ConsoleLogger } from '@/core/logger';
 import { NotificationSessionCleanup, PushNotificationsRuntime } from '@/core/notifications';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
@@ -15,8 +14,12 @@ import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { AppRestyleProvider } from '@/theme';
 import { registerExpoNotificationHandler } from '@/utils/notificationsBootstrap';
-import { AppAuthRuntime, ChatsQuerySyncBridge, NotificationQueryInvalidationBridge, ThemedAppShell } from '@/wrapper/AppAuthRuntime';
-import { AppChatSocketBridge } from '@/wrapper/AppChatSocketBridge';
+import {
+  AppAuthRuntime,
+  ChatsQuerySyncBridge,
+  NotificationQueryInvalidationBridge,
+  ThemedAppShell,
+} from '@/wrapper/AppAuthRuntime';
 import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import React, { useEffect, useMemo } from 'react';
@@ -65,7 +68,6 @@ export const AppWrapper = ({
                         <AppAuthRuntime eventBus={eventBus} />
                         <NotificationQueryInvalidationBridge />
                         <ChatsQuerySyncBridge />
-                        <AppChatSocketBridge />
                         <WalletProvider>
                           <MarketProvider>
                             <SearchProvider>

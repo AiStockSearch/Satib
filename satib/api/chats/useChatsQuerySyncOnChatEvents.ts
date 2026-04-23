@@ -6,7 +6,7 @@ import { invalidateChatsOnRemoteUpdate } from './chatsQueriesInvalidate';
 
 /**
  * Синхронизация React Query с шиной `chat:message_received` (FCM → `PushRouter`, нативный JSON WS → `WebSocketManager`).
- * Socket.IO чат-realtime (`chatSocketService`) инвалидирует кэш напрямую; эта шина — для push/прочих источников.
+ * Используется для push/прочих внешних источников обновления.
  */
 export function useChatsQuerySyncOnChatEvents(): void {
   const queryClient = useQueryClient();

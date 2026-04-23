@@ -1,11 +1,9 @@
 import { StyleSheet } from 'react-native';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 export function createChatDialogComposerStyles(
-  colors: AppRestyleTheme['colors'],
-  composerBottomPad: number
 ) {
   return StyleSheet.create({
     composerKeyboardWrap: {
@@ -22,11 +20,12 @@ export function createChatDialogComposerStyles(
     inputBarWrap: {
       paddingHorizontal: s(12),
       paddingTop: vs(8),
-      paddingBottom: composerBottomPad,
+      paddingBottom: vs(10),
     },
     inputBar: {
       borderRadius: 14,
-      backgroundColor: colors.chatDialogInputBarBg,
+      borderWidth: 1,
+      borderColor: colorsConstants.footerLink.text,
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: s(8),
@@ -42,19 +41,20 @@ export function createChatDialogComposerStyles(
     },
     input: {
       flex: 1,
-      color: colors.chatDialogMessageText,
+      color: colorsConstants.mainColor.text,
       fontSize: s(14),
+      fontWeight: '700',
       lineHeight: vs(16),
-      paddingVertical: 0,
-      paddingHorizontal: 0,
+      paddingVertical: vs(4),
+      paddingHorizontal: s(4),
       maxHeight: vs(100),
     },
     sendBtn: {
       width: s(30),
       borderWidth: 1,
       height: s(30),
-      borderColor:'#4CB1F3',
-      backgroundColor:'#F2F6F9',
+      borderColor: colorsConstants.external.text,
+      backgroundColor: colorsConstants.footerLink.background,
       borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',

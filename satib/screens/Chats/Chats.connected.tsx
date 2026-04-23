@@ -11,7 +11,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { ChatsView } from './Chats.screen';
 import { useChatsCopy } from './hooks/useChatsCopy';
 import { useChatsController } from './hooks/useChatsController';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 const styles = StyleSheet.create({
   loader: {
     flex: 1,
@@ -28,7 +28,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
   const { viewProps, filterModal, searchModal, isInitialLoading } = useChatsController({
     navigation,
     copy,
-    screenBg: theme.colors.chatListScreenCanvas,
+    screenBg: colorsConstants.mainColor.background,
   });
 
   if (isInitialLoading) {
