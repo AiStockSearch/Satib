@@ -71,6 +71,20 @@ describe('useRealtyMapController', () => {
     expect(result.current.selectedListingId).toBeNull();
   });
 
+  it('clears selected listing id when map is pressed', () => {
+    const { result } = renderHook(() => useRealtyMapController());
+
+    act(() => {
+      result.current.onActiveListingChange?.('listing-42');
+    });
+    expect(result.current.selectedListingId).toBe('listing-42');
+
+    act(() => {
+      result.current.onMapPress?.();
+    });
+    expect(result.current.selectedListingId).toBeNull();
+  });
+
   it('starts pipeline after mapReady and exposes debounced bbox key', () => {
     const { result } = renderHook(() => useRealtyMapController());
 

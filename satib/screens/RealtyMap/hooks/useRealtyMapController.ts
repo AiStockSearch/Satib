@@ -44,6 +44,7 @@ type RealtyMapControllerActions = {
   onMyLocation?: () => void;
   onZoomIn?: () => void;
   onZoomOut?: () => void;
+  onMapPress?: () => void;
   onAddressSelect?: (address: RealtyMapAddressOption) => void;
 };
 
@@ -123,6 +124,11 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
     setSelectedListingId(listingId);
   }, []);
 
+  const onMapPress = useCallback(() => {
+    setSelectedListingId(null);
+    options?.actions?.onMapPress?.();
+  }, [options?.actions]);
+
   useEffect(() => {
     if (!debouncedBbox) {
       setLastFetchBboxKey(null);
@@ -142,6 +148,7 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
       isAddressSearchVisible,
       selectedAddress,
       onMapReady,
+      onMapPress,
       onRegionChangeComplete,
       onActiveListingChange,
       onMyLocationPress,
@@ -164,6 +171,7 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
       onActiveListingChange,
       onCloseAddressSearch,
       onMapReady,
+      onMapPress,
       onMyLocationPress,
       onOpenAddressSearch,
       onRegionChangeComplete,

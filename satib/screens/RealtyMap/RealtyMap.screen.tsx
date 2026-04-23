@@ -1,6 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import { Trans } from '@lingui/macro';
 import { StyleSheet, View } from 'react-native';
+import type { Region } from 'react-native-maps';
 
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
@@ -14,9 +15,16 @@ import { RealtyMapCrashBoundary } from './components/RealtyMapCrashBoundary/Real
 type Props = {
   controller: RealtyMapController;
   CanvasComponent?: React.ComponentType<RealtyMapCanvasProps>;
+  mapRef?: React.RefObject<any>;
+  initialRegion?: Region;
 };
 
-export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, CanvasComponent = RealtyMapCanvas }: Props) {
+export const RealtyMapScreen = memo(function RealtyMapScreen({
+  controller,
+  CanvasComponent = RealtyMapCanvas,
+  mapRef,
+  initialRegion,
+}: Props) {
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -33,6 +41,15 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, Canva
           justifyContent: 'center',
           backgroundColor: colorsConstants.mainColor.background,
         },
+        pointCard: {
+          position: 'absolute',
+          left: 16,
+          right: 16,
+          bottom: 24,
+          borderRadius: 12,
+          padding: 12,
+          backgroundColor: colorsConstants.mainColor.background,
+        },
       }),
     [],
   );
@@ -41,9 +58,12 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, Canva
     <View style={styles.root}>
       <RealtyMapCrashBoundary>
         <CanvasComponent
+          mapRef={mapRef}
           testID='realty-map-canvas'
           style={styles.map}
+          initialRegion={initialRegion}
           onMapReady={controller.onMapReady}
+          onMapPress={controller.onMapPress}
           onRegionChangeComplete={controller.onRegionChangeComplete}
           markers={controller.markerDataset}
           activeListingId={controller.selectedListingId}
@@ -66,6 +86,21 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, Canva
           <Typography weight='medium'>
             <Trans>Загрузка карты...</Trans>
           </Typography>
+        </View>
+      ) : null}
+      {controller.selectedListingId ? (
+        <View testID='realty-map-point-card' style={styles.pointCard}>
+          <Typography weight='medium'>{controller.selectedPoint?.title ?? 'Объявление'}</Typography>
+          <Typography>
+            {controller.selectedPoint?.priceLabel ??
+              controller.selectedPoint?.price?.toString() ??
+              'Цена уточняется'}
+          </Typography>
+          {controller.isPointLoading ? (
+            <Typography>
+              <Trans>Загрузка...</Trans>
+            </Typography>
+          ) : null}
         </View>
       ) : null}
     </View>

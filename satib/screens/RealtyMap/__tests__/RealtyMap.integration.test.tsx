@@ -1,24 +1,73 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Pressable, View } from 'react-native';
+import { useRoute } from '@react-navigation/native';
 
 import { adsApi } from '@/api/ads';
 import type { MapMarker } from '@/api/ads/ads.types';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import type { RealtyMapController } from '@/screens/RealtyMap/RealtyMap.types';
 import { REALTY_MAP_VIEWPORT_DEBOUNCE_MS } from '@/screens/RealtyMap/RealtyMap.types';
-import type { RealtyMapCanvasProps } from '@/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas';
-import { useMapMarkersQuery } from '@/screens/RealtyMap/data/useMapMarkersQuery';
-import { useRealtyMapController } from '@/screens/RealtyMap/hooks/useRealtyMapController';
+import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
-import { RealtyMapScreen } from '../RealtyMap.screen';
+import { RealtyMapConnected } from '../RealtyMap.connected';
 
 jest.mock('@/api/ads', () => ({
   adsApi: {
     searchMap: jest.fn(),
+    searchMapPoint: jest.fn(),
   },
 }));
+
+jest.mock('@react-navigation/native', () => ({
+  useRoute: jest.fn(),
+}));
+
+jest.mock('@/utils/requestUserGeolocation', () => ({
+  requestUserGeolocation: jest.fn(),
+}));
+
+jest.mock('@/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas', () => {
+  const React = require('react');
+  const { Pressable, View } = require('react-native');
+
+  function IntegrationCanvas({
+    onMapReady,
+    onRegionChangeComplete,
+    markers = [],
+    onActiveListingChange,
+    onMapPress,
+  }: any) {
+    return (
+      <View>
+        <Pressable testID='realty-map-on-ready-trigger' onPress={onMapReady} />
+        <Pressable
+          testID='realty-map-on-region-trigger'
+          onPress={() =>
+            onRegionChangeComplete({
+              latitude: 41.31,
+              longitude: 69.24,
+              latitudeDelta: 0.16,
+              longitudeDelta: 0.16,
+            })
+          }
+        />
+        <Pressable testID='realty-map-empty-tap-trigger' onPress={onMapPress} />
+        {markers.length > 0 ? (
+          <Pressable
+            testID={`realty-marker-${markers[0]?.listingId}`}
+            onPress={() => onActiveListingChange?.(markers[0]?.listingId ?? null)}
+          />
+        ) : null}
+      </View>
+    );
+  }
+
+  return {
+    __esModule: true,
+    RealtyMapCanvas: IntegrationCanvas,
+  };
+});
 
 const BASE_MARKER: MapMarker = {
   listingId: '1',
@@ -33,74 +82,43 @@ const BASE_MARKER: MapMarker = {
   title: 'Listing 1',
 };
 
-function IntegrationCanvas({
-  onMapReady,
-  onRegionChangeComplete,
-  markers = [],
-  activeListingId,
-  onActiveListingChange,
-}: RealtyMapCanvasProps) {
-  return (
-    <View>
-      <Pressable testID='realty-map-on-ready-trigger' onPress={onMapReady} />
-      <Pressable
-        testID='realty-map-on-region-trigger'
-        onPress={() =>
-          onRegionChangeComplete({
-            latitude: 41.31,
-            longitude: 69.24,
-            latitudeDelta: 0.16,
-            longitudeDelta: 0.16,
-          })
-        }
-      />
-      {markers.length > 0 ? (
-        <Pressable
-          testID={`realty-marker-${markers[0]?.listingId}`}
-          onPress={() => onActiveListingChange?.(markers[0]?.listingId ?? null)}
-        />
-      ) : null}
-      {activeListingId ? <View testID='realty-map-point-card' /> : null}
-    </View>
-  );
-}
-
-function RealtyMapIntegrationFixture() {
-  const baseController = useRealtyMapController();
-  const markersQuery = useMapMarkersQuery({
-    bbox: baseController.debouncedBbox ?? { ne_lat: 0, ne_lng: 0, sw_lat: 0, sw_lng: 0 },
-    subcategory: 'buy-home',
-    zoomBucket: 12,
-    enabled: baseController.mapReady && Boolean(baseController.debouncedBbox),
-  });
-
-  const controller: RealtyMapController = useMemo(
-    () => ({
-      ...baseController,
-      markerDataset: markersQuery.data ?? [],
-    }),
-    [baseController, markersQuery.data],
-  );
-
-  return <RealtyMapScreen controller={controller} CanvasComponent={IntegrationCanvas} />;
-}
-
 describe('RealtyMap.integration', () => {
   const mockSearchMap = adsApi.searchMap as jest.MockedFunction<typeof adsApi.searchMap>;
+  const mockSearchMapPoint = adsApi.searchMapPoint as jest.MockedFunction<typeof adsApi.searchMapPoint>;
+  const mockUseRoute = useRoute as jest.MockedFunction<typeof useRoute>;
+  const mockRequestUserGeolocation = requestUserGeolocation as jest.MockedFunction<typeof requestUserGeolocation>;
 
   beforeEach(() => {
     jest.clearAllMocks();
     mockSearchMap.mockResolvedValue([BASE_MARKER]);
+    mockSearchMapPoint.mockResolvedValue({
+      listingId: '1',
+      latitude: 41.31,
+      longitude: 69.24,
+      title: 'Listing point',
+      price: 120000,
+      currency: 'UZS',
+      priceLabel: '120 000',
+      categorySlug: 'realty',
+      subcategorySlug: 'buy-home',
+      isFavorite: false,
+    });
+    mockUseRoute.mockReturnValue({
+      key: 'RealtyMap-test',
+      name: 'RealtyMap',
+      params: { initialSubcategory: 'buy-home' },
+    } as any);
+    mockRequestUserGeolocation.mockResolvedValue({ ok: false, reason: 'unavailable' });
   });
 
-  it('loads realty map flow: mapReady -> render marker -> open point card on marker press', async () => {
+  it('runs runtime branch via RealtyMapConnected: markers query, point query and clear selection on empty tap', async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     });
     const screen = render(
       <QueryClientProvider client={queryClient}>
         <LinguiProvider>
-          <RealtyMapIntegrationFixture />
+          <RealtyMapConnected />
         </LinguiProvider>
       </QueryClientProvider>,
     );
@@ -141,6 +159,12 @@ describe('RealtyMap.integration', () => {
 
     fireEvent.press(screen.getByTestId('realty-marker-1'));
 
+    await waitFor(() => {
+      expect(mockSearchMapPoint).toHaveBeenCalledWith({ listingId: '1' });
+    });
     expect(screen.getByTestId('realty-map-point-card')).toBeTruthy();
+
+    fireEvent.press(screen.getByTestId('realty-map-empty-tap-trigger'));
+    expect(screen.queryByTestId('realty-map-point-card')).toBeNull();
   });
 });

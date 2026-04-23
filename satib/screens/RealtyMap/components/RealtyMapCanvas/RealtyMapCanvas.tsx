@@ -21,8 +21,11 @@ type MarkerCluster = {
 export type RealtyMapCanvasProps = {
   testID?: string;
   style?: StyleProp<ViewStyle>;
+  mapRef?: React.RefObject<RealtyMapCanvasRef | null>;
   onMapReady: () => void;
+  onMapPress?: () => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
+  initialRegion?: Region;
   markers?: RealtyMapMarkerItem[];
   activeListingId?: string | null;
   onActiveListingChange?: (listingId: string | null) => void;
@@ -62,8 +65,11 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
     {
       style,
       testID,
+      mapRef,
       onMapReady,
+      onMapPress,
       onRegionChangeComplete,
+      initialRegion = INITIAL_REGION,
       markers = [],
       activeListingId,
       onActiveListingChange,
@@ -143,11 +149,12 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
     return (
       <View style={styles.mapWrap}>
         <MapView
-          ref={ref}
+          ref={mapRef ?? ref}
           style={style}
           testID={testID}
-          initialRegion={INITIAL_REGION}
+          initialRegion={initialRegion}
           onMapReady={onMapReady}
+          onPress={onMapPress}
           onRegionChangeComplete={onRegionChangeComplete}
         >
           {markerClusters.map((cluster, index) => {

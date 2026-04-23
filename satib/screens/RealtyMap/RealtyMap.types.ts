@@ -2,7 +2,7 @@ import type {
   BoundingBox,
   BoundingBoxClampLimits,
 } from '@/screens/RealtyMap/domain/mapViewportGuards';
-import type { MapMarker } from '@/api/ads/ads.types';
+import type { MapMarker, MapPoint } from '@/api/ads/ads.types';
 
 export type RealtyMapRegion = {
   latitude: number;
@@ -42,6 +42,7 @@ export type RealtyMapAddressOption = {
 
 export type RealtyMapController = RealtyMapControllerState & {
   onMapReady: () => void;
+  onMapPress?: () => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
   onActiveListingChange?: (listingId: string | null) => void;
   isAddressSearchVisible?: boolean;
@@ -52,5 +53,7 @@ export type RealtyMapController = RealtyMapControllerState & {
   onOpenAddressSearch?: () => void;
   onCloseAddressSearch?: () => void;
   onSelectAddress?: (address: RealtyMapAddressOption) => void;
+  selectedPoint?: MapPoint | null;
+  isPointLoading?: boolean;
   debug: RealtyMapControllerDebugState;
 };
