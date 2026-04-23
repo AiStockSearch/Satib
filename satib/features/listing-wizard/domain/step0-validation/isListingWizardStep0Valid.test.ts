@@ -9,25 +9,12 @@ const root = mapCategoryTreeDtoToWizardNode({
 });
 
 describe('isListingWizardStep0Valid', () => {
-  it('is false when title too short', () => {
+  it('is true for leaf path regardless of title (title заполняется не обязателен для «Далее»)', () => {
     expect(
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: 'a',
-          categoryPath: [{ id: 'leaf', title: 'Leaf' }],
-        },
-        root,
-      ),
-    ).toBe(false);
-  });
-
-  it('is true when title has minimum allowed length', () => {
-    expect(
-      isListingWizardStep0Valid(
-        {
-          ...initialListingWizardDraft,
-          title: 'ab',
+          title: '',
           categoryPath: [{ id: 'leaf', title: 'Leaf' }],
         },
         root,
@@ -35,22 +22,12 @@ describe('isListingWizardStep0Valid', () => {
     ).toBe(true);
   });
 
-  it('is false when title too long', () => {
-    const long = 'x'.repeat(81);
-    expect(
-      isListingWizardStep0Valid(
-        { ...initialListingWizardDraft, title: long, categoryPath: [{ id: 'leaf', title: 'Leaf' }] },
-        root,
-      ),
-    ).toBe(false);
-  });
-
   it('is false when root is null', () => {
     expect(
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: '0123456789012345',
+          title: '',
           categoryPath: [{ id: 'leaf', title: 'Leaf' }],
         },
         null,
@@ -59,17 +36,17 @@ describe('isListingWizardStep0Valid', () => {
   });
 
   it('is false when path empty', () => {
-    expect(isListingWizardStep0Valid({ ...initialListingWizardDraft, title: '0123456789012345', categoryPath: [] }, root)).toBe(
+    expect(isListingWizardStep0Valid({ ...initialListingWizardDraft, title: '', categoryPath: [] }, root)).toBe(
       false,
     );
   });
 
-  it('is true for trim-valid title and leaf path', () => {
+  it('is true for trim-agnostic leaf path (лист валиден)', () => {
     expect(
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: '  0123456789012345  ',
+          title: '  x  ',
           categoryPath: [{ id: 'leaf', title: 'Leaf' }],
         },
         root,
@@ -77,7 +54,7 @@ describe('isListingWizardStep0Valid', () => {
     ).toBe(true);
   });
 
-  it('is false when path does not end at leaf and categoryId does not match', () => {
+  it('is false when path does not end at leaf and single-segment toleration is off (нужен второй модал — лист)', () => {
     const deep = mapCategoryTreeDtoToWizardNode({
       id: 'r',
       title: 'R',
@@ -87,7 +64,7 @@ describe('isListingWizardStep0Valid', () => {
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: '0123456789012345',
+          title: '',
           categoryPath: [{ id: 'mid', title: 'Mid' }],
         },
         deep,
@@ -95,7 +72,7 @@ describe('isListingWizardStep0Valid', () => {
     ).toBe(false);
   });
 
-  it('is true when path targets an internal node that matches draft.categoryId (edit/republish)', () => {
+  it('is true when path targets an internal node that matches draft.categoryId (edit/republish toleration)', () => {
     const deep = mapCategoryTreeDtoToWizardNode({
       id: 'r',
       title: 'R',
@@ -105,13 +82,13 @@ describe('isListingWizardStep0Valid', () => {
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: '0123456789012345',
+          title: '',
           categoryId: 'mid',
           categoryPath: [{ id: 'mid', title: 'Mid' }],
         },
         deep,
+        { tolerateStep0SingleSegmentNonLeaf: true },
       ),
     ).toBe(true);
   });
 });
-

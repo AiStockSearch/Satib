@@ -31,6 +31,7 @@ function makeDraft(partial: Partial<ListingWizardDraft> = {}): ListingWizardDraf
     },
     description: 'a'.repeat(5),
     priceAmount: '',
+    priceCurrency: 'UZS',
     options: { exchangePossible: false, deliveryAvailable: false, negotiable: false },
     contacts: {
       type: 'private',
@@ -60,7 +61,7 @@ describe('listingWizardCanGoToStep', () => {
   });
 
   it('blocks to step 1 when step0 invalid', () => {
-    const d = makeDraft({ title: 'a' });
+    const d = makeDraft({ categoryPath: [], categoryId: null, subcategoryId: null });
     expect(
       listingWizardCanGoToStep({
         fromIndex: 0,

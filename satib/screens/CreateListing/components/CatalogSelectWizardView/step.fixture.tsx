@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { useTheme } from '@shopify/restyle';
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import type { AppRestyleTheme } from '@/theme';
 
@@ -13,7 +13,6 @@ const baseCopy = {
   categoryRowLabel: 'Категория',
   subcategoryRowLabel: 'Подкатегория',
   subcategoryRowPlaceholder: 'Выберите…',
-  refineCategoryRowLabel: 'Уточнить категорию',
   retryLabel: 'Повторить',
   goHomeLabel: 'На главную',
   treeLoadErrorDescription: 'Не удалось загрузить дерево категорий.',

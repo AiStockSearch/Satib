@@ -1,10 +1,8 @@
-import { useTheme } from '@shopify/restyle';
+import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
+import { s, vs } from '@/utils/scale';
 import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
-import { colors as colorsConstants } from '@/constants/Colors';
 import type { PaymentItemModel } from '../../Payments.types';
 
 type PaymentHistoryCardProps = {
@@ -98,6 +96,8 @@ function createStyles() {
     amountWrap: {
       flexDirection: 'column',
       gap: s(4),
+      position: 'absolute',
+      right:0
     },
     amount: {
       color: colorsConstants.mainColor.text,

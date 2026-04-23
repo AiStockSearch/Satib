@@ -56,7 +56,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     subcategoryValue,
     subcategoryDisabled,
   } = useMemo(() => {
-    const breadcrumbLen = breadcrumbSegments.length;
     const placeholder = copy.subcategoryRowPlaceholder;
     const categoryPrimaryValue =
       [categoryPath[0]?.title ?? '', breadcrumbSegments[0] ?? '', placeholder].find(Boolean) ?? '';

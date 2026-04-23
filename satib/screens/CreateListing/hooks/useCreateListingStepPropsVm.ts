@@ -260,6 +260,7 @@ export function useCreateListingStepPropsVm({
     categoryTreeRoot,
     step2Gate,
     minPhotos: 0,
+    step0TolerateSingleSegmentNonLeaf: flowOpts.flowMode === 'republish' || flowOpts.flowMode === 'edit',
   });
 
   const isReadyToPreviewOrPublish = gate.previewDecision.allowed;
@@ -284,14 +285,12 @@ export function useCreateListingStepPropsVm({
   const step0Copy = copy.step0;
 
   const onOpenSlotBlocked = useCallback(
-    (reason: 'need_category' | 'need_depth') => {
+    (reason: 'need_category') => {
       if (reason === 'need_category') {
         showBriefHintToast(copy.toasts.needCategory);
-        return;
       }
-      showBriefHintToast(copy.toasts.needFullCategoryPath);
     },
-    [copy.toasts.needCategory, copy.toasts.needFullCategoryPath]
+    [copy.toasts.needCategory],
   );
 
   const { onPressHeaderBack, onCloseModerationModal, onPressHeaderHome } = useCreateListingNavigationHandlers({
@@ -638,7 +637,6 @@ export function useCreateListingStepPropsVm({
     onOpenSlotBlocked,
     modalSlot0Title: step0Copy.modalSlot0Title,
     modalSlot1Title: step0Copy.modalSlot1Title,
-    modalSlot2Title: step0Copy.modalSlot2Title,
     closeLabel: step0Copy.closeLabel,
     searchPlaceholder: step0Copy.categoryModalSearchPlaceholder,
   };

@@ -42,6 +42,11 @@ export type CategoryTreeSearchModalProps = {
   searchPlaceholder: string;
   categoryTreeRoot: ListingWizardCategoryNode | null;
   initialPrefix: ListingWizardCategorySegment[];
+  /**
+   * При `initialPrefix` пустом: в поиске оставлять только верхний уровень (прямые дети корня API-дерева).
+   * Нужно для первой модалки мастера: сначала категория, затем вторая — лист в ветке.
+   */
+  searchRootChildrenOnly?: boolean;
   /** `leaf` — мастер объявления; `any` — фильтры (любой уровень). */
   completeOn: CategoryTreeSearchCompleteMode;
   onPickComplete: (path: ListingWizardCategorySegment[]) => void;

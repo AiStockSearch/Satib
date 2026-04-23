@@ -261,7 +261,7 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
       pickStr(L, 'location_line', 'locationLine', 'location_text', 'display_location', 'geo_title');
   }
 
-  const photosRaw = x.photos ?? x.images ?? x.media;
+  const photosRaw = x.photos ?? x.images ?? x.media??x.main_photo;
   let photos: AdPhotoDto[] = Array.isArray(photosRaw)
     ? (photosRaw.map(normalizePhoto).filter(Boolean) as AdPhotoDto[])
     : [];
@@ -274,6 +274,7 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
       'thumbnailUrl',
       'thumbnail_url',
       'main_photo_url',
+      'main_photo',
       'mainPhotoUrl',
       'coverUrl',
       'cover_url'

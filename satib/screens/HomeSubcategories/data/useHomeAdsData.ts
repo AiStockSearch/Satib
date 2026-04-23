@@ -108,14 +108,16 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     [copy, featuredQuery.data?.data]
   );
 
+  console.warn('adsFeedQuery.data?.pages', adsFeedQuery.data?.pages);
+
   const feedItems = useMemo(
     () =>
-      (adsFeedQuery.data?.pages ?? []).flatMap((p, pageIndex) =>
-        (p.data ?? []).map((ad, rowIndex) =>
-          mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, copy, {
+      (adsFeedQuery.data?.pages ?? []).flatMap((p, pageIndex) =>{
+        return (p.data ?? []).map((ad, rowIndex) =>{
+          return mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, copy, {
             listRowKey: `home-feed-${pageIndex}-${rowIndex}-${String(ad.id ?? rowIndex)}`,
-          })
-        )
+          })}
+        )}
       ),
     [adsFeedQuery.data?.pages, copy]
   );

@@ -67,8 +67,6 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           subcategoryRowPlaceholder: 'Select',
           modalSlot0Title: 'Slot0',
           modalSlot1Title: 'Slot1',
-          modalSlot2Title: 'Slot2',
-          refineCategoryRowLabel: 'Refine',
           closeLabel: 'Close',
           categoryModalSearchPlaceholder: 'Search',
           retryLabel: 'Retry',
@@ -329,7 +327,6 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
         onOpenSlotBlocked={jest.fn()}
         modalSlot0Title="Slot0"
         modalSlot1Title="Slot1"
-        modalSlot2Title="Slot2"
         closeLabel="Close"
         searchPlaceholder="Search"
       >
@@ -381,7 +378,6 @@ describe('CreateListingView', () => {
           onOpenSlotBlocked={jest.fn()}
           modalSlot0Title="Slot0"
           modalSlot1Title="Slot1"
-          modalSlot2Title="Slot2"
           closeLabel="Close"
           searchPlaceholder="Search"
         >

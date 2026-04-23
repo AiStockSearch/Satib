@@ -12,6 +12,8 @@ export type UseCreateListingWizardGateInput = {
   categoryTreeRoot: ListingWizardCategoryNode | null;
   step2Gate: ListingWizardStep2Gate;
   minPhotos: number;
+  /** republish/edit: путь с бэка может заканчиваться на не-лист (один сегмент). */
+  step0TolerateSingleSegmentNonLeaf: boolean;
 };
 
 export type UseCreateListingWizardGateResult = {
@@ -20,7 +22,7 @@ export type UseCreateListingWizardGateResult = {
 };
 
 export function useCreateListingWizardGate(input: UseCreateListingWizardGateInput): UseCreateListingWizardGateResult {
-  const { stepIndex, categoryTreeRoot, draft, step2Gate, minPhotos } = input;
+  const { stepIndex, categoryTreeRoot, draft, step2Gate, minPhotos, step0TolerateSingleSegmentNonLeaf } = input;
 
   const nextToIndex = Math.min(7, (stepIndex + 1) as number) as ListingWizardStepIndex;
 
@@ -31,6 +33,7 @@ export function useCreateListingWizardGate(input: UseCreateListingWizardGateInpu
     categoryTreeRoot,
     step2: step2Gate,
     minPhotos,
+    step0TolerateSingleSegmentNonLeaf,
   });
 
   const previewDecision: ListingWizardGoToStepDecision = listingWizardCanGoToStep({
@@ -40,6 +43,7 @@ export function useCreateListingWizardGate(input: UseCreateListingWizardGateInpu
     categoryTreeRoot,
     step2: step2Gate,
     minPhotos,
+    step0TolerateSingleSegmentNonLeaf,
   });
 
   return { nextDecision, previewDecision };

@@ -8,12 +8,11 @@ import type {
 
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 
-export type ListingWizardCategoryPickerSlot = 0 | 1 | 2;
+export type ListingWizardCategoryPickerSlot = 0 | 1;
 
 export type ListingWizardCategoryPickersContextValue = {
   openCategoryPicker: () => void;
   openSubcategoryPicker: () => void;
-  openRefineCategoryPicker: () => void;
 };
 
 const ListingWizardCategoryPickersContext = createContext<ListingWizardCategoryPickersContextValue | null>(
@@ -37,10 +36,9 @@ export type ListingWizardCategoryPickersProviderProps = {
   pickerCloseSignal: number;
   onPickerOpenChange: (open: boolean) => void;
   onSelectLeafPath: (path: ListingWizardCategorySegment[]) => void;
-  onOpenSlotBlocked: (reason: 'need_category' | 'need_depth') => void;
+  onOpenSlotBlocked: (reason: 'need_category') => void;
   modalSlot0Title: string;
   modalSlot1Title: string;
-  modalSlot2Title: string;
   closeLabel: string;
   searchPlaceholder: string;
 };
@@ -50,10 +48,8 @@ type ModalsProps = {
   categoryTreeRoot: ListingWizardCategoryNode | null;
   initial0: ListingWizardCategorySegment[];
   initial1: ListingWizardCategorySegment[];
-  initial2: ListingWizardCategorySegment[];
   modalSlot0Title: string;
   modalSlot1Title: string;
-  modalSlot2Title: string;
   closeLabel: string;
   searchPlaceholder: string;
   onRequestClose: () => void;
@@ -65,10 +61,8 @@ function ListingWizardCategoryPickersModals({
   categoryTreeRoot,
   initial0,
   initial1,
-  initial2,
   modalSlot0Title,
   modalSlot1Title,
-  modalSlot2Title,
   closeLabel,
   searchPlaceholder,
   onRequestClose,
@@ -93,7 +87,8 @@ function ListingWizardCategoryPickersModals({
         searchPlaceholder={searchPlaceholder}
         categoryTreeRoot={categoryTreeRoot}
         initialPrefix={initial0}
-        completeOn='leaf'
+        searchRootChildrenOnly
+        completeOn='any'
         onClose={onRequestClose}
         onPickComplete={closeAfterPick}
       />
@@ -105,18 +100,6 @@ function ListingWizardCategoryPickersModals({
         searchPlaceholder={searchPlaceholder}
         categoryTreeRoot={categoryTreeRoot}
         initialPrefix={initial1}
-        completeOn='leaf'
-        onClose={onRequestClose}
-        onPickComplete={closeAfterPick}
-      />
-      <CategoryTreeSearchModalConnected
-        visible={activeSlot === 2}
-        testIDPrefix='listing-wizard-category-modal-2'
-        title={modalSlot2Title}
-        closeLabel={closeLabel}
-        searchPlaceholder={searchPlaceholder}
-        categoryTreeRoot={categoryTreeRoot}
-        initialPrefix={initial2}
         completeOn='leaf'
         onClose={onRequestClose}
         onPickComplete={closeAfterPick}
@@ -137,7 +120,6 @@ export function ListingWizardCategoryPickersProvider({
   onOpenSlotBlocked,
   modalSlot0Title,
   modalSlot1Title,
-  modalSlot2Title,
   closeLabel,
   searchPlaceholder,
 }: ListingWizardCategoryPickersProviderProps) {
@@ -161,10 +143,6 @@ export function ListingWizardCategoryPickersProvider({
         onOpenSlotBlocked('need_category');
         return;
       }
-      if (slot === 2 && categoryPath.length < 3) {
-        onOpenSlotBlocked('need_depth');
-        return;
-      }
       setActiveSlot(slot);
     },
     [categoryPath.length, categoryTreeRoot, onOpenSlotBlocked, treeError, treeLoading],
@@ -174,14 +152,12 @@ export function ListingWizardCategoryPickersProvider({
     () => ({
       openCategoryPicker: () => tryOpen(0),
       openSubcategoryPicker: () => tryOpen(1),
-      openRefineCategoryPicker: () => tryOpen(2),
     }),
     [tryOpen],
   );
 
   const initial0 = useMemo<ListingWizardCategorySegment[]>(() => [], []);
   const initial1 = useMemo(() => categoryPath.slice(0, 1), [categoryPath]);
-  const initial2 = useMemo(() => categoryPath.slice(0, 2), [categoryPath]);
 
   return (
     <ListingWizardCategoryPickersContext.Provider value={ctx}>
@@ -191,10 +167,8 @@ export function ListingWizardCategoryPickersProvider({
         categoryTreeRoot={categoryTreeRoot}
         initial0={initial0}
         initial1={initial1}
-        initial2={initial2}
         modalSlot0Title={modalSlot0Title}
         modalSlot1Title={modalSlot1Title}
-        modalSlot2Title={modalSlot2Title}
         closeLabel={closeLabel}
         searchPlaceholder={searchPlaceholder}
         onRequestClose={() => setActiveSlot(null)}

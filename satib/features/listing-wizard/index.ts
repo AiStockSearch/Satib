@@ -46,7 +46,7 @@ export {
 } from './domain/category-tree';
 export type { CategoryNodeWithPath, ListingWizardCategoryNode } from './domain/category-tree';
 export { composeListingAddressLabel } from './domain/address-format/composeListingAddressLabel';
-export { isListingWizardStep0Valid } from './domain/step0-validation';
+export { isListingWizardStep0Valid, type ListingWizardStep0ValidOpts } from './domain/step0-validation';
 export { isListingWizardStep1Valid } from './domain/step1-validation';
 export { isListingWizardStep2Valid } from './domain/step2-validation';
 export { isListingWizardStep3Valid } from './domain/step3-validation';

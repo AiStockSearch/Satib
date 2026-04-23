@@ -61,7 +61,6 @@ jest.mock('../hooks/useCreateListingCustomText', () => ({
     step0: {
       modalSlot0Title: 'slot0',
       modalSlot1Title: 'slot1',
-      modalSlot2Title: 'slot2',
       closeLabel: 'close',
       categoryModalSearchPlaceholder: 'search',
     },

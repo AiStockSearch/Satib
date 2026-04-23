@@ -166,6 +166,7 @@ export function mapAdToHomeItem(
 
   const images = resolveAdImages(ad);
   const image = images?.[0];
+  console.warn('images', ad);
   const display = mapListingCardDisplay({
     id: String(ad.id ?? `home-ad-${idx}`),
     titleText: ad.title?.trim() ?? '',

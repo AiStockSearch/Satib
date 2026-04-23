@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {
   collectNodesInSubtree,
@@ -19,6 +19,7 @@ export function CategoryTreeSearchModalConnected({
   searchPlaceholder: searchPlaceholderProp,
   categoryTreeRoot,
   initialPrefix,
+  searchRootChildrenOnly = false,
   completeOn,
   onPickComplete,
   treeLoading = false,
@@ -55,7 +56,12 @@ export function CategoryTreeSearchModalConnected({
       return { rows: [] as CategoryTreeSearchRow[], idToPath: new Map<string, ListingWizardCategorySegment[]>() };
     }
     const filtered = subtreeNodes
-      .filter(({ node, path }) => matchesLocalQuery(node, path, normalizedQuery))
+      .filter(({ node, path }) => {
+        if (searchRootChildrenOnly && initialPrefix.length === 0 && path.length !== 1) {
+          return false;
+        }
+        return matchesLocalQuery(node, path, normalizedQuery);
+      })
       .sort((a, b) =>
         (a.node.title || a.node.id).localeCompare(b.node.title || b.node.id, undefined, {
           sensitivity: 'base',
@@ -76,7 +82,7 @@ export function CategoryTreeSearchModalConnected({
       };
     });
     return { rows, idToPath };
-  }, [categoryTreeRoot, normalizedQuery, searchActive, subtreeNodes]);
+  }, [categoryTreeRoot, initialPrefix.length, normalizedQuery, searchActive, searchRootChildrenOnly, subtreeNodes]);
 
   const drillOptions = useMemo(() => {
     if (!categoryTreeRoot || searchActive) {

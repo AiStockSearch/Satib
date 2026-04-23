@@ -9,13 +9,13 @@ const config: ExpoConfig = {
   version: '1.0.0',
   platforms: ['ios', 'android', 'web'],
   orientation: 'portrait',
-  icon: './assets/images/playstore-icon.png',
+  icon: './assets/images/android-icon-foreground.png',
   scheme: 'satib',
   userInterfaceStyle: 'automatic',
   splash: {
-    image: './assets/images/playstore-icon.png',
+    image: './assets/images/android-icon-foreground.png',
     resizeMode: 'contain',
-    backgroundColor: '#ffffff',
+    backgroundColor: '#E6F4FE',
   },
   ios: {
     supportsTablet: true,
@@ -33,9 +33,9 @@ const config: ExpoConfig = {
     package: 'com.satib.app',
     adaptiveIcon: {
       // Aligned with easyappicon `ic_launcher_background` (#ffffff) + foreground layer
-      backgroundColor: '#ffffff',
-      foregroundImage: './assets/images/playstore-icon.png',
-      monochromeImage: './assets/images/playstore-icon.png',
+      backgroundColor: '#E6F4FE',
+      foregroundImage: './assets/images/android-icon-foreground.png',
+      monochromeImage: './assets/images/android-icon-foreground.png',
     },
     predictiveBackGestureEnabled: false,
     config: {
@@ -47,7 +47,7 @@ const config: ExpoConfig = {
   web: {
     bundler: 'metro',
     output: 'single',
-    favicon: './assets/images/playstore-icon.png',
+    favicon: './assets/images/android-icon-foreground.png',
   },
   extra: {
     eas: {
@@ -63,15 +63,15 @@ const config: ExpoConfig = {
     'expo-secure-store',
     bootsplash({
       logo: './assets/images/android-icon-foreground.png',
-      background: '#ffffff',
+      background: '#E6F4FE',
       // Android 12+ рекомендует иконку сплэша до ~134dp, иначе предупреждение о crop; >192dp — риск без android-ассетов у генератора.
       logoWidth: 134,
-      assetsOutput: 'assets/bootsplash',
+      assetsOutput: 'assets/android-icon-foreground.png',
     }),
     [
       'expo-notifications',
       {
-        icon: './assets/images/playstore-icon.png',
+        icon: './assets/images/android-icon-foreground.png',
         color: '#E6F4FE',
       },
     ],
@@ -93,11 +93,11 @@ const config: ExpoConfig = {
       {
         photosPermission: 'The app accesses your photos to let you share them with your friends.',
         colors: {
-          cropToolbarColor: '#000000',
+          cropToolbarColor: '#E6F4FE',
         },
         dark: {
           colors: {
-            cropToolbarColor: '#000000',
+            cropToolbarColor: '#E6F4FE',
           },
         },
       },

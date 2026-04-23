@@ -91,7 +91,7 @@ function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boo
       width: s(32),
       height: s(32),
       borderRadius: s(16),
-      resizeMode: 'cover',
+      resizeMode: 'contain',
     },
     avatarFallback: {
       width: s(32),

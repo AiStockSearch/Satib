@@ -147,7 +147,9 @@ export function createHomeBlocksRenderers({
         isError: status.recommendations.isError,
         isEmpty: status.recommendations.isEmpty,
       },
-      renderContent: () => (
+      renderContent: () => {
+        console.log('recommendationsEmptyCopy', vm.recommendationsItems);
+        return (
         <HomeRecommendationsGrid
           title={vm.recommendationsTitle}
           items={vm.recommendationsItems}
@@ -156,7 +158,7 @@ export function createHomeBlocksRenderers({
           emptyText={recommendationsEmptyCopy.text}
           emptyDescription={recommendationsEmptyCopy.description}
         />
-      ),
+      )},
     }),
     reels: () => null,
     promoSlot: () => null,

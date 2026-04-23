@@ -13,6 +13,7 @@ import {
 } from '@/features/listing-wizard';
 
 import { useCreateListingPrefillFromMe } from './useCreateListingPrefillFromMe';
+import { useCreateListingFlowOptions } from '../flow/CreateListingFlowProvider';
 
 export function useCreateListingStepValidity({
   draft,
@@ -23,7 +24,16 @@ export function useCreateListingStepValidity({
   dispatch: React.Dispatch<ListingWizardAction>;
   categoryTreeRoot: ListingWizardCategoryNode | null;
 }) {
-  const isStep0Valid = useMemo(() => isListingWizardStep0Valid(draft, categoryTreeRoot), [draft, categoryTreeRoot]);
+  const { flowMode } = useCreateListingFlowOptions();
+  const tolerateStep0SingleSegmentNonLeaf = flowMode === 'republish' || flowMode === 'edit';
+
+  const isStep0Valid = useMemo(
+    () =>
+      isListingWizardStep0Valid(draft, categoryTreeRoot, {
+        tolerateStep0SingleSegmentNonLeaf,
+      }),
+    [draft, categoryTreeRoot, tolerateStep0SingleSegmentNonLeaf],
+  );
 
   const isStep1Valid = useMemo(() => isListingWizardStep1Valid(draft.location), [draft.location]);
 

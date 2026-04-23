@@ -33,7 +33,6 @@ export type CatalogSelectWizardViewProps = {
     categoryRowLabel: string;
     subcategoryRowLabel: string;
     subcategoryRowPlaceholder: string;
-    refineCategoryRowLabel: string;
     retryLabel: string;
     goHomeLabel: string;
     treeLoadErrorDescription: string;
@@ -74,7 +73,6 @@ function areCatalogSelectWizardViewPropsEqual(
     pc.categoryRowLabel === nc.categoryRowLabel &&
     pc.subcategoryRowLabel === nc.subcategoryRowLabel &&
     pc.subcategoryRowPlaceholder === nc.subcategoryRowPlaceholder &&
-    pc.refineCategoryRowLabel === nc.refineCategoryRowLabel &&
     pc.retryLabel === nc.retryLabel &&
     pc.goHomeLabel === nc.goHomeLabel &&
     pc.treeLoadErrorDescription === nc.treeLoadErrorDescription

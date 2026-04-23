@@ -9,11 +9,8 @@ export type CatalogSelectWizardCopy = {
   subcategoryRowPlaceholder: string;
   /** Модалка выбора с корня дерева. */
   modalSlot0Title: string;
-  /** Модалка от первого сегмента пути. */
+  /** Модалка от первого сегмента пути (лист в ветке). */
   modalSlot1Title: string;
-  /** Модалка уточнения при глубине пути ≥ 3. */
-  modalSlot2Title: string;
-  refineCategoryRowLabel: string;
   closeLabel: string;
   /** Плейсхолдер поиска в модалке дерева категорий. */
   categoryModalSearchPlaceholder: string;

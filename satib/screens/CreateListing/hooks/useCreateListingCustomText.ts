@@ -79,8 +79,6 @@ export type CreateListingCustomText = {
     subcategoryRowPlaceholder: string;
     modalSlot0Title: string;
     modalSlot1Title: string;
-    modalSlot2Title: string;
-    refineCategoryRowLabel: string;
     closeLabel: string;
     categoryModalSearchPlaceholder: string;
     retryLabel: string;
@@ -473,8 +471,6 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       subcategoryRowPlaceholder: i18n._(t`Выберите`),
       modalSlot0Title: i18n._(t`Выбор категории`),
       modalSlot1Title: i18n._(t`Подкатегория`),
-      modalSlot2Title: i18n._(t`Уточнение категории`),
-      refineCategoryRowLabel: i18n._(t`Уточнение`),
       closeLabel: i18n._(t`Закрыть`),
       categoryModalSearchPlaceholder: i18n._(t`Поиск по категориям…`),
       retryLabel: i18n._(t`Повторить`),

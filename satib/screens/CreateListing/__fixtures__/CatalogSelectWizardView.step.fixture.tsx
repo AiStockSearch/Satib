@@ -1,5 +1,5 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -24,8 +24,6 @@ const MOCK_COPY: CatalogSelectWizardCopy = {
   subcategoryRowPlaceholder: 'Выберите',
   modalSlot0Title: 'Выбор категории',
   modalSlot1Title: 'Подкатегория',
-  modalSlot2Title: 'Уточнение категории',
-  refineCategoryRowLabel: 'Уточнение',
   closeLabel: 'Закрыть',
   categoryModalSearchPlaceholder: 'Поиск по категориям…',
   retryLabel: 'Повторить',
@@ -76,7 +74,6 @@ function Step0FixtureShell({
         onOpenSlotBlocked={() => undefined}
         modalSlot0Title={MOCK_COPY.modalSlot0Title}
         modalSlot1Title={MOCK_COPY.modalSlot1Title}
-        modalSlot2Title={MOCK_COPY.modalSlot2Title}
         closeLabel={MOCK_COPY.closeLabel}
         searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
       >

@@ -12,9 +12,19 @@ import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { SvgXml } from 'react-native-svg';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 import { PaymentHistoryCard } from './components/PaymentHistoryCard';
+
+const searchIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.25 11.25L14.25 14.25" stroke="currentColor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.75 11.25C4.23122 11.25 2.25 9.26878 2.25 6.75C2.25 4.23122 4.23122 2.25 6.75 2.25C9.26878 2.25 11.25 4.23122 11.25 6.75C11.25 9.26878 9.26878 11.25 6.75 11.25Z" stroke="currentColor" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const chevronIcon = `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.6199 5.19727L7.81655 9.0006C7.36738 9.44977 6.63238 9.44977 6.18322 9.0006L2.37988 5.19727" stroke="currentColor" stroke-width="0.875" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
 
 export const PaymentsView = memo(function PaymentsView({
   headerTitle,
@@ -116,11 +126,11 @@ export const PaymentsView = memo(function PaymentsView({
         : 'content';
 
   return (
-    <>
-      <AppHeader 
-      backgroundColor={colorsConstants.mainColor.background}
-      actionGlyphTint={colorsConstants.mainColor.text}
-      title={headerTitle} canGoBack onPressBack={onPressBack} />
+    <View style={styles.screen}>
+      <AppHeader
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.filterRow}>
         <View style={styles.filterBtn}>
@@ -139,12 +149,12 @@ export const PaymentsView = memo(function PaymentsView({
                 {filterDescription}
               </Typography>
             </View>
-            <SymbolView name='chevron.down' size={16} tintColor={iconTints.chevron} />
+            <SvgXml xml={chevronIcon} color={colorsConstants.mainColor.text} />
           </Pressable>
         </View>
 
         <Pressable onPress={onPressSearch} style={styles.searchButton} testID='payments-search' accessibilityRole='button'>
-          <SymbolView name='magnifyingglass' size={18} tintColor={iconTints.search} />
+          <SvgXml xml={searchIcon} color={colorsConstants.mainColor.text} />
         </Pressable>
       </View>
       {hasActiveSearch ? (
@@ -175,10 +185,10 @@ export const PaymentsView = memo(function PaymentsView({
             retryAction={
               status === 'error'
                 ? {
-                    label: retryLabel,
-                    onPress: onRefresh,
-                    testID: 'payments-retry',
-                  }
+                  label: retryLabel,
+                  onPress: onRefresh,
+                  testID: 'payments-retry',
+                }
                 : undefined
             }
             testID='payments-state-surface'
@@ -210,7 +220,7 @@ export const PaymentsView = memo(function PaymentsView({
         onClose={onCloseSearchModal}
         onApply={onApplySearch}
       />
-    </>
+    </View>
 
   );
 });
@@ -218,14 +228,12 @@ export const PaymentsView = memo(function PaymentsView({
 const styles = StyleSheet.create({
   filterBtn: {
     flex: 1,
-    borderWidth: 1,
     minHeight: vs(38),
     backgroundColor: colorsConstants.footerLink.background,
-    borderColor: 'hsla(0, 0%, 0%, 0.08)',
     borderRadius: s(12),
     position: 'relative',
   },
-  screen: { flex: 1 },
+  screen: { flex: 1, backgroundColor: colorsConstants.mainColor.background },
   filterRow: {
     flexDirection: 'row',
     alignItems: 'center',

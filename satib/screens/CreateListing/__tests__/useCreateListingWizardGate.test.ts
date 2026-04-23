@@ -11,6 +11,7 @@ describe('useCreateListingWizardGate', () => {
       categoryTreeRoot: null,
       step2Gate: { status: 'ready', schema: [] },
       minPhotos: 3,
+      step0TolerateSingleSegmentNonLeaf: false,
     });
 
     expect(gate.previewDecision.allowed).toBe(false);
@@ -35,6 +36,7 @@ describe('useCreateListingWizardGate', () => {
       categoryTreeRoot: { id: 'root', title: 'Root', children: [{ id: 'leaf', title: 'Leaf', children: [] }] },
       step2Gate: { status: 'ready', schema: [] },
       minPhotos: 3,
+      step0TolerateSingleSegmentNonLeaf: false,
     });
 
     expect(gate.previewDecision.allowed).toBe(false);
@@ -66,6 +68,7 @@ describe('useCreateListingWizardGate', () => {
       categoryTreeRoot: { id: 'root', title: 'Root', children: [{ id: 'leaf', title: 'Leaf', children: [] }] },
       step2Gate: { status: 'ready', schema: [] },
       minPhotos: 0,
+      step0TolerateSingleSegmentNonLeaf: false,
     });
 
     expect(gate.nextDecision.allowed).toBe(true);

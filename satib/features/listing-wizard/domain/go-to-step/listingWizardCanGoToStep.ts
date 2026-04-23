@@ -27,13 +27,19 @@ export function listingWizardCanGoToStep(params: {
   categoryTreeRoot: ListingWizardCategoryNode | null;
   step2: ListingWizardStep2Gate;
   minPhotos: number;
+  step0TolerateSingleSegmentNonLeaf?: boolean;
 }): ListingWizardGoToStepDecision {
   if (params.toIndex <= params.fromIndex) {
     return { allowed: true };
   }
 
   // Step 0
-  if (params.toIndex > 0 && !isListingWizardStep0Valid(params.draft, params.categoryTreeRoot)) {
+  if (
+    params.toIndex > 0 &&
+    !isListingWizardStep0Valid(params.draft, params.categoryTreeRoot, {
+      tolerateStep0SingleSegmentNonLeaf: params.step0TolerateSingleSegmentNonLeaf,
+    })
+  ) {
     return { allowed: false, blockedStep: 0, reason: 'step0_invalid' };
   }
 

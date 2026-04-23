@@ -38,8 +38,6 @@ const MOCK_COPY: CatalogSelectWizardCopy = {
   subcategoryRowPlaceholder: 'Выберите',
   modalSlot0Title: 'Модалка 0',
   modalSlot1Title: 'Модалка 1',
-  modalSlot2Title: 'Модалка 2',
-  refineCategoryRowLabel: 'Уточнение',
   closeLabel: 'Закрыть',
   categoryModalSearchPlaceholder: 'Поиск…',
   retryLabel: 'Повторить',
@@ -63,7 +61,7 @@ type ExtraProps = Partial<React.ComponentProps<typeof CatalogSelectWizard>> & {
   pickerCloseSignal?: number;
   onPickerOpenChange?: (open: boolean) => void;
   onSelectLeafPath?: (path: ListingWizardCategorySegment[]) => void;
-  onOpenSlotBlocked?: (reason: 'need_category' | 'need_depth') => void;
+  onOpenSlotBlocked?: (reason: 'need_category') => void;
   categoryPath?: ListingWizardCategorySegment[];
 };
 
@@ -103,7 +101,6 @@ function renderStep0(extra: ExtraProps = {}) {
         onOpenSlotBlocked={onOpenSlotBlocked}
         modalSlot0Title={MOCK_COPY.modalSlot0Title}
         modalSlot1Title={MOCK_COPY.modalSlot1Title}
-        modalSlot2Title={MOCK_COPY.modalSlot2Title}
         closeLabel={MOCK_COPY.closeLabel}
         searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
       >
@@ -162,7 +159,6 @@ describe('CatalogSelectWizard', () => {
             onOpenSlotBlocked={jest.fn()}
             modalSlot0Title={MOCK_COPY.modalSlot0Title}
             modalSlot1Title={MOCK_COPY.modalSlot1Title}
-            modalSlot2Title={MOCK_COPY.modalSlot2Title}
             closeLabel={MOCK_COPY.closeLabel}
             searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
           >
@@ -197,43 +193,34 @@ describe('CatalogSelectWizard', () => {
     expect(onPickerOpenChange).not.toHaveBeenCalledWith(true);
   });
 
-  it('picks a leaf path through category modal slot 0', () => {
+  it('picks only top category in modal slot 0 (one level per modal)', () => {
     const { getByTestId, onSelectLeafPath } = renderStep0({});
     fireEvent.press(getByTestId('listing-wizard-step-0-category'));
     fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-cat-a'));
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-leaf-1'));
+    expect(onSelectLeafPath).toHaveBeenCalledWith([{ id: 'cat-a', title: 'Категория A' }]);
+  });
+
+  it('picks leaf in subcategory modal after top category (slot 1)', () => {
+    const { getByTestId, onSelectLeafPath } = renderStep0({
+      categoryPath: [{ id: 'cat-a', title: 'Категория A' }],
+    });
+    fireEvent.press(getByTestId('listing-wizard-step-0-subcategory'));
+    expect(getByTestId('listing-wizard-category-modal-1-option-leaf-1')).toBeTruthy();
+    fireEvent.press(getByTestId('listing-wizard-category-modal-1-option-leaf-1'));
     expect(onSelectLeafPath).toHaveBeenCalledWith([
       { id: 'cat-a', title: 'Категория A' },
       { id: 'leaf-1', title: 'Лист 1' },
     ]);
   });
 
-  it('modal close goes back one level then leaf can be chosen (slot 0)', () => {
-    const { getByTestId, onSelectLeafPath } = renderStep0({});
-    fireEvent.press(getByTestId('listing-wizard-step-0-category'));
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-cat-a'));
-    expect(getByTestId('listing-wizard-category-modal-0-option-leaf-1')).toBeTruthy();
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-close-button'));
-    expect(getByTestId('listing-wizard-category-modal-0-option-cat-a')).toBeTruthy();
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-cat-a'));
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-leaf-1'));
-    expect(onSelectLeafPath).toHaveBeenCalledWith([
-      { id: 'cat-a', title: 'Категория A' },
-      { id: 'leaf-1', title: 'Лист 1' },
-    ]);
-  });
-
-  it('can search and pick a leaf path (slot 0)', () => {
+  it('can search and pick top category in modal 0 (search limited to root children)', () => {
     const { getByTestId, onSelectLeafPath } = renderStep0({});
     fireEvent.press(getByTestId('listing-wizard-step-0-category'));
 
-    fireEvent.changeText(getByTestId('listing-wizard-category-modal-0-search-input'), 'лист');
-    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-cat-a__leaf-1'));
+    fireEvent.changeText(getByTestId('listing-wizard-category-modal-0-search-input'), 'катег');
+    fireEvent.press(getByTestId('listing-wizard-category-modal-0-option-cat-a'));
 
-    expect(onSelectLeafPath).toHaveBeenCalledWith([
-      { id: 'cat-a', title: 'Категория A' },
-      { id: 'leaf-1', title: 'Лист 1' },
-    ]);
+    expect(onSelectLeafPath).toHaveBeenCalledWith([{ id: 'cat-a', title: 'Категория A' }]);
   });
 
   it('closes picker when pickerCloseSignal changes', () => {
@@ -253,7 +240,6 @@ describe('CatalogSelectWizard', () => {
             onOpenSlotBlocked={jest.fn()}
             modalSlot0Title={MOCK_COPY.modalSlot0Title}
             modalSlot1Title={MOCK_COPY.modalSlot1Title}
-            modalSlot2Title={MOCK_COPY.modalSlot2Title}
             closeLabel={MOCK_COPY.closeLabel}
             searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
           >
