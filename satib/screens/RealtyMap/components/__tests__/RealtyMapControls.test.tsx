@@ -9,6 +9,10 @@ import type { RealtyMapAddressOption } from '@/screens/RealtyMap/RealtyMap.types
 import { RealtyMapAddressSearchModal } from '../RealtyMapAddressSearchModal/RealtyMapAddressSearchModal';
 import { RealtyMapControls } from '../RealtyMapControls/RealtyMapControls';
 
+const TEST_ADDRESS_OPTIONS: RealtyMapAddressOption[] = [
+  { id: '1', label: 'Test Address 1', latitude: 41.3113, longitude: 69.2797 },
+];
+
 function renderWithLingui(ui: React.ReactElement) {
   return render(<LinguiProvider>{ui}</LinguiProvider>);
 }
@@ -74,6 +78,7 @@ describe('RealtyMap controls and address modal', () => {
         visible={Boolean(result.current.isAddressSearchVisible)}
         onClose={() => result.current.onCloseAddressSearch?.()}
         onSelectAddress={(address) => result.current.onSelectAddress?.(address)}
+        options={TEST_ADDRESS_OPTIONS}
       />,
     );
 
@@ -93,6 +98,7 @@ describe('RealtyMap controls and address modal', () => {
           visible={Boolean(result.current.isAddressSearchVisible)}
           onClose={() => result.current.onCloseAddressSearch?.()}
           onSelectAddress={(address) => result.current.onSelectAddress?.(address)}
+          options={TEST_ADDRESS_OPTIONS}
         />
       </LinguiProvider>,
     );

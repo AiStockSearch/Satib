@@ -1,9 +1,11 @@
 import React, { memo, useMemo } from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { useTheme } from '@shopify/restyle';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 
 type Props = {
   onMyLocationPress: () => void;
@@ -19,6 +21,7 @@ export const RealtyMapControls = memo(function RealtyMapControls({
   onOpenAddressSearch,
 }: Props) {
   const { i18n } = useLingui();
+  const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -40,10 +43,10 @@ export const RealtyMapControls = memo(function RealtyMapControls({
           justifyContent: 'center',
           paddingHorizontal: 12,
           paddingVertical: 10,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: theme.colors.mapPickerChromeSurfaceStrong,
         },
       }),
-    [],
+    [theme],
   );
 
   return (

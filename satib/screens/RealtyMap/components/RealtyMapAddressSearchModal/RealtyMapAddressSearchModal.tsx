@@ -1,10 +1,12 @@
 import React, { memo, useMemo } from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { useTheme } from '@shopify/restyle';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import type { RealtyMapAddressOption } from '@/screens/RealtyMap/RealtyMap.types';
+import type { AppRestyleTheme } from '@/theme';
 
 type Props = {
   visible: boolean;
@@ -13,31 +15,26 @@ type Props = {
   options?: RealtyMapAddressOption[];
 };
 
-const DEFAULT_ADDRESS_OPTIONS: RealtyMapAddressOption[] = [
-  { id: '1', label: 'Tashkent City Mall', latitude: 41.3113, longitude: 69.2797 },
-  { id: '2', label: 'Chorsu Bazaar', latitude: 41.3264, longitude: 69.2395 },
-  { id: '3', label: 'Amir Temur Square', latitude: 41.3111, longitude: 69.2797 },
-];
-
 export const RealtyMapAddressSearchModal = memo(function RealtyMapAddressSearchModal({
   visible,
   onClose,
   onSelectAddress,
-  options = DEFAULT_ADDRESS_OPTIONS,
+  options = [],
 }: Props) {
   const { i18n } = useLingui();
+  const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(
     () =>
       StyleSheet.create({
         backdrop: {
           flex: 1,
-          backgroundColor: 'rgba(0, 0, 0, 0.4)',
+          backgroundColor: theme.colors.modalWrapperOverlayScrim,
           justifyContent: 'flex-end',
         },
         container: {
           borderTopLeftRadius: 16,
           borderTopRightRadius: 16,
-          backgroundColor: '#FFFFFF',
+          backgroundColor: theme.colors.modalSheetCanvasBg,
           padding: 16,
           gap: 12,
         },
@@ -45,7 +42,7 @@ export const RealtyMapAddressSearchModal = memo(function RealtyMapAddressSearchM
           borderRadius: 10,
           paddingVertical: 12,
           paddingHorizontal: 10,
-          backgroundColor: '#F1F3F5',
+          backgroundColor: theme.colors.mapPickerChromeSurfaceMuted,
         },
         closeButton: {
           alignSelf: 'flex-end',
@@ -56,7 +53,7 @@ export const RealtyMapAddressSearchModal = memo(function RealtyMapAddressSearchM
           paddingVertical: 8,
         },
       }),
-    [],
+    [theme],
   );
 
   return (

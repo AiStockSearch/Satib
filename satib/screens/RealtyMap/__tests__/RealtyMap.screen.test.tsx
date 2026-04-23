@@ -75,14 +75,13 @@ describe('RealtyMap.screen', () => {
     expect(controller.onOpenAddressSearch).toHaveBeenCalledTimes(1);
   });
 
-  it('renders address modal when visibility flag is enabled and wires close/select', () => {
+  it('renders empty-state address modal when visibility flag is enabled and wires close', () => {
     const controller = createController({ mapReady: true, isAddressSearchVisible: true });
     const { getByTestId } = renderRealtyMapScreen(<RealtyMapScreen controller={controller} />);
 
-    fireEvent.press(getByTestId('realty-map-address-result-0'));
+    expect(getByTestId('realty-map-address-empty-state')).toBeTruthy();
     fireEvent.press(getByTestId('realty-map-address-close'));
 
-    expect(controller.onSelectAddress).toHaveBeenCalledTimes(1);
     expect(controller.onCloseAddressSearch).toHaveBeenCalledTimes(1);
   });
 
