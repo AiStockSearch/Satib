@@ -23,6 +23,17 @@ function pickNumber(input: Record<string, unknown>, ...keys: string[]): number |
   return null;
 }
 
+function parseFavoriteFlag(input: unknown): boolean {
+  if (typeof input === 'boolean') return input;
+  if (typeof input === 'number') return input === 1;
+  if (typeof input === 'string') {
+    const normalized = input.trim().toLowerCase();
+    if (normalized === 'true' || normalized === '1') return true;
+    if (normalized === 'false' || normalized === '0') return false;
+  }
+  return false;
+}
+
 function normalizeMapMarkerDto(raw: unknown): MapMarker | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const dto = raw as Record<string, unknown> as MapMarkerDto;
@@ -56,7 +67,7 @@ function normalizeMapMarkerDto(raw: unknown): MapMarker | null {
     priceLabel: pickString(source, 'priceLabel'),
     categorySlug: pickString(source, 'categorySlug', 'category_slug'),
     subcategorySlug: pickString(source, 'subcategorySlug', 'subcategory_slug'),
-    isFavorite: Boolean(source.isFavorite ?? source.is_favorite),
+    isFavorite: parseFavoriteFlag(source.isFavorite ?? source.is_favorite),
     title: pickString(source, 'title'),
   };
 }

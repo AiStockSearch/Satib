@@ -23,6 +23,17 @@ function pickNumber(input: Record<string, unknown>, ...keys: string[]): number |
   return null;
 }
 
+function parseFavoriteFlag(input: unknown): boolean {
+  if (typeof input === 'boolean') return input;
+  if (typeof input === 'number') return input === 1;
+  if (typeof input === 'string') {
+    const normalized = input.trim().toLowerCase();
+    if (normalized === 'true' || normalized === '1') return true;
+    if (normalized === 'false' || normalized === '0') return false;
+  }
+  return false;
+}
+
 export function normalizeMapPointResponse(input: unknown): MapPoint | null {
   if (!input || typeof input !== 'object') return null;
   const payload = input as Record<string, unknown>;
@@ -61,6 +72,6 @@ export function normalizeMapPointResponse(input: unknown): MapPoint | null {
     priceLabel: pickString(source, 'priceLabel'),
     categorySlug: pickString(source, 'categorySlug', 'category_slug'),
     subcategorySlug: pickString(source, 'subcategorySlug', 'subcategory_slug'),
-    isFavorite: Boolean(source.isFavorite ?? source.is_favorite),
+    isFavorite: parseFavoriteFlag(source.isFavorite ?? source.is_favorite),
   };
 }

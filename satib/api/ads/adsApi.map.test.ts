@@ -76,6 +76,32 @@ describe('adsApi map endpoints', () => {
     ]);
   });
 
+  it('normalizes string favorite flags for map markers', async () => {
+    mockPublicGet.mockResolvedValueOnce({
+      status: 200,
+      data: {
+        data: [
+          { id: 'listing-false', lat: 41.3, lng: 69.2, is_favorite: 'false' },
+          { id: 'listing-true', lat: 41.4, lng: 69.3, is_favorite: 'true' },
+        ],
+      },
+    } as never);
+    const api = createAdsApi();
+
+    const result = await api.searchMap({
+      ne_lat: 41.5,
+      ne_lng: 69.5,
+      sw_lat: 41.2,
+      sw_lng: 69.1,
+      categorySlug: 'realty',
+    });
+
+    expect(result).toEqual([
+      expect.objectContaining({ listingId: 'listing-false', isFavorite: false }),
+      expect.objectContaining({ listingId: 'listing-true', isFavorite: true }),
+    ]);
+  });
+
   it('calls /ads/search/map/point and normalizes selected listing card', async () => {
     mockPublicGet.mockResolvedValueOnce({
       status: 200,
@@ -89,6 +115,7 @@ describe('adsApi map endpoints', () => {
           currency: 'USD',
           category_slug: 'realty',
           subcategory_slug: 'buy-home',
+          is_favorite: 'true',
         },
       },
     } as never);
@@ -107,7 +134,17 @@ describe('adsApi map endpoints', () => {
         title: '3-room apartment',
         categorySlug: 'realty',
         subcategorySlug: 'buy-home',
+        isFavorite: true,
       }),
     );
+  });
+
+  it('returns null and skips request for empty listingId in searchMapPoint', async () => {
+    const api = createAdsApi();
+
+    const result = await api.searchMapPoint({ listingId: '   ' });
+
+    expect(result).toBeNull();
+    expect(mockPublicGet).not.toHaveBeenCalled();
   });
 });
