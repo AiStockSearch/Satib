@@ -49,12 +49,21 @@ function PaidServicesPromotionScreenBase() {
   );
 
 
+  const previewChannelSafe: PromotionPreviewChannel =
+    draft.previewChannel === 'reels' ? 'mobile' : draft.previewChannel;
+
+  useEffect(() => {
+    if (draft.previewChannel === 'reels') {
+      dispatch({ type: 'promotion/set', payload: { ...draft, previewChannel: 'mobile' } });
+    }
+  }, [dispatch, draft]);
+
   useEffect(() => {
     uiLogInfo('ui.action', {
       actionId: 'paid_services_promotion.open',
       screen: 'PaidServicesPromotion',
       target: 'Screen',
-      previewMode: draft.previewChannel,
+      previewMode: previewChannelSafe,
     });
     return () => {
       uiLogInfo('ui.action', {
@@ -64,6 +73,7 @@ function PaidServicesPromotionScreenBase() {
       });
     };
     // Open/close tracked once per mount for lifecycle diagnostics.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- snapshot at mount
   }, []);
 
   useFocusEffect(
@@ -127,15 +137,16 @@ function PaidServicesPromotionScreenBase() {
 
   const onChangePreviewMode = useCallback(
     (mode: PromotionPreviewChannel) => {
+      const next = mode === 'reels' ? 'mobile' : mode;
       uiLogInfo('ui.action', {
         actionId: 'paid_services_promotion.preview_mode.change',
         screen: 'PaidServicesPromotion',
         target: 'PreviewModeSwitch',
-        previewMode: mode,
+        previewMode: next,
       });
       dispatch({
         type: 'promotion/set',
-        payload: { ...draft, previewChannel: mode },
+        payload: { ...draft, previewChannel: next },
       });
     },
     [dispatch, draft],
@@ -275,7 +286,7 @@ function PaidServicesPromotionScreenBase() {
       copy,
       customStyles,
       stateModel,
-      previewMode: draft.previewChannel,
+      previewMode: previewChannelSafe,
       onChangePreviewMode,
       previewVm,
       previewListing: PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING,

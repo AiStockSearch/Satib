@@ -1,22 +1,17 @@
-import type { AddressSearchSuggestion } from '@/features/listing-wizard';
 import { colors as colorConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, vs } from '@/utils/scale';
-import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Keyboard,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
-import { AddressModal } from './AddressModal';
+import {
+  AddressModal,
+  buildAddressModalFieldOrder,
+  getAddressModalFieldValue,
+  type AddressModalFieldId,
+} from './AddressModal';
 import { MapsSelectWizardMap } from './screen';
 import { createMapsSelectWizardStyles } from './styles';
 import type { MapsSelectWizardProps } from './types';
@@ -27,14 +22,21 @@ const ChevronRightSvg = `
 </svg>
 `;
 
-const suggestionKeyExtractor = (item: AddressSearchSuggestion) => item.id;
+const CHIP_LABEL_BY_FIELD: Record<AddressModalFieldId, keyof MapsSelectWizardProps['copy']> = {
+  region: 'addressFieldRegion',
+  city: 'addressFieldCity',
+  district: 'addressFieldDistrict',
+  street: 'addressFieldStreet',
+  house: 'addressFieldHouse',
+  postal: 'addressFieldPostal',
+};
 
 export function MapsSelectWizard({
   searchQuery,
   onSearchQueryChange,
-  suggestions,
+  suggestions: _suggestions,
   searchLoading,
-  onSelectSuggestion,
+  onSelectSuggestion: _onSelectSuggestion,
   markerLatitude,
   markerLongitude,
   onMapPickCoordinate,
@@ -50,7 +52,8 @@ export function MapsSelectWizard({
   myLocationAccessibilityLabel,
 }: MapsSelectWizardProps) {
   const [addressModalOpen, setAddressModalOpen] = useState(false);
-  const { i18n } = useLingui();
+  const [addressModalInitialFocus, setAddressModalInitialFocus] = useState<AddressModalFieldId | null>(null);
+  const [addressModalSession, setAddressModalSession] = useState(0);
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createMapsSelectWizardStyles(theme.colors), [theme.colors]);
   const insets = useSafeAreaInsets();
@@ -59,28 +62,22 @@ export function MapsSelectWizard({
     [insets.top, styles.searchOverlay],
   );
 
-  const renderSuggestion = useCallback(
-    ({ item }: { item: (typeof suggestions)[number] }) => (
-      <Pressable
-        accessibilityRole='button'
-        onPress={() => onSelectSuggestion(item)}
-        style={styles.suggestionRow}
-        testID={`listing-wizard-step1-suggestion-${item.id}`}
-      >
-        <Text style={styles.suggestionPrimary}>{item.primaryText}</Text>
-        {item.secondaryText ? <Text style={styles.suggestionSecondary}>{item.secondaryText}</Text> : null}
-      </Pressable>
-    ),
-    [onSelectSuggestion, styles],
-  );
+  const chipFieldOrder = useMemo(() => buildAddressModalFieldOrder(addressForm), [addressForm]);
 
-  const openAddressModal = useCallback(() => {
-    onClearManualAddressMapSubmitError();
-    setAddressModalOpen(true);
-  }, [onClearManualAddressMapSubmitError]);
+  const openAddressModal = useCallback(
+    (initialFocus: AddressModalFieldId | null = null) => {
+      Keyboard.dismiss();
+      onClearManualAddressMapSubmitError();
+      setAddressModalInitialFocus(initialFocus);
+      setAddressModalSession((n) => n + 1);
+      setAddressModalOpen(true);
+    },
+    [onClearManualAddressMapSubmitError],
+  );
 
   const closeAddressModal = useCallback(() => {
     setAddressModalOpen(false);
+    setAddressModalInitialFocus(null);
   }, []);
 
   return (
@@ -116,7 +113,7 @@ export function MapsSelectWizard({
                   accessibilityRole='button'
                   accessibilityLabel={copy.openAddressEditorAccessibilityLabel}
                   hitSlop={8}
-                  onPress={openAddressModal}
+                  onPress={() => openAddressModal(null)}
                   style={({ pressed }) => [
                     styles.addressOpenBtn,
                     { opacity: pressed ? 0.85 : 1 },
@@ -131,19 +128,31 @@ export function MapsSelectWizard({
                   />
                 </Pressable>
               </View>
+              <View style={styles.addressChipsRow} testID='listing-wizard-step1-address-chips'>
+                {chipFieldOrder.map((fieldId) => {
+                  const raw = getAddressModalFieldValue(addressForm, fieldId).trim();
+                  const display = raw.length > 0 ? raw : '—';
+                  const labelKey = CHIP_LABEL_BY_FIELD[fieldId];
+                  const label = copy[labelKey];
+                  return (
+                    <Pressable
+                      key={fieldId}
+                      accessibilityRole='button'
+                      accessibilityLabel={`${label}: ${display}`}
+                      onPress={() => openAddressModal(fieldId)}
+                      style={({ pressed }) => [styles.addressChip, { opacity: pressed ? 0.88 : 1 }]}
+                      testID={`listing-wizard-step1-address-chip-${fieldId}`}
+                    >
+                      <Text style={styles.addressChipLabel}>{label}</Text>
+                      <Text style={styles.addressChipValue} numberOfLines={1}>
+                        {display}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
               {searchLoading ? (
                 <ActivityIndicator accessibilityLabel='loading' testID='listing-wizard-step1-search-loading' />
-              ) : null}
-              {suggestions.length > 0 ? (
-                <FlatList
-                  data={suggestions}
-                  extraData={i18n.locale}
-                  keyExtractor={suggestionKeyExtractor}
-                  renderItem={renderSuggestion}
-                  style={styles.suggestionsList}
-                  keyboardShouldPersistTaps='handled'
-                  testID='listing-wizard-step1-suggestions'
-                />
               ) : null}
             </View>
           }
@@ -151,8 +160,10 @@ export function MapsSelectWizard({
       </View>
       {addressModalOpen ? (
         <AddressModal
+          key={addressModalSession}
           copy={copy}
           initialForm={addressForm}
+          initialFocusField={addressModalInitialFocus}
           submitting={manualAddressSubmitLoading}
           submitError={manualAddressSubmitError}
           onClearSubmitError={onClearManualAddressMapSubmitError}

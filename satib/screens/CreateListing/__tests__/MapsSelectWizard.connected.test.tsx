@@ -105,15 +105,12 @@ describe('MapsSelectWizard', () => {
     expect(queryByTestId('listing-wizard-step1-search-loading')).toBeNull();
   });
 
-  it('renders suggestions list and calls onSelectSuggestion', () => {
-    const onSelectSuggestion = jest.fn();
-    const { getByTestId } = renderStep1({
+  it('does not render inline suggestions list (address applies in search field only)', () => {
+    const { queryByTestId } = renderStep1({
       suggestions: [SUGGESTION],
-      onSelectSuggestion,
+      onSelectSuggestion: jest.fn(),
     });
-    expect(getByTestId('listing-wizard-step1-suggestions')).toBeTruthy();
-    fireEvent.press(getByTestId('listing-wizard-step1-suggestion-s-1'));
-    expect(onSelectSuggestion).toHaveBeenCalledWith(SUGGESTION);
+    expect(queryByTestId('listing-wizard-step1-suggestions')).toBeNull();
   });
 
   it('calls onSearchQueryChange when user types in search', () => {
@@ -144,6 +141,23 @@ describe('MapsSelectWizard', () => {
     });
     fireEvent.press(getByTestId('listing-wizard-step1-pick-marker'));
     expect(onMapPickCoordinate).toHaveBeenCalledWith(55.7508, 37.617);
+  });
+
+  it('renders address summary chips for each ordered field', () => {
+    const { getByTestId } = renderStep1({
+      addressForm: { ...EMPTY_ADDRESS_FORM, cityName: 'Ташкент' },
+    });
+    expect(getByTestId('listing-wizard-step1-address-chips')).toBeTruthy();
+    expect(getByTestId('listing-wizard-step1-address-chip-city')).toBeTruthy();
+  });
+
+  it('opens address modal from chip with keyboard dismissed path', () => {
+    const { getByTestId, queryByTestId } = renderStep1({
+      addressForm: { ...EMPTY_ADDRESS_FORM, regionName: 'Таш' },
+    });
+    expect(queryByTestId('listing-wizard-step1-address-modal-save')).toBeNull();
+    fireEvent.press(getByTestId('listing-wizard-step1-address-chip-region'));
+    expect(getByTestId('listing-wizard-step1-address-modal-save')).toBeTruthy();
   });
 
   it('opens address modal and calls onSubmitManualAddressToMap when saving', async () => {

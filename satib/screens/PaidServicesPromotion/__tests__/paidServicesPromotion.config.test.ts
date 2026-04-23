@@ -83,4 +83,18 @@ describe('createPaidServicesPromotionPresenter day labels', () => {
     expect(options.find((x) => x.days === 3)?.durationLabel).toBe('3 дня');
     expect(options.find((x) => x.days === 5)?.durationLabel).toBe('5 дней');
   });
+
+  it('buildServiceRows omits reels service row (CL-PUX-A7)', () => {
+    const presenter = createPresenter();
+    const rows = presenter.buildServiceRows({
+      top: true,
+      priceHighlight: false,
+      colorHighlight: false,
+      urgent: false,
+      reels: true,
+      autoRenew: false,
+    });
+    expect(rows.some((r) => r.key === 'reels')).toBe(false);
+    expect(rows.some((r) => r.key === 'top')).toBe(true);
+  });
 });

@@ -6,6 +6,8 @@ export type ModalCloseButtonVariant = 'label' | 'icon';
 export type ModalHeaderProps = {
   title: string;
   subtitle?: string;
+  /** Уменьшает визуальный вес заголовка (вложенные формы / карта). */
+  titleEmphasis?: 'default' | 'subdued';
   showCloseButton?: boolean;
   closeLabel?: string;
   /** По умолчанию текст «Закрыть»; `icon` — крестик (expo-symbols), для bottom sheet «Действия». */

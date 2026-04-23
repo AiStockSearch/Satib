@@ -97,6 +97,31 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
       borderRadius: ms(10),
       borderWidth: StyleSheet.hairlineWidth,
     },
+    addressChipsRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: s(8),
+      marginTop: vs(8),
+    },
+    addressChip: {
+      maxWidth: '100%',
+      paddingVertical: vs(6),
+      paddingHorizontal: s(10),
+      borderRadius: ms(20),
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.borderSubtle,
+      backgroundColor: colorConstants.mainColor.background,
+    },
+    addressChipLabel: {
+      fontSize: ms(11),
+      color: colors.mapPickerTextSecondary,
+    },
+    addressChipValue: {
+      marginTop: vs(2),
+      fontSize: ms(13),
+      fontWeight: '600',
+      color: colors.mapPickerTextPrimary,
+    },
     addressModalCard: {
       width: '100%',
       borderRadius: ms(16),

@@ -44,7 +44,9 @@ export type PaidServicesPromotionPreviewModeSwitchProps = {
   onChange: (next: PromotionPreviewMode) => void;
   desktopAccessibilityLabel: string;
   mobileAccessibilityLabel: string;
-  reelsAccessibilityLabel: string;
+  /** Показывать третью кнопку Reels (по умолчанию скрыто — CL-PUX-A7). */
+  showReelsOption?: boolean;
+  reelsAccessibilityLabel?: string;
 };
 
 export const PaidServicesPromotionPreviewModeSwitch = memo(
@@ -53,7 +55,8 @@ export const PaidServicesPromotionPreviewModeSwitch = memo(
     onChange,
     desktopAccessibilityLabel,
     mobileAccessibilityLabel,
-    reelsAccessibilityLabel,
+    showReelsOption = false,
+    reelsAccessibilityLabel = '',
   }: PaidServicesPromotionPreviewModeSwitchProps) {
     const theme = useTheme<AppRestyleTheme>();
 
@@ -103,16 +106,18 @@ export const PaidServicesPromotionPreviewModeSwitch = memo(
         >
           <SvgXml xml={svgMobile} width={s(20)} height={s(20)} color={mobileIconColor} />
         </Pressable>
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={reelsAccessibilityLabel}
-          accessibilityState={{ selected: reelsActive }}
-          testID='paid-services-promotion-preview-mode-reels'
-          onPress={() => onChange('reels')}
-          style={[styles.button, reelsActive ? styles.buttonActive : styles.buttonInactive]}
-        >
-          <SvgXml xml={svgReels} width={s(20)} height={s(20)} color={reelsIconColor} />
-        </Pressable>
+        {showReelsOption ? (
+          <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={reelsAccessibilityLabel}
+            accessibilityState={{ selected: reelsActive }}
+            testID='paid-services-promotion-preview-mode-reels'
+            onPress={() => onChange('reels')}
+            style={[styles.button, reelsActive ? styles.buttonActive : styles.buttonInactive]}
+          >
+            <SvgXml xml={svgReels} width={s(20)} height={s(20)} color={reelsIconColor} />
+          </Pressable>
+        ) : null}
       </View>
     );
   },

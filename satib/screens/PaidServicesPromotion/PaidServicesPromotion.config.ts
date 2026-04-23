@@ -188,14 +188,16 @@ export function createPaidServicesPromotionPresenter(deps: PromotionPresenterDep
     buildServiceRows(services: PromotionDraft['services']): PaidServicesPromotionServiceRowVm[] {
       return (Object.entries(serviceMetaByKey) as Array<
         [PromotionServiceKey, PromotionServiceMeta]
-      >).map(([key, meta]) => ({
-        key,
-        title: meta.title,
-        priceLabel: meta.priceLabel,
-        description: meta.description,
-        badgeLabel: meta.badgeLabel,
-        enabled: services[key],
-      }));
+      >)
+        .filter(([key]) => key !== 'reels')
+        .map(([key, meta]) => ({
+          key,
+          title: meta.title,
+          priceLabel: meta.priceLabel,
+          description: meta.description,
+          badgeLabel: meta.badgeLabel,
+          enabled: services[key],
+        }));
     },
 
     buildTopDaysValueLabel(topDays: PromotionDraft['top']['days']): string {

@@ -7,7 +7,7 @@ import { Typography } from '@/components/Typography';
 import { colors as colorConstants } from '@/constants/Colors';
 import type { ListingWizardManualAddressForm } from '@/features/listing-wizard';
 import { s, vs } from '@/utils/scale';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import type { MapsSelectWizardCopy } from './types';
 
@@ -20,9 +20,9 @@ const FIELD_MAX_LENGTH = {
   house: 40,
 } as const;
 
-type AddressFieldId = keyof typeof FIELD_MAX_LENGTH;
+export type AddressModalFieldId = keyof typeof FIELD_MAX_LENGTH;
 
-const ORDERED_FIELD_IDS: AddressFieldId[] = [
+const DEFAULT_FIELD_ORDER: AddressModalFieldId[] = [
   'region',
   'city',
   'district',
@@ -31,7 +31,7 @@ const ORDERED_FIELD_IDS: AddressFieldId[] = [
   'postal',
 ];
 
-const FORM_KEYS: Record<AddressFieldId, keyof ListingWizardManualAddressForm> = {
+const FORM_KEYS: Record<AddressModalFieldId, keyof ListingWizardManualAddressForm> = {
   postal: 'postalCode',
   region: 'regionName',
   city: 'cityName',
@@ -40,9 +40,25 @@ const FORM_KEYS: Record<AddressFieldId, keyof ListingWizardManualAddressForm> = 
   house: 'houseNumber',
 };
 
+export function getAddressModalFieldValue(form: ListingWizardManualAddressForm, id: AddressModalFieldId): string {
+  const k = FORM_KEYS[id];
+  return String(form[k] ?? '');
+}
+
+/** RFC §5.1 / CL-PUX-A1: индекс первым, если в исходных данных уже есть индекс. */
+export function buildAddressModalFieldOrder(initialForm: ListingWizardManualAddressForm): AddressModalFieldId[] {
+  const hasPostal = String(initialForm.postalCode ?? '').trim().length > 0;
+  if (hasPostal) {
+    return ['postal', 'region', 'city', 'district', 'street', 'house'];
+  }
+  return [...DEFAULT_FIELD_ORDER];
+}
+
 export type AddressModalProps = {
   copy: MapsSelectWizardCopy;
   initialForm: ListingWizardManualAddressForm;
+  /** При открытии с карты — сфокусировать поле (цепочка return/next учитывает порядок). */
+  initialFocusField?: AddressModalFieldId | null;
   submitting: boolean;
   submitError: string | null;
   onClearSubmitError: () => void;
@@ -63,15 +79,26 @@ const EMPTY_MANUAL_ADDRESS_FORM: ListingWizardManualAddressForm = {
 export function AddressModal({
   copy,
   initialForm,
+  initialFocusField = null,
   submitting,
   submitError,
   onClearSubmitError,
   onSubmitToMap,
   onClose,
 }: AddressModalProps) {
+  const orderedFieldIds = useMemo(() => buildAddressModalFieldOrder(initialForm), [initialForm]);
+  const housePostalPairAtEnd = useMemo(() => {
+    const n = orderedFieldIds.length;
+    return n >= 2 && orderedFieldIds[n - 2] === 'house' && orderedFieldIds[n - 1] === 'postal';
+  }, [orderedFieldIds]);
+
   const [form, setForm] = useState<ListingWizardManualAddressForm>(initialForm);
   const scrollRef = useRef<ScrollView>(null);
-  const focusChain = useTextFieldFocusChain<AddressFieldId>(ORDERED_FIELD_IDS);
+  const focusChain = useTextFieldFocusChain<AddressModalFieldId>(orderedFieldIds);
+
+  useEffect(() => {
+    setForm(initialForm);
+  }, [initialForm]);
 
   const autoScroll = useTextFieldAutoScroll({
     scroller: {
@@ -86,7 +113,7 @@ export function AddressModal({
   }, [onClearSubmitError]);
 
   const scheduleAutoScrollOnFocus = useCallback(
-    (id: AddressFieldId) => {
+    (id: AddressModalFieldId) => {
       setTimeout(() => {
         autoScroll.onFieldFocus(id);
       }, 40);
@@ -95,7 +122,7 @@ export function AddressModal({
   );
 
   const registerFieldY = useCallback(
-    (id: AddressFieldId) => (e: LayoutChangeEvent) => {
+    (id: AddressModalFieldId) => (e: LayoutChangeEvent) => {
       autoScroll.registerField(id, { mode: 'scrollView', y: e.nativeEvent.layout.y });
     },
     [autoScroll],
@@ -111,7 +138,7 @@ export function AddressModal({
   );
 
   const scrollContentStyle = useMemo(
-    () => [styles.scrollContent, { gap: vs(4), paddingHorizontal: s(20) }],
+    () => [styles.scrollContent, { gap: vs(4), paddingHorizontal: s(20), paddingTop: vs(20), paddingBottom: vs(20) }],
     [],
   );
 
@@ -128,56 +155,175 @@ export function AddressModal({
     setForm(EMPTY_MANUAL_ADDRESS_FORM);
   }, [onClearSubmitError]);
 
-  const field = (id: AddressFieldId, label: string, placeholder: string, keyboardType?: 'default' | 'number-pad') => {
-    const formKey = FORM_KEYS[id];
-    const isLastField = id === 'postal';
-    const hasValue = String(form[formKey] ?? '').trim().length > 0;
-    return (
-      <View onLayout={registerFieldY(id)}>
-        <AppTextField
-          ref={focusChain.setRef(id)}
-          label={label}
-          value={form[formKey]}
-          onChangeText={(v) => setField(formKey, v)}
-          placeholder={placeholder}
-          testID={`listing-wizard-step1-address-modal-field-${id}`}
-          status='default'
-          errorText=''
-          onFocus={() => scheduleAutoScrollOnFocus(id)}
-          onSubmitEditing={() => {
-            if (isLastField) {
-              Keyboard.dismiss();
-              return;
+  const lastFieldId = orderedFieldIds[orderedFieldIds.length - 1];
+
+  const renderSingleField = useCallback(
+    (id: AddressModalFieldId) => {
+      const formKey = FORM_KEYS[id];
+      const labelById: Record<AddressModalFieldId, string> = {
+        region: copy.addressFieldRegion,
+        city: copy.addressFieldCity,
+        district: copy.addressFieldDistrict,
+        street: copy.addressFieldStreet,
+        house: copy.addressFieldHouse,
+        postal: copy.addressFieldPostal,
+      };
+      const label = labelById[id];
+      const isLastField = id === lastFieldId;
+      const hasValue = String(form[formKey] ?? '').trim().length > 0;
+      const keyboardType: 'default' | 'number-pad' | undefined = id === 'postal' ? 'number-pad' : undefined;
+      return (
+        <View key={id} onLayout={registerFieldY(id)}>
+          <AppTextField
+            ref={focusChain.setRef(id)}
+            label={label}
+            value={form[formKey]}
+            onChangeText={(v) => setField(formKey, v)}
+            placeholder={label}
+            testID={`listing-wizard-step1-address-modal-field-${id}`}
+            status='default'
+            errorText=''
+            onFocus={() => scheduleAutoScrollOnFocus(id)}
+            onSubmitEditing={() => {
+              if (isLastField) {
+                Keyboard.dismiss();
+                return;
+              }
+              focusChain.focusNext(id);
+            }}
+            inputProps={{
+              maxLength: FIELD_MAX_LENGTH[id],
+              returnKeyType: focusChain.getNextReturnKeyType(id),
+              blurOnSubmit: isLastField,
+              ...(keyboardType ? { keyboardType } : {}),
+            }}
+            rightAccessory={
+              hasValue ? (
+                <Pressable
+                  onPress={() => setField(formKey, '')}
+                  hitSlop={8}
+                  testID={`listing-wizard-step1-address-modal-field-${id}-clear`}
+                >
+                  <Typography style={styles.clearGlyph}>x</Typography>
+                </Pressable>
+              ) : null
             }
-            focusChain.focusNext(id);
-          }}
-          inputProps={{
-            maxLength: FIELD_MAX_LENGTH[id],
-            returnKeyType: focusChain.getNextReturnKeyType(id),
-            blurOnSubmit: isLastField,
-            ...(keyboardType ? { keyboardType } : {}),
-          }}
-          rightAccessory={
-            hasValue ? (
-              <Pressable
-                onPress={() => setField(formKey, '')}
-                hitSlop={8}
-                testID={`listing-wizard-step1-address-modal-field-${id}-clear`}
-              >
-                <Typography style={styles.clearGlyph}>x</Typography>
-              </Pressable>
-            ) : null
-          }
-        />
+          />
+        </View>
+      );
+    },
+    [
+      copy.addressFieldCity,
+      copy.addressFieldDistrict,
+      copy.addressFieldHouse,
+      copy.addressFieldPostal,
+      copy.addressFieldRegion,
+      copy.addressFieldStreet,
+      focusChain,
+      form,
+      lastFieldId,
+      registerFieldY,
+      scheduleAutoScrollOnFocus,
+      setField,
+    ],
+  );
+
+  const renderHousePostalRow = useCallback(
+    () => (
+      <View key='house-postal-row' onLayout={registerHouseRowY}>
+        <View style={styles.houseRow}>
+          <View style={styles.houseCol}>
+            <AppTextField
+              ref={focusChain.setRef('house')}
+              label={copy.addressFieldHouse}
+              value={form.houseNumber}
+              onChangeText={(v) => setField('houseNumber', v)}
+              placeholder={copy.addressFieldHouse}
+              testID='listing-wizard-step1-address-modal-field-house'
+              status='default'
+              errorText=''
+              onFocus={() => scheduleAutoScrollOnFocus('house')}
+              onSubmitEditing={() => focusChain.focusNext('house')}
+              inputProps={{
+                maxLength: FIELD_MAX_LENGTH.house,
+                returnKeyType: focusChain.getNextReturnKeyType('house'),
+                blurOnSubmit: false,
+              }}
+              rightAccessory={
+                String(form.houseNumber ?? '').trim().length > 0 ? (
+                  <Pressable
+                    onPress={() => setField('houseNumber', '')}
+                    hitSlop={8}
+                    testID='listing-wizard-step1-address-modal-field-house-clear'
+                  >
+                    <Typography style={styles.clearGlyph}>x</Typography>
+                  </Pressable>
+                ) : null
+              }
+            />
+          </View>
+          <View style={styles.houseCol}>
+            <AppTextField
+              ref={focusChain.setRef('postal')}
+              label={copy.addressFieldPostal}
+              value={form.postalCode}
+              onChangeText={(v) => setField('postalCode', v)}
+              placeholder={copy.addressFieldPostal}
+              testID='listing-wizard-step1-address-modal-field-postal'
+              status='default'
+              inputRowStyle={{ flex: 1 }}
+              errorText=''
+              onFocus={() => scheduleAutoScrollOnFocus('postal')}
+              onSubmitEditing={() => Keyboard.dismiss()}
+              inputProps={{
+                maxLength: FIELD_MAX_LENGTH.postal,
+                returnKeyType: focusChain.getNextReturnKeyType('postal'),
+                blurOnSubmit: true,
+                keyboardType: 'number-pad',
+              }}
+              rightAccessory={
+                String(form.postalCode ?? '').trim().length > 0 ? (
+                  <Pressable
+                    onPress={() => setField('postalCode', '')}
+                    hitSlop={8}
+                    testID='listing-wizard-step1-address-modal-field-postal-clear'
+                  >
+                    <Typography style={styles.clearGlyph}>x</Typography>
+                  </Pressable>
+                ) : null
+              }
+            />
+          </View>
+        </View>
       </View>
-    );
-  };
+    ),
+    [
+      copy.addressFieldHouse,
+      copy.addressFieldPostal,
+      focusChain,
+      form.houseNumber,
+      form.postalCode,
+      registerHouseRowY,
+      scheduleAutoScrollOnFocus,
+      setField,
+    ],
+  );
+
+  useEffect(() => {
+    if (!initialFocusField) return;
+    const t = setTimeout(() => {
+      focusChain.focusField(initialFocusField);
+    }, 80);
+    return () => clearTimeout(t);
+  }, [focusChain, initialFocusField]);
 
   return (
     <View style={styles.root}>
-      <View style={{ position: 'relative', paddingHorizontal: s(20), paddingTop: vs(10) }}>
+      <View style={{ position: 'relative', paddingHorizontal: s(20), paddingTop: vs(20) }}>
         <ModalAppHeader
           title={copy.addressModalTitle}
+          subtitle={copy.addressModalSubtitle}
+          titleEmphasis='subdued'
           closeLabel={copy.addressModalCloseLabel}
           onClose={onClose}
           testIDPrefix='listing-wizard-step1-address-modal'
@@ -194,76 +340,15 @@ export function AddressModal({
           keyboardShouldPersistTaps='handled'
           showsVerticalScrollIndicator={false}
         >
-          {field('region', copy.addressFieldRegion, copy.addressFieldRegion)}
-          {field('city', copy.addressFieldCity, copy.addressFieldCity)}
-          {field('district', copy.addressFieldDistrict, copy.addressFieldDistrict)}
-          {field('street', copy.addressFieldStreet, copy.addressFieldStreet)}
-          <View onLayout={registerHouseRowY}>
-            <View style={styles.houseRow}>
-              <View style={styles.houseCol}>
-                <AppTextField
-                  ref={focusChain.setRef('house')}
-                  label={copy.addressFieldHouse}
-                  value={form.houseNumber}
-                  onChangeText={(v) => setField('houseNumber', v)}
-                  placeholder={copy.addressFieldHouse}
-                  testID='listing-wizard-step1-address-modal-field-house'
-                  status='default'
-                  errorText=''
-                  onFocus={() => scheduleAutoScrollOnFocus('house')}
-                  onSubmitEditing={() => focusChain.focusNext('house')}
-                  inputProps={{
-                    maxLength: FIELD_MAX_LENGTH.house,
-                    returnKeyType: focusChain.getNextReturnKeyType('house'),
-                    blurOnSubmit: false,
-                  }}
-                  rightAccessory={
-                    String(form.houseNumber ?? '').trim().length > 0 ? (
-                      <Pressable
-                        onPress={() => setField('houseNumber', '')}
-                        hitSlop={8}
-                        testID='listing-wizard-step1-address-modal-field-house-clear'
-                      >
-                        <Typography style={styles.clearGlyph}>x</Typography>
-                      </Pressable>
-                    ) : null
-                  }
-                />
-              </View>
-              <View style={styles.houseCol}>
-                <AppTextField
-                  ref={focusChain.setRef('postal')}
-                  label={copy.addressFieldPostal}
-                  value={form.postalCode}
-                  onChangeText={(v) => setField('postalCode', v)}
-                  placeholder={copy.addressFieldPostal}
-                  testID='listing-wizard-step1-address-modal-field-postal'
-                  status='default'
-                  inputRowStyle={{ flex: 1 }}
-                  errorText=''
-                  onFocus={() => scheduleAutoScrollOnFocus('postal')}
-                  onSubmitEditing={() => Keyboard.dismiss()}
-                  inputProps={{
-                    maxLength: FIELD_MAX_LENGTH.postal,
-                    returnKeyType: focusChain.getNextReturnKeyType('postal'),
-                    blurOnSubmit: true,
-                    keyboardType: 'number-pad',
-                  }}
-                  rightAccessory={
-                    String(form.postalCode ?? '').trim().length > 0 ? (
-                      <Pressable
-                        onPress={() => setField('postalCode', '')}
-                        hitSlop={8}
-                        testID='listing-wizard-step1-address-modal-field-postal-clear'
-                      >
-                        <Typography style={styles.clearGlyph}>x</Typography>
-                      </Pressable>
-                    ) : null
-                  }
-                />
-              </View>
-            </View>
-          </View>
+          {orderedFieldIds.map((id, idx) => {
+            if (housePostalPairAtEnd && id === 'postal' && orderedFieldIds[idx - 1] === 'house') {
+              return null;
+            }
+            if (housePostalPairAtEnd && id === 'house') {
+              return renderHousePostalRow();
+            }
+            return renderSingleField(id);
+          })}
 
           {submitError ? (
             <Typography variant='body' style={styles.submitError} testID='listing-wizard-step1-address-modal-error'>
@@ -338,6 +423,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(2),
   },
   bottomSpacer: {
-    height: vs(24),
+    height: vs(20),
   },
 });

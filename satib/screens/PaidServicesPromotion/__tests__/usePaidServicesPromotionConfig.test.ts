@@ -93,6 +93,29 @@ describe('usePaidServicesPromotionConfig', () => {
     expect(result.current.serviceRows.find((x) => x.key === 'urgent')?.title).toBe('Urgent NEW');
   });
 
+  it('does not expose reels in service rows', () => {
+    const { result } = renderHook(() =>
+      usePaidServicesPromotionConfig({
+        services: {
+          top: true,
+          priceHighlight: false,
+          colorHighlight: false,
+          urgent: false,
+          reels: true,
+          autoRenew: false,
+        },
+        topDays: 3,
+        i18n: makeI18n('ru'),
+        serviceMetaByKey: baseServiceMeta,
+        dayWordForms,
+        topDaysSelectLabel,
+        topDayCostCaptionLabel,
+        formatSomLabel,
+      }),
+    );
+    expect(result.current.serviceRows.some((r) => r.key === 'reels')).toBe(false);
+  });
+
   it('keeps memoized arrays stable when inputs are unchanged', () => {
     const stableServices = {
       top: true,

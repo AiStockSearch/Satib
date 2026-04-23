@@ -20,21 +20,16 @@ import type { PaidServicesPromotionViewProps } from './types';
 
 export const PaidServicesPromotionView = memo(function PaidServicesPromotionView(props: PaidServicesPromotionViewProps) {
   const canRenderContent = props.stateModel.status === 'content';
+  const previewModeSafe = props.previewMode === 'reels' ? 'mobile' : props.previewMode;
   const stylePreview = (): ViewStyle[] => {
-    switch (props.previewMode) {
-      case "desktop":
-        return [{ flex: 1 }, {}]
-      case "mobile":
-        return [{ flexDirection: 'row' }, {}]
-      case "reels":
-        return [{ flexDirection: 'row' }, {
-          paddingHorizontal: 0,
-          paddingVertical: 0,
-        }]
+    switch (previewModeSafe) {
+      case 'desktop':
+        return [{ flex: 1 }, {}];
+      case 'mobile':
       default:
-        return [{}, {}]
+        return [{ flexDirection: 'row' }, {}];
     }
-  }
+  };
   const renderContent = useCallback(
     () => (
       <>
@@ -62,17 +57,16 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           </Typography>
           <View style={styles.previewModeSwitchSpacing}>
             <PaidServicesPromotionPreviewModeSwitch
-              value={props.previewMode}
+              value={previewModeSafe}
               onChange={props.onChangePreviewMode}
               desktopAccessibilityLabel={props.copy.previewModeDesktopA11y}
               mobileAccessibilityLabel={props.copy.previewModeMobileA11y}
-              reelsAccessibilityLabel={props.copy.previewModeReelsA11y}
             />
           </View>
           <View style={stylePreview()[0]}>
             <View style={[props.customStyles.previewCard, stylePreview()[1]]} testID='paid-services-promotion-preview'>
               <PaidServicesPromotionPreview
-                previewMode={props.previewMode}
+                previewMode={previewModeSafe}
                 previewVm={props.previewVm}
                 listingCore={props.previewListing}
                 labels={{ urgentBadge: props.copy.previewUrgentBadgeLabel }}

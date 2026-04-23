@@ -41,8 +41,8 @@ describe('PaidServicesPromotionView.fixture', () => {
     expect(screen.getByTestId('paid-services-promotion-top-days-modal')).toBeTruthy();
   });
 
-  it('renders reels preview mode scenario', () => {
-    const Scenario = fixtures.PreviewModeReels;
+  it('renders desktop preview mode scenario', () => {
+    const Scenario = fixtures.PreviewModeDesktop;
     renderScenario(Scenario);
     expect(screen.getByTestId('paid-services-promotion-preview')).toBeTruthy();
   });

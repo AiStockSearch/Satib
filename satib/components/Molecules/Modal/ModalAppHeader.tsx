@@ -15,6 +15,7 @@ const DEFAULT_CLOSE_LABEL = 'Закрыть';
 export function ModalAppHeader({
   title,
   subtitle,
+  titleEmphasis = 'default',
   showCloseButton = true,
   closeLabel = DEFAULT_CLOSE_LABEL,
   closeButtonVariant = 'label',
@@ -52,7 +53,7 @@ export function ModalAppHeader({
         },
         title: {
           color: colorsConstants.mainColor.text,
-          fontSize: ms(18),
+          fontSize: titleEmphasis === 'subdued' ? ms(15) : ms(18),
           flex: 1,
         },
         subtitle: {
@@ -61,7 +62,7 @@ export function ModalAppHeader({
           fontSize: ms(13),
         },
       }),
-    [theme.colors],
+    [theme.colors, titleEmphasis],
   );
 
   const closeVisible = showCloseButton && typeof onClose === 'function';
@@ -69,7 +70,7 @@ export function ModalAppHeader({
   return (
     <View style={styles.container}>
       <View style={styles.row}>
-        <Typography weight='bold' style={styles.title}>
+        <Typography weight={titleEmphasis === 'subdued' ? 'semibold' : 'bold'} style={styles.title}>
           {title}
         </Typography>
         {closeVisible ? (

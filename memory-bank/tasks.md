@@ -17,7 +17,7 @@
 - [x] **`/generate_rfc` (2026-04-23)** — полный execution plan + DoD + ADR-черновики + open questions: RFC §6–10 `memory-bank/rfc/rfc-create-listing-wizard-promotion-ux-epic-2026-04-23.md`.
 - [x] **`/sync_rfc` (2026-04-23)** — согласование Memory Bank: RFC **synced**, ADR snapshot, микротаски в `tasks.md`.
 - [x] **`/microtasks` (2026-04-23)** — нормализация чеклиста: фазы исполнения, **DoD** на строку, явные **deps/tags**; out-of-scope вынесен в `## Backlog` (`[discovered-by: microtasks]`).
-- [ ] Next command: **`/build` Phase 1b** (CL-PUX-A1–A2) + **Phase 2** (A6–A7); A3–A4 — после ответа продукта; при расширении scope — RFC §8–10 + ADR.
+- [ ] Next command: **`/build` Phase 3** (A3–A4) после ответа продукта **или** Wave B; при расширении scope — RFC §8–10 + ADR. *(Phase 1b A1–A2 + Phase 2 A6–A7 — `/build` 2026-04-23.)*
 
 ### Microtasks — `create-listing-wizard-promotion-ux-epic-2026-04-23`
 
@@ -31,13 +31,13 @@
 
 #### Phase 1b — карта (можно параллельно Phase 1)
 
-- [ ] **CL-PUX-A1** — Порядок полей + условный индекс в `AddressModal`. **RFC:** §8 row A1 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** порядок рендера соответствует §5.1; ключи `ListingWizardManualAddressForm` без rename; тест на порядок/условный postal при наличии.
-- [ ] **CL-PUX-A2** — Overlay полей + `focusedField` + один mount модалки + отступы/header. **RFC:** §8 row A2 · **deps:** `CL-PUX-A1` · **tags:** `mobile` `tests` · **DoD:** тап по каждому полю открывает ту же модалку без второго mount; safe padding ≥20pt; `MapsSelectWizard` тесты зелёные.
+- [x] **CL-PUX-A1** — Порядок полей + условный индекс в `AddressModal`. **RFC:** §8 row A1 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** порядок рендера соответствует §5.1; ключи `ListingWizardManualAddressForm` без rename; тест на порядок/условный postal при наличии. **Verify `/build` 2026-04-23:** `AddressModal.order.test.ts` + `MapsSelectWizard.connected.test.tsx`.
+- [x] **CL-PUX-A2** — Overlay полей + `focusedField` + один mount модалки + отступы/header. **RFC:** §8 row A2 · **deps:** `CL-PUX-A1` · **tags:** `mobile` `tests` · **DoD:** тап по каждому полю открывает ту же модалку без второго mount; safe padding ≥20pt; `MapsSelectWizard` тесты зелёные. **Verify `/build` 2026-04-23:** чипы в `MapsSelectWizard/connected.tsx`, `initialFocusField` + session key в `AddressModal`; тест chip → modal.
 
 #### Phase 2 — остальной Wave A
 
-- [ ] **CL-PUX-A6** — Title + contacts не сбрасываются между шагами. **RFC:** §8 row A6 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** воспроизведённый баг устранён; регресс в `useCreateListingStepPropsVm` / step3 или интеграционный тест.
-- [ ] **CL-PUX-A7** — Убрать Reels + preview/blog + почистить analytics. **RFC:** §8 row A7 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** UI не показывает Reels/лишний preview; нет crash при `previewChannel`; `PaidServicesPromotion.connected.test` зелёный.
+- [x] **CL-PUX-A6** — Title + contacts не сбрасываются между шагами. **RFC:** §8 row A6 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** воспроизведённый баг устранён; регресс в `useCreateListingStepPropsVm` / step3 или интеграционный тест. **Verify `/build` 2026-04-23:** исправлены индексы «Редактировать» из предпросмотра (`ListingPreviewWizard.connected.tsx`): продавец → шаг 6, характеристики → 2, описание → 4, адрес → 1 (раньше вели на неверные шаги).
+- [x] **CL-PUX-A7** — Убрать Reels + preview/blog + почистить analytics. **RFC:** §8 row A7 · **deps:** — · **tags:** `mobile` `tests` · **DoD:** UI не показывает Reels/лишний preview; нет crash при `previewChannel`; `PaidServicesPromotion.connected.test` зелёный. **Verify `/build` 2026-04-23:** `buildServiceRows` без `reels`; `PaidServicesPromotionPreviewModeSwitch` без третьей кнопки по умолчанию; clamp `reels`→`mobile` в connected + screen; тесты config + usePaidServicesPromotionConfig + fixture.
 
 #### Phase 3 — заблокировано продуктом (разблокировать до старта)
 
