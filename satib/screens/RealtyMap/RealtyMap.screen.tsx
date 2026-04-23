@@ -1,4 +1,5 @@
 import React, { memo, useMemo } from 'react';
+import { Trans } from '@lingui/macro';
 import { StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
@@ -46,7 +47,9 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, Canva
       </RealtyMapCrashBoundary>
       {!controller.mapReady ? (
         <View testID='realty-map-loading' style={styles.loading}>
-          <Typography weight='medium'>Загрузка карты...</Typography>
+          <Typography weight='medium'>
+            <Trans>Загрузка карты...</Trans>
+          </Typography>
         </View>
       ) : null}
     </View>

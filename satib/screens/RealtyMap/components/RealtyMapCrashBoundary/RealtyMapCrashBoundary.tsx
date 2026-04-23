@@ -1,9 +1,10 @@
 import React from 'react';
+import { Trans } from '@lingui/macro';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
-import { uiLogInfo } from '@/core/logger';
+import { uiLogError } from '@/core/logger';
 import { s, vs } from '@/utils/scale';
 
 type Props = {
@@ -25,9 +26,14 @@ export class RealtyMapCrashBoundary extends React.Component<Props, State> {
     return { hasError: true };
   }
 
-  public componentDidCatch(error: unknown): void {
-    uiLogInfo('realty_map.crash_boundary', {
-      error: String(error),
+  public componentDidCatch(error: unknown, errorInfo: React.ErrorInfo): void {
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    const errorStack = error instanceof Error ? error.stack : undefined;
+
+    uiLogError('realty_map.crash_boundary', {
+      message: errorMessage,
+      stack: errorStack,
+      componentStack: errorInfo.componentStack,
     });
   }
 
@@ -43,11 +49,11 @@ export class RealtyMapCrashBoundary extends React.Component<Props, State> {
       return (
         <View style={styles.fallback} testID='realty-map-crash-fallback'>
           <Typography weight='medium' style={styles.fallbackTitle}>
-            Не удалось отрисовать карту
+            <Trans>Не удалось отрисовать карту</Trans>
           </Typography>
           <Pressable onPress={this.handleRetry} style={styles.retryButton} testID='realty-map-crash-retry'>
             <Typography weight='medium' style={styles.retryLabel}>
-              Повторить
+              <Trans>Повторить</Trans>
             </Typography>
           </Pressable>
         </View>

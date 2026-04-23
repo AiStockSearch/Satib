@@ -1,7 +1,7 @@
-/* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { RealtyMapController } from '@/screens/RealtyMap/RealtyMap.types';
 
 import { RealtyMapScreen } from '../RealtyMap.screen';
@@ -34,15 +34,26 @@ function createController(overrides?: Partial<RealtyMapController>): RealtyMapCo
   };
 }
 
+function renderRealtyMapScreen(ui: React.ReactElement) {
+  return render(<LinguiProvider>{ui}</LinguiProvider>);
+}
+
 describe('RealtyMap.screen', () => {
+  let consoleErrorSpy: jest.SpyInstance | null = null;
+
+  afterEach(() => {
+    consoleErrorSpy?.mockRestore();
+    consoleErrorSpy = null;
+  });
+
   it('renders loading placeholder while map is not ready', () => {
-    const { getByTestId } = render(<RealtyMapScreen controller={createController({ mapReady: false })} />);
+    const { getByTestId } = renderRealtyMapScreen(<RealtyMapScreen controller={createController({ mapReady: false })} />);
 
     expect(getByTestId('realty-map-loading')).toBeTruthy();
   });
 
   it('renders local crash fallback and supports retry reset', () => {
-    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     let shouldThrow = false;
     const ThrowingCanvas = () => {
       if (shouldThrow) {
@@ -52,18 +63,20 @@ describe('RealtyMap.screen', () => {
       return null;
     };
 
-    const { getByTestId, queryByTestId, rerender } = render(
+    const { getByTestId, queryByTestId, rerender } = renderRealtyMapScreen(
       <RealtyMapScreen controller={createController({ mapReady: true })} CanvasComponent={ThrowingCanvas} />,
     );
 
     shouldThrow = true;
-    rerender(<RealtyMapScreen controller={createController({ mapReady: true })} CanvasComponent={ThrowingCanvas} />);
+    rerender(
+      <LinguiProvider>
+        <RealtyMapScreen controller={createController({ mapReady: true })} CanvasComponent={ThrowingCanvas} />
+      </LinguiProvider>,
+    );
 
     expect(getByTestId('realty-map-crash-fallback')).toBeTruthy();
     shouldThrow = false;
     fireEvent.press(getByTestId('realty-map-crash-retry'));
     expect(queryByTestId('realty-map-crash-fallback')).toBeNull();
-
-    consoleErrorSpy.mockRestore();
   });
 });
