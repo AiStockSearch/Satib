@@ -27,7 +27,6 @@ export const RealtyMapConnected = memo(function RealtyMapConnected() {
   const selectedSubcategory: RealtySubcategoryFilter = params?.initialSubcategory ?? 'all';
   const mapRef = useRef<any>(null);
   const mergedMarkersRef = useRef<MapMarker[]>([]);
-  const [viewportCycle, setViewportCycle] = useState(0);
   const [initialRegion, setInitialRegion] = useState<Region>(DEFAULT_INITIAL_REGION);
   const [pointPrefetchMarker, setPointPrefetchMarker] = useState<MapMarker | null>(null);
 
@@ -68,16 +67,13 @@ export const RealtyMapConnected = memo(function RealtyMapConnected() {
       onZoomOut: () => {
         void adjustZoom(-1);
       },
-      onMapPress: () => {
-        setViewportCycle((prev) => prev + 1);
-      },
     },
   });
 
   const markersQuery = useMapMarkersQuery({
     bbox: controller.debouncedBbox ?? { ne_lat: 0, ne_lng: 0, sw_lat: 0, sw_lng: 0 },
     subcategory: selectedSubcategory === 'all' ? '' : selectedSubcategory,
-    zoomBucket: MIN_CAMERA_ZOOM + viewportCycle,
+    zoomBucket: MIN_CAMERA_ZOOM,
     enabled: controller.mapReady && Boolean(controller.debouncedBbox),
   });
 

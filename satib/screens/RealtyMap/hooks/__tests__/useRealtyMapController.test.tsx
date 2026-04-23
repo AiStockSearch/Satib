@@ -85,6 +85,44 @@ describe('useRealtyMapController', () => {
     expect(result.current.selectedListingId).toBeNull();
   });
 
+  it('recenters bbox pipeline on empty-map tap coordinate and clears selection', () => {
+    const { result } = renderHook(() => useRealtyMapController());
+
+    act(() => {
+      result.current.onMapReady();
+    });
+
+    act(() => {
+      result.current.onRegionChangeComplete({
+        latitude: 41.31,
+        longitude: 69.24,
+        latitudeDelta: 0.2,
+        longitudeDelta: 0.2,
+      });
+    });
+
+    act(() => {
+      result.current.onActiveListingChange?.('listing-42');
+    });
+
+    const beforeTapBbox = result.current.bboxInput;
+    expect(beforeTapBbox).not.toBeNull();
+    expect(result.current.selectedListingId).toBe('listing-42');
+
+    act(() => {
+      result.current.onMapPress?.({ latitude: 41.8, longitude: 69.9 });
+    });
+
+    const afterTapBbox = result.current.bboxInput;
+    expect(result.current.selectedListingId).toBeNull();
+    expect(afterTapBbox).not.toBeNull();
+    expect(afterTapBbox).not.toEqual(beforeTapBbox);
+    expect(afterTapBbox?.ne_lat).toBeCloseTo(41.9, 10);
+    expect(afterTapBbox?.sw_lat).toBeCloseTo(41.7, 10);
+    expect(afterTapBbox?.ne_lng).toBeCloseTo(70.0, 10);
+    expect(afterTapBbox?.sw_lng).toBeCloseTo(69.8, 10);
+  });
+
   it('starts pipeline after mapReady and exposes debounced bbox key', () => {
     const { result } = renderHook(() => useRealtyMapController());
 

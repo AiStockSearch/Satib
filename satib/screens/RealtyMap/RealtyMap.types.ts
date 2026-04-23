@@ -11,6 +11,11 @@ export type RealtyMapRegion = {
   longitudeDelta: number;
 };
 
+export type RealtyMapCoordinate = {
+  latitude: number;
+  longitude: number;
+};
+
 export const MIN_CAMERA_ZOOM = 10 as const;
 export const MAX_BBOX_LAT_DELTA = 0.8 as const;
 export const MAX_BBOX_LNG_DELTA = 0.8 as const;
@@ -42,7 +47,7 @@ export type RealtyMapAddressOption = {
 
 export type RealtyMapController = RealtyMapControllerState & {
   onMapReady: () => void;
-  onMapPress?: () => void;
+  onMapPress?: (coordinate?: RealtyMapCoordinate) => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
   onActiveListingChange?: (listingId: string | null) => void;
   isAddressSearchVisible?: boolean;

@@ -8,6 +8,7 @@ import {
 } from '@/screens/RealtyMap/domain/mapViewportGuards';
 import {
   REALTY_MAP_BBOX_LIMITS,
+  type RealtyMapCoordinate,
   REALTY_MAP_VIEWPORT_DEBOUNCE_MS,
   type RealtyMapAddressOption,
   type RealtyMapController,
@@ -44,7 +45,7 @@ type RealtyMapControllerActions = {
   onMyLocation?: () => void;
   onZoomIn?: () => void;
   onZoomOut?: () => void;
-  onMapPress?: () => void;
+  onMapPress?: (coordinate?: RealtyMapCoordinate) => void;
   onAddressSelect?: (address: RealtyMapAddressOption) => void;
 };
 
@@ -55,6 +56,7 @@ type RealtyMapControllerOptions = {
 export function useRealtyMapController(options?: RealtyMapControllerOptions): RealtyMapController {
   const [mapReady, setMapReady] = useState(false);
   const [bboxInput, setBboxInput] = useState<BoundingBox | null>(null);
+  const [lastRegion, setLastRegion] = useState<RealtyMapRegion | null>(null);
   const [lastFetchBboxKey, setLastFetchBboxKey] = useState<string | null>(null);
   const [isAddressSearchVisible, setIsAddressSearchVisible] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<RealtyMapAddressOption | null>(null);
@@ -74,6 +76,7 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
 
       const rawBbox = regionToBoundingBox(region);
       const clampedBbox = clampBoundingBoxToLimits(rawBbox, REALTY_MAP_BBOX_LIMITS);
+      setLastRegion(region);
       setBboxInput(clampedBbox);
     },
     [mapReady],
@@ -124,10 +127,26 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
     setSelectedListingId(listingId);
   }, []);
 
-  const onMapPress = useCallback(() => {
-    setSelectedListingId(null);
-    options?.actions?.onMapPress?.();
-  }, [options?.actions]);
+  const onMapPress = useCallback(
+    (coordinate?: RealtyMapCoordinate) => {
+      if (mapReady && coordinate && lastRegion) {
+        const recenteredRegion: RealtyMapRegion = {
+          latitude: coordinate.latitude,
+          longitude: coordinate.longitude,
+          latitudeDelta: lastRegion.latitudeDelta,
+          longitudeDelta: lastRegion.longitudeDelta,
+        };
+        const recenteredRawBbox = regionToBoundingBox(recenteredRegion);
+        const recenteredBbox = clampBoundingBoxToLimits(recenteredRawBbox, REALTY_MAP_BBOX_LIMITS);
+        setLastRegion(recenteredRegion);
+        setBboxInput(recenteredBbox);
+      }
+
+      setSelectedListingId(null);
+      options?.actions?.onMapPress?.(coordinate);
+    },
+    [lastRegion, mapReady, options?.actions],
+  );
 
   useEffect(() => {
     if (!debouncedBbox) {

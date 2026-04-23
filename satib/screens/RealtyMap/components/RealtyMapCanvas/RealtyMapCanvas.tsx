@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 
 import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
-import type { RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
+import type { RealtyMapCoordinate, RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
 
 import { RealtyClusterCardCarousel } from '../RealtyClusterCardCarousel/RealtyClusterCardCarousel';
 import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
@@ -23,7 +23,7 @@ export type RealtyMapCanvasProps = {
   style?: StyleProp<ViewStyle>;
   mapRef?: React.RefObject<RealtyMapCanvasRef | null>;
   onMapReady: () => void;
-  onMapPress?: () => void;
+  onMapPress?: (coordinate?: RealtyMapCoordinate) => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
   initialRegion?: Region;
   markers?: RealtyMapMarkerItem[];
@@ -154,7 +154,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
           testID={testID}
           initialRegion={initialRegion}
           onMapReady={onMapReady}
-          onPress={onMapPress}
+          onPress={(event) => onMapPress?.(event.nativeEvent.coordinate)}
           onRegionChangeComplete={onRegionChangeComplete}
         >
           {markerClusters.map((cluster, index) => {

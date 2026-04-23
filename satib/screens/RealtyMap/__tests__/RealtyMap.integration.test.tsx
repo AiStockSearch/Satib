@@ -52,7 +52,15 @@ jest.mock('@/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas', () =
             })
           }
         />
-        <Pressable testID='realty-map-empty-tap-trigger' onPress={onMapPress} />
+        <Pressable
+          testID='realty-map-empty-tap-trigger'
+          onPress={() =>
+            onMapPress?.({
+              latitude: 41.42,
+              longitude: 69.33,
+            })
+          }
+        />
         {markers.length > 0 ? (
           <Pressable
             testID={`realty-marker-${markers[0]?.listingId}`}
@@ -111,7 +119,7 @@ describe('RealtyMap.integration', () => {
     mockRequestUserGeolocation.mockResolvedValue({ ok: false, reason: 'unavailable' });
   });
 
-  it('runs runtime branch via RealtyMapConnected: markers query, point query and clear selection on empty tap', async () => {
+  it('runs runtime branch via RealtyMapConnected: markers query, point query, tap recenter and clear selection on empty tap', async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     });
@@ -166,5 +174,15 @@ describe('RealtyMap.integration', () => {
 
     fireEvent.press(screen.getByTestId('realty-map-empty-tap-trigger'));
     expect(screen.queryByTestId('realty-map-point-card')).toBeNull();
+
+    await act(async () => {
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, REALTY_MAP_VIEWPORT_DEBOUNCE_MS + 100);
+      });
+    });
+
+    await waitFor(() => {
+      expect(mockSearchMap).toHaveBeenCalledTimes(2);
+    });
   });
 });

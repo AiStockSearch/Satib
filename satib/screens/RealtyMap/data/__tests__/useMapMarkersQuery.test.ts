@@ -61,4 +61,49 @@ describe('useMapMarkersQuery cache behavior', () => {
     expect(result.current.data).toHaveLength(1);
     expect(mockSearchMap).toHaveBeenCalledTimes(1);
   });
+
+  it('does not refetch when bbox values stay the same across new object references', async () => {
+    mockSearchMap.mockResolvedValue([
+      {
+        id: 'marker-1',
+        latitude: 41.31,
+        longitude: 69.24,
+      },
+    ] as any);
+
+    const initialProps = {
+      bbox: {
+        ne_lat: 41.4,
+        ne_lng: 69.3,
+        sw_lat: 41.2,
+        sw_lng: 69.1,
+      },
+      subcategory: 'apartments',
+      zoomBucket: 9,
+    };
+    const { result, rerender } = renderHook(
+      ({ bbox, subcategory, zoomBucket }) => useMapMarkersQuery({ bbox, subcategory, zoomBucket }),
+      {
+        initialProps,
+        wrapper: wrapper(),
+      },
+    );
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(mockSearchMap).toHaveBeenCalledTimes(1);
+
+    rerender({
+      bbox: {
+        ne_lat: 41.4,
+        ne_lng: 69.3,
+        sw_lat: 41.2,
+        sw_lng: 69.1,
+      },
+      subcategory: 'apartments',
+      zoomBucket: 9,
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(mockSearchMap).toHaveBeenCalledTimes(1);
+  });
 });
