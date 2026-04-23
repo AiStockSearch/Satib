@@ -2,6 +2,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 const publishConfirmSheetMaxHeight = Math.round(Dimensions.get('window').height * 0.48);
 
@@ -68,7 +69,7 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
       color: colors.errorPrimary,
     },
     logLineSuccess: {
-      color: colors.successPrimary,
+      color: colorsConstants.mainColor.text,
     },
   });
 }

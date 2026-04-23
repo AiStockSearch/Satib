@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import * as ExpoLocation from 'expo-location';
 
-import type { ListingWizardLocation } from '@/features/listing-wizard';
+import type { AddressSearchSuggestion, ListingWizardLocation } from '@/features/listing-wizard';
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
 import * as LocationKit from '@/core/location-kit';
@@ -90,7 +90,7 @@ describe('useListingWizardStep1', () => {
     expect(result.current.searchQuery).toBe('Новый');
   });
 
-  it('after debounce, matching query loads mock suggestions', async () => {
+  it('after debounce, matching query auto-applies best mock hit into draft (no suggestion list)', async () => {
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
@@ -100,10 +100,17 @@ describe('useListingWizardStep1', () => {
 
     await waitFor(
       () => {
-        expect(result.current.suggestions.some((s) => s.id === 'mock-1')).toBe(true);
+        expect(dispatch).toHaveBeenCalledWith(
+          expect.objectContaining({
+            type: 'DRAFT_SET_LOCATION',
+            location: expect.objectContaining({ addressLabel: 'Ташкент, ул. Навои, 1' }),
+          }),
+        );
       },
       { timeout: 3000 },
     );
+    expect(result.current.suggestions).toEqual([]);
+    expect(result.current.searchQuery).toBe('Ташкент, ул. Навои, 1');
     expect(result.current.searchLoading).toBe(false);
   });
 
@@ -115,7 +122,7 @@ describe('useListingWizardStep1', () => {
       result.current.setSearchQuery('навои');
     });
     await waitFor(() => {
-      expect(result.current.suggestions.length).toBeGreaterThan(0);
+      expect(result.current.searchQuery).toBe('Ташкент, ул. Навои, 1');
     });
 
     act(() => {
@@ -132,14 +139,15 @@ describe('useListingWizardStep1', () => {
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
-    act(() => {
-      result.current.setSearchQuery('навои');
-    });
-    await waitFor(() => {
-      expect(result.current.suggestions.length).toBeGreaterThan(0);
-    });
-
-    const first = result.current.suggestions[0];
+    const first: AddressSearchSuggestion = {
+      id: 'mock-1',
+      primaryText: 'ул. Навои, 1',
+      secondaryText: 'Ташкент',
+      kind: 'street',
+      sortRank: 10,
+      position: { latitude: 41.311151, longitude: 69.279737 },
+      formattedLabel: 'Ташкент, ул. Навои, 1',
+    };
     act(() => {
       result.current.onSelectSuggestion(first);
     });
@@ -196,11 +204,11 @@ describe('useListingWizardStep1', () => {
         houseNumber: '18',
         apartment: '19',
         addressLabel:
-          'Троицкая улица, д. 18, кв. 19, Тверской район, Москва, ЦФО, 103073',
+          '103073, ЦФО, Москва, Тверской район, Троицкая улица, 18, кв. 19',
       },
     });
     expect(result.current.searchQuery).toBe(
-      'Троицкая улица, д. 18, кв. 19, Тверской район, Москва, ЦФО, 103073',
+      '103073, ЦФО, Москва, Тверской район, Троицкая улица, 18, кв. 19',
     );
   });
 
@@ -361,7 +369,7 @@ describe('useListingWizardStep1', () => {
     expect(dispatch).toHaveBeenNthCalledWith(2, {
       type: 'DRAFT_SET_LOCATION',
       location: {
-        addressLabel: 'Большая Никольская улица, Тверской район, Москва, 109012',
+        addressLabel: '109012, Москва, Тверской район, Большая Никольская улица',
         latitude: 55.7558,
         longitude: 37.6176,
         cityName: 'Москва',
@@ -407,7 +415,7 @@ describe('useListingWizardStep1', () => {
     expect(dispatch).toHaveBeenNthCalledWith(2, {
       type: 'DRAFT_SET_LOCATION',
       location: {
-        addressLabel: 'Староваганьковский переулок, Район Арбат, Москва, 119019',
+        addressLabel: '119019, Москва, Район Арбат, Староваганьковский переулок',
         latitude: 55.749933,
         longitude: 37.612387,
         cityName: 'Москва',
@@ -597,7 +605,7 @@ describe('useListingWizardStep1', () => {
         location: expect.objectContaining({
           latitude: 55.75,
           longitude: 37.62,
-          addressLabel: '1, Тверская, Москва',
+          addressLabel: 'Москва, Тверская, 1',
           street: 'Тверская',
         }),
       }),

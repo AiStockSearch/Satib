@@ -1,7 +1,52 @@
 /**
- * Собирает одну строку `addressLabel` для поиска и API из структурированных полей.
- * Порядок: улица + дом/квартира → район → город → регион → индекс.
+ * Одна строка `addressLabel` для поиска и UI: индекс (если есть) → регион → город → район → улица → дом, с дедупом по нормализованному токену.
+ * Квартира — в конце (`кв. N`), без префикса «д.» у номера дома (как в модалке адреса).
  */
+
+function normalizeAddressToken(value: string | undefined): string {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Упорядоченные уникальные сегменты для отображения и `buildUnifiedAddressLabel` (fallback при ≤1 сегменте — снаружи).
+ */
+export function buildOrderedDedupedAddressParts(loc: {
+  street?: string;
+  houseNumber?: string;
+  districtName?: string;
+  cityName?: string;
+  regionName?: string;
+  postalCode?: string;
+}): string[] {
+  const t = (s?: string) => String(s ?? '').trim();
+  const postal = t(loc.postalCode);
+  const region = t(loc.regionName);
+  const city = t(loc.cityName);
+  const district = t(loc.districtName);
+  const street = t(loc.street);
+  const house = t(loc.houseNumber);
+
+  const ordered = postal
+    ? [postal, region, city, district, street, house]
+    : [region, city, district, street, house];
+
+  const filtered = ordered.filter(Boolean);
+  const dedup: string[] = [];
+  const seen = new Set<string>();
+  for (const part of filtered) {
+    const key = normalizeAddressToken(part);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    dedup.push(part);
+  }
+  return dedup;
+}
+
 export function composeListingAddressLabel(loc: {
   street?: string;
   houseNumber?: string;
@@ -12,19 +57,10 @@ export function composeListingAddressLabel(loc: {
   postalCode?: string;
 }): string {
   const t = (s?: string) => String(s ?? '').trim();
-
-  const street = t(loc.street);
-  const house = t(loc.houseNumber);
   const apt = t(loc.apartment);
-  const housePart = [house && `д. ${house}`, apt && `кв. ${apt}`].filter(Boolean).join(', ');
-  const line1 = [street, housePart].filter(Boolean).join(', ');
-
-  const tail = [
-    t(loc.districtName),
-    t(loc.cityName),
-    t(loc.regionName),
-    t(loc.postalCode),
-  ].filter(Boolean);
-
-  return [line1, ...tail].filter(Boolean).join(', ');
+  const main = buildOrderedDedupedAddressParts(loc).join(', ');
+  if (apt) {
+    return main ? `${main}, кв. ${apt}` : `кв. ${apt}`;
+  }
+  return main;
 }

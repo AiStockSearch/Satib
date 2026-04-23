@@ -1,15 +1,15 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
-import React, { useEffect, useMemo, useRef } from 'react';
-import { Alert } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useEffect, useMemo } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import type { ListingWizardState } from '@/features/listing-wizard';
 import { clampStepIndex } from '@/features/listing-wizard/model/listingWizardState';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
-import { useListingWizard } from '@/features/listing-wizard';
-import type { ListingWizardState } from '@/features/listing-wizard';
+import { hydrateListingWizardDraftFromAdListItem } from '../domain';
+import { useCreateListingCustomText } from '../hooks/useCreateListingCustomText';
 import { WizardStep0Connected } from '../steps/WizardStep0';
 import { WizardStep1Connected } from '../steps/WizardStep1';
 import { WizardStep2Connected } from '../steps/WizardStep2';
@@ -18,10 +18,7 @@ import { WizardStep4Connected } from '../steps/WizardStep4';
 import { WizardStep5Connected } from '../steps/WizardStep5';
 import { WizardStep6Connected } from '../steps/WizardStep6';
 import { WizardStep7Connected } from '../steps/WizardStep7';
-import { hydrateListingWizardDraftFromAdListItem } from '../domain';
-import { useCreateListingPublish } from './CreateListingFlowProvider';
 import type { CreateListingFlowParamList } from './CreateListingFlowParamList';
-import { useCreateListingCustomText } from '../hooks/useCreateListingCustomText';
 import { CREATE_LISTING_FLOW_ROUTER } from './CreateListingFlowRouter';
 import { CreateListingProviders } from './CreateListingProviders';
 
@@ -35,74 +32,6 @@ function hasResumeDraftTrigger(state: ListingWizardState | null): boolean {
   if (draft.categoryPath.length > 0) return true;
   if (draft.categoryId != null || draft.subcategoryId != null) return true;
   return false;
-}
-
-function CreateListingFlowCleanupGate({ flowMode }: { flowMode: 'create' | 'republish' | 'edit' }) {
-  const { state: wizardState } = useListingWizard();
-  const { dispatch: publishDispatch } = useCreateListingPublish();
-
-  useEffect(() => {
-    return () => {
-      if (flowMode === 'create' && hasResumeDraftTrigger(wizardState)) {
-        cachedCreateListingDraftState = wizardState;
-      } else {
-        cachedCreateListingDraftState = null;
-      }
-      publishDispatch({ type: 'PUBLISH_RESET' });
-    };
-  }, [flowMode, publishDispatch, wizardState]);
-
-  return null;
-}
-
-function CreateListingDraftResumeGate({
-  flowMode,
-}: {
-  flowMode: 'create' | 'republish' | 'edit';
-}) {
-  const { state, dispatch } = useListingWizard();
-  const copy = useCreateListingCustomText();
-  const settings = useSatibRuntimeSettings();
-  const promptedRef = useRef(false);
-
-  useEffect(() => {
-    if (flowMode !== 'create') return;
-    if (!cachedCreateListingDraftState) return;
-    if (promptedRef.current) return;
-    if (!hasResumeDraftTrigger(cachedCreateListingDraftState)) {
-      cachedCreateListingDraftState = null;
-      dispatch({ type: 'WIZARD_RESET', market: settings.market });
-      return;
-    }
-    if (!hasResumeDraftTrigger(state)) return;
-    promptedRef.current = true;
-
-    Alert.alert(copy.resumeDraftDialog.title, copy.resumeDraftDialog.description, [
-      {
-        text: copy.resumeDraftDialog.continueLabel,
-        style: 'cancel',
-      },
-      {
-        text: copy.resumeDraftDialog.startNewLabel,
-        style: 'destructive',
-        onPress: () => {
-          cachedCreateListingDraftState = null;
-          dispatch({ type: 'WIZARD_RESET', market: settings.market });
-        },
-      },
-    ]);
-  }, [
-    copy.resumeDraftDialog.continueLabel,
-    copy.resumeDraftDialog.description,
-    copy.resumeDraftDialog.startNewLabel,
-    copy.resumeDraftDialog.title,
-    dispatch,
-    flowMode,
-    settings.market,
-    state,
-  ]);
-
-  return null;
 }
 
 function CreateListingFlowWithOptions() {
@@ -146,9 +75,7 @@ function CreateListingFlowWithOptions() {
   }
 
   return (
-    <CreateListingProviders initialWizardState={initialWizardState} flowMode={flowMode} sourceAdId={sourceAdId}>
-      <CreateListingFlowCleanupGate flowMode={flowMode} />
-      <CreateListingDraftResumeGate flowMode={flowMode} />
+    <CreateListingProviders initialWizardState={initialWizardState ?? undefined} flowMode={flowMode} sourceAdId={sourceAdId}>
       <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step0}>
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step1} component={WizardStep1Connected} />

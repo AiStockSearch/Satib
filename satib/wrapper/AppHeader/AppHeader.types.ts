@@ -1,12 +1,17 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { SymbolView } from 'expo-symbols';
 
 export type AppHeaderSymbolName = ComponentProps<typeof SymbolView>['name'];
 
-export type AppHeaderAction = {
+export type AppHeaderActionIconParams = {
+  tintColor: string;
+  pressed: boolean;
+  size: number;
+};
+
+type AppHeaderActionCommon = {
   key: string;
   accessibilityLabel: string;
-  icon: AppHeaderSymbolName;
   onPress: () => void;
   /** Переопределение цвета глифа (иначе — общий `iconTint` у правых кнопок). */
   iconTint?: string;
@@ -15,6 +20,14 @@ export type AppHeaderAction = {
   /** Для RNTL / Maestro (`tapOn` по id). */
   testID?: string;
 };
+
+/** Либо SF Symbol (`icon`), либо свой глиф (`renderIcon`), например SvgXml для кроссплатформенности. */
+export type AppHeaderAction =
+  | (AppHeaderActionCommon & { icon: AppHeaderSymbolName; renderIcon?: undefined })
+  | (AppHeaderActionCommon & {
+      renderIcon: (params: AppHeaderActionIconParams) => ReactNode;
+      icon?: undefined;
+    });
 
 export type AppHeaderMode = 'title' | 'search';
 

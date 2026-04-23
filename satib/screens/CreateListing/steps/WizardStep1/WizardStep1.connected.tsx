@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { CreateListingStepShell } from '../../flow/CreateListingStepShell';
 import { useCreateListingWizardVm } from '../../flow/CreateListingWizardVmContext';

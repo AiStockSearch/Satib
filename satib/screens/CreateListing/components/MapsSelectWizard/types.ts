@@ -24,6 +24,8 @@ export type MapsSelectWizardCopy = {
   addressFieldDistrict: string;
   addressFieldStreet: string;
   addressFieldHouse: string;
+  /** Под полем «Дом» при попытке отправить форму без номера дома. */
+  addressFieldHouseRequired: string;
   addressModalSubmitLabel: string;
   addressModalCancelLabel: string;
   addressModalCloseLabel: string;

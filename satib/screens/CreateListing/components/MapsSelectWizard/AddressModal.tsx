@@ -93,6 +93,7 @@ export function AddressModal({
   }, [orderedFieldIds]);
 
   const [form, setForm] = useState<ListingWizardManualAddressForm>(initialForm);
+  const [houseRequiredShown, setHouseRequiredShown] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   const focusChain = useTextFieldFocusChain<AddressModalFieldId>(orderedFieldIds);
 
@@ -109,6 +110,9 @@ export function AddressModal({
 
   const setField = useCallback((key: keyof ListingWizardManualAddressForm, value: string) => {
     onClearSubmitError();
+    if (key === 'houseNumber' && String(value).trim().length > 0) {
+      setHouseRequiredShown(false);
+    }
     setForm((prev) => ({ ...prev, [key]: value }));
   }, [onClearSubmitError]);
 
@@ -144,6 +148,11 @@ export function AddressModal({
 
   const handleSubmit = useCallback(async () => {
     Keyboard.dismiss();
+    if (!String(form.houseNumber ?? '').trim()) {
+      setHouseRequiredShown(true);
+      return;
+    }
+    setHouseRequiredShown(false);
     const ok = await onSubmitToMap(form);
     if (ok) {
       onClose();
@@ -152,6 +161,7 @@ export function AddressModal({
 
   const handleReset = useCallback(() => {
     onClearSubmitError();
+    setHouseRequiredShown(false);
     setForm(EMPTY_MANUAL_ADDRESS_FORM);
   }, [onClearSubmitError]);
 
@@ -171,6 +181,7 @@ export function AddressModal({
       const label = labelById[id];
       const isLastField = id === lastFieldId;
       const hasValue = String(form[formKey] ?? '').trim().length > 0;
+      const houseEmptyError = id === 'house' && houseRequiredShown && !String(form.houseNumber ?? '').trim();
       const keyboardType: 'default' | 'number-pad' | undefined = id === 'postal' ? 'number-pad' : undefined;
       return (
         <View key={id} onLayout={registerFieldY(id)}>
@@ -181,8 +192,8 @@ export function AddressModal({
             onChangeText={(v) => setField(formKey, v)}
             placeholder={label}
             testID={`listing-wizard-step1-address-modal-field-${id}`}
-            status='default'
-            errorText=''
+            status={houseEmptyError ? 'error' : 'default'}
+            errorText={houseEmptyError ? copy.addressFieldHouseRequired : ''}
             onFocus={() => scheduleAutoScrollOnFocus(id)}
             onSubmitEditing={() => {
               if (isLastField) {
@@ -216,11 +227,13 @@ export function AddressModal({
       copy.addressFieldCity,
       copy.addressFieldDistrict,
       copy.addressFieldHouse,
+      copy.addressFieldHouseRequired,
       copy.addressFieldPostal,
       copy.addressFieldRegion,
       copy.addressFieldStreet,
       focusChain,
       form,
+      houseRequiredShown,
       lastFieldId,
       registerFieldY,
       scheduleAutoScrollOnFocus,
@@ -229,7 +242,9 @@ export function AddressModal({
   );
 
   const renderHousePostalRow = useCallback(
-    () => (
+    () => {
+      const houseEmptyError = houseRequiredShown && !String(form.houseNumber ?? '').trim();
+      return (
       <View key='house-postal-row' onLayout={registerHouseRowY}>
         <View style={styles.houseRow}>
           <View style={styles.houseCol}>
@@ -240,8 +255,8 @@ export function AddressModal({
               onChangeText={(v) => setField('houseNumber', v)}
               placeholder={copy.addressFieldHouse}
               testID='listing-wizard-step1-address-modal-field-house'
-              status='default'
-              errorText=''
+              status={houseEmptyError ? 'error' : 'default'}
+              errorText={houseEmptyError ? copy.addressFieldHouseRequired : ''}
               onFocus={() => scheduleAutoScrollOnFocus('house')}
               onSubmitEditing={() => focusChain.focusNext('house')}
               inputProps={{
@@ -296,13 +311,16 @@ export function AddressModal({
           </View>
         </View>
       </View>
-    ),
+      );
+    },
     [
       copy.addressFieldHouse,
+      copy.addressFieldHouseRequired,
       copy.addressFieldPostal,
       focusChain,
       form.houseNumber,
       form.postalCode,
+      houseRequiredShown,
       registerHouseRowY,
       scheduleAutoScrollOnFocus,
       setField,
@@ -322,7 +340,7 @@ export function AddressModal({
       <View style={{ position: 'relative', paddingHorizontal: s(20), paddingTop: vs(20) }}>
         <ModalAppHeader
           title={copy.addressModalTitle}
-          subtitle={copy.addressModalSubtitle}
+          subtitle={''}
           titleEmphasis='subdued'
           closeLabel={copy.addressModalCloseLabel}
           onClose={onClose}

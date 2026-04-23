@@ -64,12 +64,7 @@ export type CreateListingCustomText = {
     formatHttpLine: (code: number) => string;
     formatLogLine: (entry: PublishLogEntry) => string;
   };
-  resumeDraftDialog: {
-    title: string;
-    description: string;
-    continueLabel: string;
-    startNewLabel: string;
-  };
+
   step0: {
     titleLabel: string;
     titlePlaceholder: string;
@@ -99,6 +94,7 @@ export type CreateListingCustomText = {
     addressFieldDistrict: string;
     addressFieldStreet: string;
     addressFieldHouse: string;
+    addressFieldHouseRequired: string;
     addressModalSubmitLabel: string;
     addressModalCancelLabel: string;
     addressModalCloseLabel: string;
@@ -422,16 +418,6 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n, i18n.locale],
   );
 
-  const resumeDraftDialog = useMemo(
-    () => ({
-      title: i18n._(t`Продолжить подачу объявления?`),
-      description: i18n._(t`У вас есть незавершенное объявление. Продолжить его или начать новое?`),
-      continueLabel: i18n._(t`Продолжить`),
-      startNewLabel: i18n._(t`Новое объявление`),
-    }),
-    [i18n, i18n.locale],
-  );
-
   const step1 = useMemo(
     () => ({
       searchPlaceholder: i18n._(t`Адрес или место`),
@@ -449,6 +435,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       addressFieldDistrict: i18n._(t`Район`),
       addressFieldStreet: i18n._(t`Улица`),
       addressFieldHouse: i18n._(t`Дом, корпус`),
+      addressFieldHouseRequired: i18n._(t`Укажите номер дома`),
       addressModalSubmitLabel: i18n._(t`Показать на карте`),
       addressModalGeocodeNotFound: i18n._(
         t`Точку на карте не удалось найти. Уточните город и улицу или выберите место на карте.`,
@@ -621,7 +608,6 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     adBlockedModal,
     reverseGeocodeLimitModal,
     publishProgressModal,
-    resumeDraftDialog,
     step0,
     step1,
     step2,

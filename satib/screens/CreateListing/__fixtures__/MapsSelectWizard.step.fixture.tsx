@@ -18,6 +18,7 @@ const MOCK_COPY: MapsSelectWizardCopy = {
   addressFieldDistrict: 'Район',
   addressFieldStreet: 'Улица',
   addressFieldHouse: 'Дом, корпус',
+  addressFieldHouseRequired: 'Укажите номер дома',
   addressModalSubmitLabel: 'Сохранить адрес',
   addressModalCancelLabel: 'Отмена',
   addressModalCloseLabel: 'Закрыть',

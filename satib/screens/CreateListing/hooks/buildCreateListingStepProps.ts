@@ -180,6 +180,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
         addressFieldDistrict: step1Copy.addressFieldDistrict,
         addressFieldStreet: step1Copy.addressFieldStreet,
         addressFieldHouse: step1Copy.addressFieldHouse,
+        addressFieldHouseRequired: step1Copy.addressFieldHouseRequired,
         addressModalSubmitLabel: step1Copy.addressModalSubmitLabel,
         addressModalCancelLabel: step1Copy.addressModalCancelLabel,
         addressModalCloseLabel: step1Copy.addressModalCloseLabel,

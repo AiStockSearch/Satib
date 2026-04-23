@@ -30,7 +30,11 @@ export type {
   ReverseGeocodeResult,
 } from './data/addressSearchTypes';
 export { createMockAddressSearchPort } from './data/mockAddressSearchPort';
-export { createAddressSearchPortWithFallback, createYandexAddressSearchPort } from './data/yandexAddressSearchPort';
+export {
+  createAddressSearchPortWithFallback,
+  createGeoBackendAddressSearchPort,
+  createYandexAddressSearchPort,
+} from './data/yandexAddressSearchPort';
 export {
   categoryPathEndsAtLeaf,
   collectNodesInSubtree,
@@ -45,7 +49,10 @@ export {
   walkToNodeByPrefix,
 } from './domain/category-tree';
 export type { CategoryNodeWithPath, ListingWizardCategoryNode } from './domain/category-tree';
-export { composeListingAddressLabel } from './domain/address-format/composeListingAddressLabel';
+export {
+  buildOrderedDedupedAddressParts,
+  composeListingAddressLabel,
+} from './domain/address-format/composeListingAddressLabel';
 export { isListingWizardStep0Valid, type ListingWizardStep0ValidOpts } from './domain/step0-validation';
 export { isListingWizardStep1Valid } from './domain/step1-validation';
 export { isListingWizardStep2Valid } from './domain/step2-validation';

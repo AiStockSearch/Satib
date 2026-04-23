@@ -70,13 +70,7 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
       color: colors.mapPickerTextMuted,
     },
     searchFieldWrap: {
-      paddingVertical: vs(10),
-      paddingHorizontal: s(10),
-      backgroundColor: colorConstants.mainColor.background,
-      borderRadius: ms(10),
       flex: 1,
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colorConstants.footerLink.text,
     },
     searchInput: {
       flex: 1,

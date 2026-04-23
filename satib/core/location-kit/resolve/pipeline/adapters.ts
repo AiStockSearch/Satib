@@ -1,4 +1,5 @@
 import type { LocationAddressParts } from '../../types';
+import type { GeoBackendReverseResponse } from '../geoBackend';
 import type { OsmReverseGeocodeRow } from '../osmReverse';
 import type { YandexGeocodeHit } from '../yandexGeocode';
 
@@ -34,6 +35,35 @@ export function toLocationAddressFromOsm(row: OsmReverseGeocodeRow): LocationAdd
     street: row.street || undefined,
     houseNumber: row.houseNumber || undefined,
     provider: 'osm',
+    coordinateOnly: false,
+  };
+}
+
+export function toLocationAddressFromGeoBackend(
+  payload: GeoBackendReverseResponse,
+): LocationAddressParts | null {
+  const normalizedLabel = String(payload.address_raw ?? '').trim();
+  if (!normalizedLabel) {
+    return null;
+  }
+  const norm = payload.address_norm;
+  const cityName = String(norm?.city ?? payload.city ?? '').trim();
+  const regionName = String(payload.region ?? '').trim();
+  const districtName = String(norm?.district ?? '').trim();
+  const postalCode = String(norm?.postal_code ?? '').trim();
+  const street = String(norm?.street ?? '').trim();
+  const houseNumber = String(norm?.house ?? '').trim();
+  const countryCode = String(payload.countryCode ?? '').trim().toUpperCase();
+  return {
+    label: normalizedLabel,
+    ...(countryCode ? { countryCode } : {}),
+    ...(cityName ? { cityName } : {}),
+    ...(regionName ? { regionName } : {}),
+    ...(districtName ? { districtName } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(street ? { street } : {}),
+    ...(houseNumber ? { houseNumber } : {}),
+    provider: 'backend',
     coordinateOnly: false,
   };
 }

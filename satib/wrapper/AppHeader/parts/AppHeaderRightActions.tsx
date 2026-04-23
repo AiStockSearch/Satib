@@ -47,6 +47,9 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
             ? `${a.accessibilityLabel}, ${formatActionBadgeCount(countBadge)}`
             : a.accessibilityLabel;
 
+        const glyphSize = isHome ? s(24) : s(22);
+        const tint = a.iconTint ?? iconTint;
+
         return (
           <Pressable
             key={a.key}
@@ -63,12 +66,18 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
           >
             {({ pressed }) => (
               <View style={styles.actionIconWrap}>
-                <SymbolView
-                  name={a.icon}
-                  size={isHome ? s(24) : s(22)}
-                  tintColor={a.iconTint ?? iconTint}
-                  style={getPressedIconStyle(pressed)}
-                />
+                {a.renderIcon ? (
+                  <View style={getPressedIconStyle(pressed)}>
+                    {a.renderIcon({ tintColor: tint, pressed, size: glyphSize })}
+                  </View>
+                ) : (
+                  <SymbolView
+                    name={a.icon}
+                    size={glyphSize}
+                    tintColor={tint}
+                    style={getPressedIconStyle(pressed)}
+                  />
+                )}
                 {a.badge === 'dot' ? (
                   <View
                     style={[

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { ListingWizardStepIndex } from '@/features/listing-wizard';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -12,6 +12,7 @@ import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDoc
 import { StatusModal } from '@/components/Modal/StatusModal/StatusModal';
 import { PublishListingProgressModalScreen } from '../components/PublishListingProgressModal';
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
+import { buildListingWizardGoHomeHeaderAction } from '../buildListingWizardGoHomeHeaderAction';
 import { createCreateListingStyles } from '../CreateListing.styles';
 import type { CreateListingFlowParamList } from './CreateListingFlowParamList';
 import { useCreateListingWizardVm } from './CreateListingWizardVmContext';
@@ -76,25 +77,22 @@ export function CreateListingStepShell({
   }, [viewProps]);
   const headerRightActions = useMemo(
     () => [
-      {
-        key: 'go-home',
-        accessibilityLabel: viewProps.headerHomeAccessibilityLabel,
-        icon: stepIndex === 0 ? 'house.fill' : 'xmark',
-        onPress: viewProps.onPressHeaderHome,
-        testID: 'listing-wizard-header-home',
-      },
+      buildListingWizardGoHomeHeaderAction({
+        stepIndex,
+        headerHomeAccessibilityLabel: viewProps.headerHomeAccessibilityLabel,
+        onPressHeaderHome: viewProps.onPressHeaderHome,
+      }),
     ],
     [stepIndex, viewProps.headerHomeAccessibilityLabel, viewProps.onPressHeaderHome],
   );
 
   return (
     <>
-    <ListingWizardCategoryPickersProvider {...categoryPickerSlotProps}>
-      <View style={styles.root}>
+      <ListingWizardCategoryPickersProvider {...categoryPickerSlotProps}>
         <AppHeader
           mode='title'
-          backgroundColor={theme.colors.headerListingCanvasBg}
-          actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text}
           title={headerTitle}
           canGoBack
           goBack
@@ -106,7 +104,7 @@ export function CreateListingStepShell({
           withoutInsets={false}
         />
 
-        <View style={styles.list}>{children}</View>
+        {children}
 
         <View style={styles.ctaDockOuter}>
           <ListingWizardCtaDock
@@ -121,56 +119,55 @@ export function CreateListingStepShell({
             onPressPreview={viewProps.onPressPreviewCta}
           />
         </View>
-      </View>
-    </ListingWizardCategoryPickersProvider>
-        <StatusModal
-          visible={viewProps.moderationModalVisible}
-          iconType='success'
-          title={viewProps.moderationModalTitle}
-          description={viewProps.moderationModalDescription}
-          buttonLabel={viewProps.moderationModalButtonLabel}
-          onClose={viewProps.onCloseModerationModal}
-          testIDPrefix='listing-wizard-publish-moderation'
-          />
-        <StatusModal
-          visible={viewProps.adBlockedModalVisible}
-          iconType='error'
-          title={viewProps.adBlockedModalTitle}
-          description={viewProps.adBlockedModalDescription}
-          buttonLabel={viewProps.adBlockedModalButtonLabel}
-          onClose={viewProps.onCloseAdBlockedModal}
-          testIDPrefix='listing-wizard-publish-ad-blocked'
-        />
-        <StatusModal
-          visible={viewProps.reverseGeocodeLimitModalVisible}
-          iconType='caution'
-          title={viewProps.reverseGeocodeLimitModalTitle}
-          description={viewProps.reverseGeocodeLimitModalDescription}
-          buttonLabel={viewProps.reverseGeocodeLimitModalButtonLabel}
-          onClose={viewProps.onCloseReverseGeocodeLimitModal}
-          testIDPrefix='listing-wizard-reverse-geocode-limit'
-        />
-        <PublishListingProgressModalScreen
-          visible={viewProps.publishProgressModalVisible}
-          mode={viewProps.publishProgressModalMode}
-          confirmTitle={viewProps.publishProgressModalConfirmTitle}
-          confirmDescription={viewProps.publishProgressModalConfirmDescription}
-          yesLabel={viewProps.publishProgressModalYesLabel}
-          noLabel={viewProps.publishProgressModalNoLabel}
-          runTitle={viewProps.publishProgressModalRunTitle}
-          entries={viewProps.publishProgressModalEntries}
-          errorSummary={viewProps.publishProgressModalErrorSummary}
-          showRunFooter={viewProps.publishProgressModalShowRunFooter}
-          retryEnabled={viewProps.publishProgressModalRetryEnabled}
-          closeLabel={viewProps.publishProgressModalCloseLabel}
-          retryLabel={viewProps.publishProgressModalRetryLabel}
-          publishRunDismissDisabled={viewProps.publishProgressModalPublishRunDismissDisabled}
-          onConfirmYes={viewProps.onPublishProgressModalConfirmYes}
-          onConfirmNo={viewProps.onPublishProgressModalConfirmNo}
-          onCloseRun={viewProps.onPublishProgressModalClose}
-          onRetryRun={viewProps.onPublishProgressModalRetry}
-          testIDPrefix={viewProps.publishProgressModalTestIDPrefix}
-        />
+      </ListingWizardCategoryPickersProvider>
+      <StatusModal
+        visible={viewProps.moderationModalVisible}
+        iconType='success'
+        title={viewProps.moderationModalTitle}
+        description={viewProps.moderationModalDescription}
+        buttonLabel={viewProps.moderationModalButtonLabel}
+        onClose={viewProps.onCloseModerationModal}
+        testIDPrefix='listing-wizard-publish-moderation'
+      />
+      <StatusModal
+        visible={viewProps.adBlockedModalVisible}
+        iconType='error'
+        title={viewProps.adBlockedModalTitle}
+        description={viewProps.adBlockedModalDescription}
+        buttonLabel={viewProps.adBlockedModalButtonLabel}
+        onClose={viewProps.onCloseAdBlockedModal}
+        testIDPrefix='listing-wizard-publish-ad-blocked'
+      />
+      <StatusModal
+        visible={viewProps.reverseGeocodeLimitModalVisible}
+        iconType='caution'
+        title={viewProps.reverseGeocodeLimitModalTitle}
+        description={viewProps.reverseGeocodeLimitModalDescription}
+        buttonLabel={viewProps.reverseGeocodeLimitModalButtonLabel}
+        onClose={viewProps.onCloseReverseGeocodeLimitModal}
+        testIDPrefix='listing-wizard-reverse-geocode-limit'
+      />
+      <PublishListingProgressModalScreen
+        visible={viewProps.publishProgressModalVisible}
+        mode={viewProps.publishProgressModalMode}
+        confirmTitle={viewProps.publishProgressModalConfirmTitle}
+        confirmDescription={viewProps.publishProgressModalConfirmDescription}
+        yesLabel={viewProps.publishProgressModalYesLabel}
+        noLabel={viewProps.publishProgressModalNoLabel}
+        runTitle={viewProps.publishProgressModalRunTitle}
+        entries={viewProps.publishProgressModalEntries}
+        errorSummary={viewProps.publishProgressModalErrorSummary}
+        showRunFooter={viewProps.publishProgressModalShowRunFooter}
+        retryEnabled={viewProps.publishProgressModalRetryEnabled}
+        closeLabel={viewProps.publishProgressModalCloseLabel}
+        retryLabel={viewProps.publishProgressModalRetryLabel}
+        publishRunDismissDisabled={viewProps.publishProgressModalPublishRunDismissDisabled}
+        onConfirmYes={viewProps.onPublishProgressModalConfirmYes}
+        onConfirmNo={viewProps.onPublishProgressModalConfirmNo}
+        onCloseRun={viewProps.onPublishProgressModalClose}
+        onRetryRun={viewProps.onPublishProgressModalRetry}
+        testIDPrefix={viewProps.publishProgressModalTestIDPrefix}
+      />
     </>
   );
 }

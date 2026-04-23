@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { PublishListingProgressModalScreen } from './components/PublishListingProgressModal';
+import { buildListingWizardGoHomeHeaderAction } from './buildListingWizardGoHomeHeaderAction';
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 import { renderCreateListingStep } from './steps/renderCreateListingStep';
@@ -44,23 +45,20 @@ export function CreateListingView({
   onPublishProgressModalRetry,
   publishProgressModalTestIDPrefix,
 }: CreateListingViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const styles = useMemo(
-    () => createCreateListingStyles(theme.colors, insets.bottom),
-    [insets.bottom, theme.colors],
+    () => createCreateListingStyles(insets.bottom),
+    [insets.bottom],
   );
 
   const effectiveHeaderTitle = steps[stepIndex]?.title ?? headerTitle;
   const headerRightActions = useMemo(
     () => [
-      {
-        key: 'go-home',
-        accessibilityLabel: headerHomeAccessibilityLabel,
-        icon: stepIndex === 0 ? 'house.fill' : 'xmark',
-        onPress: onPressHeaderHome,
-        testID: 'listing-wizard-header-home',
-      },
+      buildListingWizardGoHomeHeaderAction({
+        stepIndex,
+        headerHomeAccessibilityLabel,
+        onPressHeaderHome,
+      }),
     ],
     [headerHomeAccessibilityLabel, onPressHeaderHome, stepIndex],
   );
@@ -70,8 +68,8 @@ export function CreateListingView({
     <View style={styles.root}>
       <AppHeader
         mode='title'
-        backgroundColor={theme.colors.headerListingCanvasBg}
-        actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         title={effectiveHeaderTitle}
         canGoBack
         goBack

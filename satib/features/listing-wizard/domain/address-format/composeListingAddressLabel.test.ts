@@ -1,7 +1,7 @@
 import { composeListingAddressLabel } from './composeListingAddressLabel';
 
 describe('composeListingAddressLabel', () => {
-  it('joins street, house, apt and tail parts', () => {
+  it('joins postal, region, city, district, street, house and apartment last', () => {
     expect(
       composeListingAddressLabel({
         street: 'Троицкая улица',
@@ -13,7 +13,7 @@ describe('composeListingAddressLabel', () => {
         postalCode: '103073',
       }),
     ).toBe(
-      'Троицкая улица, д. 18, кв. 19, Тверской район, Москва, Центральный федеральный округ, 103073',
+      '103073, Центральный федеральный округ, Москва, Тверской район, Троицкая улица, 18, кв. 19',
     );
   });
 
@@ -23,7 +23,7 @@ describe('composeListingAddressLabel', () => {
         cityName: 'Ташкент',
         street: 'ул. Навои',
       }),
-    ).toBe('ул. Навои, Ташкент');
+    ).toBe('Ташкент, ул. Навои');
   });
 
   it('returns empty string when nothing filled', () => {

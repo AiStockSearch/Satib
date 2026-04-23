@@ -24,6 +24,24 @@ describe('selectBestForwardHit', () => {
     expect(result?.displayName).toBe('B');
   });
 
+  it('treats RU stroenie house 3с1 and OSM house_number «3 с1» as the same', () => {
+    const result = selectBestForwardHit(
+      'Средний Кисловский переулок, 3с1, Москва, Центральный федеральный округ',
+      [
+        {
+          latitude: 55.7553786,
+          longitude: 37.6054007,
+          displayName: '3 с1, Средний Кисловский переулок, Москва',
+          street: 'Средний Кисловский переулок',
+          houseNumber: '3 с1',
+          cityName: 'Москва',
+        },
+      ],
+    );
+    expect(result?.latitude).toBe(55.7553786);
+    expect(result?.houseNumber).toBe('3 с1');
+  });
+
   it('requires exact house match when house is provided in query', () => {
     const result = selectBestForwardHit('Ташкент Навои дом 10', [
       {

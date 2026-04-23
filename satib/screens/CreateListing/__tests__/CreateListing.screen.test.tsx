@@ -111,6 +111,7 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           addressFieldDistrict: 'District',
           addressFieldStreet: 'Street',
           addressFieldHouse: 'House',
+          addressFieldHouseRequired: 'House number required',
           addressModalSubmitLabel: 'Save',
           addressModalCancelLabel: 'Cancel',
           addressModalCloseLabel: 'Close',

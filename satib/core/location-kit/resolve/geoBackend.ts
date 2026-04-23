@@ -72,8 +72,12 @@ export function isGeoBackendConfigured(): boolean {
   if (process.env.NODE_ENV === 'test' || typeof process.env.JEST_WORKER_ID === 'string') {
     return String(process.env.EXPO_PUBLIC_ENABLE_GEO_BACKEND_IN_TEST ?? '').trim() === '1';
   }
-  if (!__DEV__) return true;
-  return String(process.env.EXPO_PUBLIC_ENABLE_GEO_BACKEND_IN_DEV ?? '').trim() === '1';
+  if (__DEV__) {
+    const override = String(process.env.EXPO_PUBLIC_ENABLE_GEO_BACKEND_IN_DEV ?? '').trim().toLowerCase();
+    if (override === '0' || override === 'false' || override === 'off') return false;
+    return true;
+  }
+  return true;
 }
 
 function buildGeoUrl(pathWithQuery: string): string | null {

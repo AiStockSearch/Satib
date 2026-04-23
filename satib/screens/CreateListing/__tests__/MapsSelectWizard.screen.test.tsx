@@ -67,6 +67,7 @@ function renderStep1(extra: Partial<React.ComponentProps<typeof MapsSelectWizard
             addressFieldDistrict: 'Район',
             addressFieldStreet: 'Улица',
             addressFieldHouse: 'Дом',
+            addressFieldHouseRequired: 'Укажите номер дома',
             addressModalSubmitLabel: 'Сохранить',
             addressModalCancelLabel: 'Отмена',
             addressModalCloseLabel: 'Закрыть',

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { fetchForwardGeocodeFirst, resolveAddressFromLatLng } from '@/core/location-kit';
+import { houseComparableKey } from '@/core/location-kit/resolve/forwardSelection';
 import { uiLogInfo, uiLogWarn } from '@/core/logger';
 import {
+  buildOrderedDedupedAddressParts,
   composeListingAddressLabel,
   createAddressSearchPortWithFallback,
   createMockAddressSearchPort,
@@ -14,6 +16,39 @@ import {
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
 const SEARCH_DEBOUNCE_MS = 400;
+
+/** Регион/страна и муниципальные «… район» не подходят для точки объявления — не показываем и не автоподставляем. */
+function isLowPrecisionMapWizardSuggestion(s: AddressSearchSuggestion): boolean {
+  if (s.kind === 'region' || s.kind === 'country') return true;
+  if (/\bрайон\b/i.test(s.primaryText)) return true;
+  return false;
+}
+
+function autoPickKindPriority(s: AddressSearchSuggestion): number {
+  switch (s.kind) {
+    case 'house':
+      return 0;
+    case 'street':
+      return 1;
+    case 'locality':
+      return 2;
+    case 'other':
+      return 3;
+    default:
+      return 50;
+  }
+}
+
+function pickBestAddressSearchSuggestion(candidates: AddressSearchSuggestion[]): AddressSearchSuggestion | null {
+  const filtered = candidates.filter((s) => !isLowPrecisionMapWizardSuggestion(s));
+  if (filtered.length === 0) return null;
+  const sorted = [...filtered].sort((a, b) => {
+    const d = autoPickKindPriority(a) - autoPickKindPriority(b);
+    if (d !== 0) return d;
+    return a.sortRank - b.sortRank;
+  });
+  return sorted[0] ?? null;
+}
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -153,22 +188,15 @@ function buildUnifiedAddressLabel(input: {
   postalCode?: string;
   fallbackLabel?: string;
 }): string {
-  const house = compactAddressPart(input.houseNumber);
-  const street = compactAddressPart(input.street);
-  const district = compactAddressPart(input.districtName);
-  const city = compactAddressPart(input.cityName);
-  const region = compactAddressPart(input.regionName);
-  const postal = compactAddressPart(input.postalCode);
-  const parts = [house, street, district, city, region, postal].filter(Boolean) as string[];
-  const dedup: string[] = [];
-  const seen = new Set<string>();
-  for (const part of parts) {
-    const key = normalizeToken(part);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    dedup.push(part);
-  }
-  if (dedup.length > 1) return dedup.join(', ');
+  const parts = buildOrderedDedupedAddressParts({
+    houseNumber: compactAddressPart(input.houseNumber),
+    street: compactAddressPart(input.street),
+    districtName: compactAddressPart(input.districtName),
+    cityName: compactAddressPart(input.cityName),
+    regionName: compactAddressPart(input.regionName),
+    postalCode: compactAddressPart(input.postalCode),
+  });
+  if (parts.length > 1) return parts.join(', ');
   return String(input.fallbackLabel ?? '').trim();
 }
 
@@ -250,6 +278,13 @@ function matchHouseWithPartialSupport(input: {
     includesNormalized(input.actualHouse, input.expectedHouse) ||
     includesNormalized(input.displayName, input.expectedHouse);
   if (exactByText) return { ok: true, partial: false };
+
+  const expHouseKey = houseComparableKey(input.expectedHouse);
+  if (expHouseKey) {
+    if (houseComparableKey(input.actualHouse) === expHouseKey) return { ok: true, partial: false };
+    const displayKey = houseComparableKey(input.displayName);
+    if (displayKey.includes(expHouseKey)) return { ok: true, partial: false };
+  }
 
   const candidate = parseHouseToken(input.actualHouse) ?? parseHouseToken(input.displayName);
   if (!candidate) return { ok: false, partial: false };
@@ -361,8 +396,12 @@ export function useListingWizardStep1(
   const [query, setQuery] = useState(draftLocation.addressLabel);
   const [suggestions, setSuggestions] = useState<AddressSearchSuggestion[]>([]);
   const [recentSuggestions, setRecentSuggestions] = useState<AddressSearchSuggestion[]>([]);
+  const recentSuggestionsRef = useRef(recentSuggestions);
+  recentSuggestionsRef.current = recentSuggestions;
   const [loading, setLoading] = useState(false);
   const requestSerialRef = useRef(0);
+  /** После reverse с карты не дергаем suggest — иначе под полем появляется «второй адрес», как будто нужно подтвердить. */
+  const skipNextAddressPortSearchRef = useRef(false);
   const reverseGeocodeSerialRef = useRef(0);
   const manualAddressMapSubmitSerialRef = useRef(0);
   const mapSubmitAbortRef = useRef<AbortController | null>(null);
@@ -398,39 +437,12 @@ export function useListingWizardStep1(
     [],
   );
 
-  useEffect(() => {
-    const handle = setTimeout(() => {
-      const q = query.trim();
-      abortRef.current?.abort();
-      if (!q) {
-        setSuggestions(recentSuggestions);
-        setLoading(false);
-        return;
-      }
-      const ac = new AbortController();
-      abortRef.current = ac;
-      const serial = ++requestSerialRef.current;
-      setLoading(true);
-      void port
-        .searchSuggestions(q, ac.signal)
-        .then((list) => {
-          if (serial !== requestSerialRef.current) return;
-          setSuggestions(list);
-          mergeRecentSuggestions(list);
-        })
-        .catch((err: unknown) => {
-          if (err instanceof DOMException && err.name === 'AbortError') return;
-          if (serial !== requestSerialRef.current) return;
-          setSuggestions([]);
-        })
-        .finally(() => {
-          if (serial === requestSerialRef.current) setLoading(false);
-        });
-    }, SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(handle);
-  }, [mergeRecentSuggestions, port, query, recentSuggestions]);
+  const setSearchQuery = useCallback((next: string) => {
+    skipNextAddressPortSearchRef.current = false;
+    setQuery(next);
+  }, []);
 
-  const selectSuggestion = useCallback(
+  const applyAddressSearchSuggestion = useCallback(
     (s: AddressSearchSuggestion) => {
       const inferredCity = (s.secondaryText ?? '').trim();
       dispatch({
@@ -450,6 +462,50 @@ export function useListingWizardStep1(
     },
     [dispatch, mergeRecentSuggestions],
   );
+
+  useEffect(() => {
+    const handle = setTimeout(() => {
+      if (skipNextAddressPortSearchRef.current) {
+        skipNextAddressPortSearchRef.current = false;
+        setLoading(false);
+        return;
+      }
+      const q = query.trim();
+      abortRef.current?.abort();
+      if (!q) {
+        setSuggestions(recentSuggestionsRef.current);
+        setLoading(false);
+        return;
+      }
+      const ac = new AbortController();
+      abortRef.current = ac;
+      const serial = ++requestSerialRef.current;
+      setLoading(true);
+      void port
+        .searchSuggestions(q, ac.signal)
+        .then((list) => {
+          if (serial !== requestSerialRef.current) return;
+          mergeRecentSuggestions(list);
+          const best = pickBestAddressSearchSuggestion(list);
+          setSuggestions([]);
+          if (best) {
+            skipNextAddressPortSearchRef.current = true;
+            applyAddressSearchSuggestion(best);
+          }
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'AbortError') return;
+          if (serial !== requestSerialRef.current) return;
+          setSuggestions([]);
+        })
+        .finally(() => {
+          if (serial === requestSerialRef.current) setLoading(false);
+        });
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(handle);
+  }, [applyAddressSearchSuggestion, mergeRecentSuggestions, port, query]);
+
+  const selectSuggestion = applyAddressSearchSuggestion;
 
   const applyReverseGeocode = useCallback(
     async (lat: number, lng: number) => {
@@ -500,6 +556,8 @@ export function useListingWizardStep1(
           },
         });
         if (parts.coordinateOnly) {
+          setSuggestions([]);
+          skipNextAddressPortSearchRef.current = true;
           setQuery((prev) => {
             const t = prev.trim();
             if (t.length > 0) return prev;
@@ -507,6 +565,8 @@ export function useListingWizardStep1(
           });
           onReverseGeocodeCoordinateFallbackRef.current?.();
         } else {
+          setSuggestions([]);
+          skipNextAddressPortSearchRef.current = true;
           setQuery(normalizedReverseLabel || parts.label);
         }
       } catch {
@@ -518,6 +578,7 @@ export function useListingWizardStep1(
 
   const onMapPickCoordinate = useCallback(
     (lat: number, lng: number) => {
+      setSuggestions([]);
       dispatch({
         type: 'DRAFT_SET_LOCATION',
         location: { latitude: lat, longitude: lng },
@@ -784,7 +845,7 @@ export function useListingWizardStep1(
 
   return {
     searchQuery: query,
-    setSearchQuery: setQuery,
+    setSearchQuery,
     suggestions,
     searchLoading: loading,
     onSelectSuggestion: selectSuggestion,

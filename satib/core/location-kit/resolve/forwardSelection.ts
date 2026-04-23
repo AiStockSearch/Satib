@@ -4,11 +4,19 @@ function normalize(value: string | undefined): string {
   return String(value ?? '').trim().toLowerCase();
 }
 
+/** Сравнение домов RU: «3с1», «3 с1», «3  с  1» после нормализации совпадают. */
+export function houseComparableKey(value: string | undefined): string {
+  return normalize(value).replace(/\s+/g, '').replace(/ё/g, 'е');
+}
+
 function extractHouseToken(query: string): string | null {
   const normalized = query.trim().replace(/\s+/g, ' ');
   if (!normalized) return null;
   const housePatterns = [
     /\b(?:д\.?|дом)\s*([0-9a-zа-я\-\/]+)\b/i,
+    // Строение/корпус без пробела («3с1») или с пробелами («3 с 1») — до общего шаблона,
+    // иначе `\d+[a-zа-я]?` съедает только «3с» и ломает матч с OSM `house_number` «3 с1».
+    /\b(\d+\s*[сС]\s*\d+[a-zа-я]?)\b/i,
     /\b([0-9]+[a-zа-я]?(?:[-\/][0-9a-zа-я]+)?)\b/i,
   ];
   for (const pattern of housePatterns) {
@@ -26,8 +34,10 @@ function scoreHit(hit: OsmForwardGeocodeHit, requiredHouse: string | null): numb
   const house = normalize(hit.houseNumber);
   const postal = normalize(hit.postalCode);
 
-  if (requiredHouse && house !== requiredHouse) {
-    return -1;
+  if (requiredHouse && hit.houseNumber) {
+    if (houseComparableKey(hit.houseNumber) !== houseComparableKey(requiredHouse)) {
+      return -1;
+    }
   }
 
   let score = 0;

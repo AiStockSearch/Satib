@@ -1,12 +1,12 @@
+import { colors as colorsConstants } from '@/constants/Colors';
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
 
-export function createCreateListingStyles(colors: AppRestyleTheme['colors'], insetsBottom: number) {
+export function createCreateListingStyles( insetsBottom: number) {
   return StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: colors.backgroundRegular,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     list: {
       flex: 1,

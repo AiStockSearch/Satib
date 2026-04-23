@@ -5,9 +5,9 @@ describe('reverse geocode layer order', () => {
     expect(REVERSE_GEOCODE_LAYER_ORDER).toMatchInlineSnapshot(`
       [
         "history",
-        "expo",
+        "backend",
         "osm",
-        "yandex",
+        "expo",
         "local_heuristic",
         "fallback",
       ]

@@ -40,20 +40,22 @@ function MapShellInner({
   const isDark = colorScheme === 'dark';
   const themeName = isDark ? 'dark' : 'light';
 
-  uiLogInfo('create_listing_step1_map_engine_selected', {
-    platform: Platform.OS,
-    engine: resolvedEngine,
-    theme: themeName,
-  });
-  if (resolvedEngine === 'osm' && isDark) {
-    uiLogInfo('create_listing_step1_map_dark_mode_tiles_applied', {
+  const rnmMapRef = useRef<MapView | null>(null);
+
+  useEffect(() => {
+    uiLogInfo('create_listing_step1_map_engine_selected', {
       platform: Platform.OS,
       engine: resolvedEngine,
       theme: themeName,
     });
-  }
-
-  const rnmMapRef = useRef<MapView | null>(null);
+    if (resolvedEngine === 'osm' && isDark) {
+      uiLogInfo('create_listing_step1_map_dark_mode_tiles_applied', {
+        platform: Platform.OS,
+        engine: resolvedEngine,
+        theme: themeName,
+      });
+    }
+  }, [resolvedEngine, themeName, isDark]);
 
   useEffect(() => {
     if (resolvedEngine !== 'rnm') return;

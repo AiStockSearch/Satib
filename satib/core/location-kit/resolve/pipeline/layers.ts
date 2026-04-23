@@ -3,10 +3,9 @@ import { uiLogInfo, uiLogWarn } from '@/core/logger';
 import { formatCoordinateFallbackLabel } from '../../format/formatCoordinateFallback';
 import type { LocationAddressParts } from '../../types';
 import { fetchExpoReverseGeocode } from '../expoReverse';
-import { resolveYandexGeocodeConfig } from '../geocodeProvider';
+import { fetchGeoBackendReverse } from '../geoBackend';
 import { fetchOsmReverseGeocode } from '../osmReverse';
-import { fetchYandexReverseGeocode } from '../yandexGeocode';
-import { toLocationAddressFromOsm, toLocationAddressFromYandex } from './adapters';
+import { toLocationAddressFromGeoBackend, toLocationAddressFromOsm } from './adapters';
 import { createLayerResolver } from './factory';
 import { getReverseHistory } from './historyCache';
 import { withLayerTelemetry } from './interceptors';
@@ -15,7 +14,7 @@ import type { LayerContext, ReverseGeocodeLayer, ReverseGeocodeLayerInput } from
 
 function dropIncompleteAddress(
   value: LocationAddressParts | null,
-  source: 'history' | 'expo' | 'osm' | 'yandex',
+  source: 'history' | 'backend' | 'expo' | 'osm' | 'yandex',
   context: LayerContext,
 ): LocationAddressParts | null {
   if (!value) {
@@ -39,21 +38,19 @@ const historyLayer: ReverseGeocodeLayer = async (
   return dropIncompleteAddress(hit, 'history', context);
 };
 
-const yandexLayer: ReverseGeocodeLayer = async (
+const backendLayer: ReverseGeocodeLayer = async (
   input: ReverseGeocodeLayerInput,
   context: LayerContext,
 ): Promise<LocationAddressParts | null> => {
-  const yandex = resolveYandexGeocodeConfig();
-  if (!yandex.enabled) {
-    return null;
-  }
-  const byYandex = await fetchYandexReverseGeocode(input.lat, input.lng, {
-    apiKey: yandex.apiKey,
-    acceptLanguage: input.acceptLanguage === 'ru' ? 'ru_RU' : 'en_US',
+  const payload = await fetchGeoBackendReverse(input.lat, input.lng, {
     signal: context.abortSignal,
     correlationId: context.correlationId,
   });
-  return dropIncompleteAddress(byYandex ? toLocationAddressFromYandex(byYandex) : null, 'yandex', context);
+  return dropIncompleteAddress(
+    payload ? toLocationAddressFromGeoBackend(payload) : null,
+    'backend',
+    context,
+  );
 };
 
 const osmLayer: ReverseGeocodeLayer = async (
@@ -108,18 +105,18 @@ const coordinateFallbackLayer: ReverseGeocodeLayer = async (
 
 export const REVERSE_GEOCODE_LAYER_ORDER = Object.freeze([
   'history',
-  'expo',
+  'backend',
   'osm',
-  'yandex',
+  'expo',
   'local_heuristic',
   'fallback',
 ] as const);
 
 const baseLayers: Array<ReverseGeocodeLayer> = [
   withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[0], historyLayer),
-  withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[1], expoLayer),
+  withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[1], backendLayer),
   withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[2], osmLayer),
-  withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[3], yandexLayer),
+  withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[3], expoLayer),
   withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[4], localHeuristicLayer),
   withLayerTelemetry(REVERSE_GEOCODE_LAYER_ORDER[5], coordinateFallbackLayer),
 ];
