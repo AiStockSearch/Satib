@@ -1,16 +1,29 @@
-import React, { forwardRef, memo } from 'react';
+import React, { forwardRef, memo, useMemo, useState } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import MapView, { type Region } from 'react-native-maps';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import MapView, { Marker, type Region } from 'react-native-maps';
 
+import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
 import type { RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
 
+import { RealtyClusterCardCarousel } from '../RealtyClusterCardCarousel/RealtyClusterCardCarousel';
+import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
+
 export type RealtyMapCanvasRef = MapView;
+
+type MarkerCluster = {
+  id: string;
+  latitude: number;
+  longitude: number;
+  markers: RealtyMapMarkerItem[];
+};
 
 export type RealtyMapCanvasProps = {
   testID?: string;
   style?: StyleProp<ViewStyle>;
   onMapReady: () => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
+  markers?: RealtyMapMarkerItem[];
 };
 
 const INITIAL_REGION: Region = {
@@ -20,17 +33,115 @@ const INITIAL_REGION: Region = {
   longitudeDelta: 0.08,
 };
 
+function clusterMarkers(markers: RealtyMapMarkerItem[]): MarkerCluster[] {
+  const groupedByCoordinate = new Map<string, MarkerCluster>();
+
+  for (const marker of markers) {
+    const coordinateKey = `${marker.latitude.toFixed(4)}:${marker.longitude.toFixed(4)}`;
+    const existing = groupedByCoordinate.get(coordinateKey);
+    if (existing) {
+      existing.markers.push(marker);
+      continue;
+    }
+
+    groupedByCoordinate.set(coordinateKey, {
+      id: coordinateKey,
+      latitude: marker.latitude,
+      longitude: marker.longitude,
+      markers: [marker],
+    });
+  }
+
+  return Array.from(groupedByCoordinate.values());
+}
+
 const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanvasProps>(
-  function RealtyMapCanvasInner({ style, testID, onMapReady, onRegionChangeComplete }, ref) {
+  function RealtyMapCanvasInner({ style, testID, onMapReady, onRegionChangeComplete, markers = [] }, ref) {
+    const [clusterItems, setClusterItems] = useState<RealtyMapMarkerItem[]>([]);
+    const [clusterActiveIndex, setClusterActiveIndex] = useState(0);
+    const markerClusters = useMemo(() => clusterMarkers(markers), [markers]);
+
+    const styles = useMemo(
+      () =>
+        StyleSheet.create({
+          mapWrap: {
+            flex: 1,
+          },
+          clusterMarker: {
+            minWidth: 34,
+            minHeight: 34,
+            borderRadius: 17,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: '#2F80ED',
+            borderWidth: 1,
+            borderColor: '#FFFFFF',
+          },
+          clusterMarkerCount: {
+            color: '#FFFFFF',
+            fontSize: 13,
+            lineHeight: 14,
+            fontWeight: '700',
+          },
+        }),
+      [],
+    );
+
     return (
-      <MapView
-        ref={ref}
-        style={style}
-        testID={testID}
-        initialRegion={INITIAL_REGION}
-        onMapReady={onMapReady}
-        onRegionChangeComplete={onRegionChangeComplete}
-      />
+      <View style={styles.mapWrap}>
+        <MapView
+          ref={ref}
+          style={style}
+          testID={testID}
+          initialRegion={INITIAL_REGION}
+          onMapReady={onMapReady}
+          onRegionChangeComplete={onRegionChangeComplete}
+        >
+          {markerClusters.map((cluster, index) => {
+            const isCluster = cluster.markers.length > 1;
+            if (isCluster) {
+              return (
+                <Marker
+                  key={`cluster-${cluster.id}`}
+                  coordinate={{ latitude: cluster.latitude, longitude: cluster.longitude }}
+                  onPress={() => {
+                    setClusterItems(cluster.markers);
+                    setClusterActiveIndex(0);
+                  }}
+                >
+                  <Pressable
+                    testID={`realty-map-cluster-${index}`}
+                    style={styles.clusterMarker}
+                    onPress={() => {
+                      setClusterItems(cluster.markers);
+                      setClusterActiveIndex(0);
+                    }}
+                  >
+                    <Text style={styles.clusterMarkerCount}>{cluster.markers.length}</Text>
+                  </Pressable>
+                </Marker>
+              );
+            }
+
+            const marker = cluster.markers[0];
+            return (
+              <Marker
+                key={`marker-${marker.listingId}`}
+                coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
+                onPress={() => setClusterItems([])}
+              >
+                <RealtyMarker marker={marker} />
+              </Marker>
+            );
+          })}
+        </MapView>
+        <RealtyClusterCardCarousel
+          visible={clusterItems.length > 0}
+          items={clusterItems}
+          activeIndex={clusterActiveIndex}
+          onIndexChange={setClusterActiveIndex}
+        />
+      </View>
     );
   },
 );
