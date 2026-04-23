@@ -1,6 +1,6 @@
 import { PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreviewMock';
 
-import type { PaidServicesPromotionViewProps } from '../../types';
+import type { PaidServicesPromotionViewProps } from '../types';
 
 const noop = () => undefined;
 

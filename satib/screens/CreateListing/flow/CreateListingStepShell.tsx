@@ -51,7 +51,7 @@ export function CreateListingStepShell({
   const navigation = useNavigation<CreateListingFlowNavigation>();
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const styles = useMemo(() => createCreateListingStyles(theme.colors, insets.bottom), [theme.colors, insets.bottom]);
+  const styles = useMemo(() => createCreateListingStyles( insets.bottom), [ insets.bottom]);
 
   const { viewProps, categoryPickerSlotProps } = useCreateListingWizardVm();
   const headerTitle = viewProps.steps[stepIndex]?.title ?? viewProps.headerTitle;

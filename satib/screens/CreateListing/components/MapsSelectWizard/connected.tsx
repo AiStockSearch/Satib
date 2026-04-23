@@ -84,7 +84,8 @@ export function MapsSelectWizard({
                 multiline: true,
                 numberOfLines: 3,
               }}
-              onBlur={() => Keyboard.dismiss()}
+              mode='picker'
+              onPress={() => setAddressModalOpen(true)}
             />
           </View>
           <Pressable

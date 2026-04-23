@@ -6,7 +6,7 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 
 import { PaidServicesPromotionView } from '../PaidServicesPromotion.screen';
-import { makePaidServicesPromotionViewPropsFixture } from './fixtures/makePaidServicesPromotionViewPropsFixture';
+import { makePaidServicesPromotionViewPropsFixture } from '../fixtures/makePaidServicesPromotionViewPropsFixture';
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');

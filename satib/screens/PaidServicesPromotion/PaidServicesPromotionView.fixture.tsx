@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { PaidServicesPromotionView } from './PaidServicesPromotion.screen';
-import { makePaidServicesPromotionViewPropsFixture } from './__tests__/fixtures/makePaidServicesPromotionViewPropsFixture';
+import { makePaidServicesPromotionViewPropsFixture } from './fixtures/makePaidServicesPromotionViewPropsFixture';
 
 const base = makePaidServicesPromotionViewPropsFixture();
 

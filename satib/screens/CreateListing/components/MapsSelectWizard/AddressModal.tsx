@@ -10,6 +10,7 @@ import { s, vs } from '@/utils/scale';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import type { MapsSelectWizardCopy } from './types';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const FIELD_MAX_LENGTH = {
   postal: 16,
@@ -142,7 +143,7 @@ export function AddressModal({
   );
 
   const scrollContentStyle = useMemo(
-    () => [styles.scrollContent, { gap: vs(4), paddingHorizontal: s(20), paddingTop: vs(20), paddingBottom: vs(20) }],
+    () => [styles.scrollContent, { gap: vs(4), paddingHorizontal: s(20),  paddingBottom: vs(20) }],
     [],
   );
 
@@ -335,9 +336,11 @@ export function AddressModal({
     return () => clearTimeout(t);
   }, [focusChain, initialFocusField]);
 
+  const insets=useSafeAreaInsets();
+
   return (
     <View style={styles.root}>
-      <View style={{ position: 'relative', paddingHorizontal: s(20), paddingTop: vs(20) }}>
+      <View style={{ position: 'relative', paddingHorizontal: s(20), paddingTop: vs(20)+insets.top }}>
         <ModalAppHeader
           title={copy.addressModalTitle}
           subtitle={''}
