@@ -20,9 +20,12 @@
 - Watch `map.race.guard_triggered`
 - Watch `map.dataset.drop_reason` spikes
 - Validate `map.viewport.commit` volume consistency after rollout
+- Validate `map.debug.error` console traces on dev/stage
+- Validate marker debug traces (`map.debug.marker.*`) on integrated screens
 
 ## Incident actions
 
 - If cluster failures spike: enable non-cluster fallback mode for screen.
 - If viewport races spike: increase debounce and inspect stale commit guards.
 - If marker selection mismatch occurs: compare `selectedPinId` vs card stack marker id in logs.
+- If screen-level marker rendering breaks: verify imports point to `satib/components/Molecules/*` and not `satib/screens/*`.

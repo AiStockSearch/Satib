@@ -1565,6 +1565,7 @@
 - `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` — `/sync_rfc` обновил RFC до self-contained: marker inventory, centralized map service location, touch points интеграции, test matrix, rollout runbook, feature hub links.
 - `adr-20260424-map-service-yamap-plus-single-provider.md` — принято решение: provider only `react-native-yamap-plus`, centralized `MapService` как SoT, JS precluster bridge для RealtyMap в wave 1, screen-level feature flags для rollout/rollback.
 - `rnd-20260424-map-markers-and-clustering-migration-strategy.md` — выбран Option 2 (JS precluster wave 1), с post-parity оценкой native clustering.
+- `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` (sync pass 2) — зафиксирован Atomic Design marker policy: screen-local marker UI переносится в `satib/components/Molecules`, добавлен `map.debug.*` logging contract и screen integration matrix для диагностики через консоль.
 
 ---
 

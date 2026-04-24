@@ -15,6 +15,12 @@
 - `DetailsMap`: marker selection + card overlay + stream updates
 - `RealtyMap`: cluster/select/zoom/recenter/my-location
 - `MarketingMapBlock`: map ready + fit + marker press/caption
+- Atomic UI migration checks:
+  - target marker molecules импортируются из `satib/components/Molecules/*`
+  - в target screens нет локальных marker UI components
+- Logging checks:
+  - `map.debug.marker.pressed` fired on marker interaction
+  - `map.debug.error` fired on map adapter errors
 
 ## Target files
 
@@ -26,6 +32,7 @@
 - `satib/screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx`
 - `satib/core/maps/fabric/pinController.test.ts`
 - `satib/core/maps/fabric/pinFlow.test.ts`
+- `satib/core/maps/fabric/mapDebugLogger.test.ts`
 
 ## Smoke (manual)
 

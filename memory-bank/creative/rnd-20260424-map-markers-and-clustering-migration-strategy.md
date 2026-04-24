@@ -34,6 +34,7 @@
 ## Decision
 
 Выбран **Option 2**: JS precluster bridge в wave 1 с последующей оценкой native clustering после стабилизации.
+Дополнительно: marker UI переносится в Atomic Design слой (`components/Molecules`), а для runtime диагностики вводится единый `map.debug.*` logging namespace.
 
 ## Why
 

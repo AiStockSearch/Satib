@@ -2,7 +2,7 @@
 
 **Task ID:** `maps-yamap-plus-migration-unified-map-service-2026-04-24`  
 **Date created:** 2026-04-24  
-**Last synced:** 2026-04-24 21:40  
+**Last synced:** 2026-04-24 22:20  
 **Status:** `draft`  
 **Complexity:** `Level 4`
 
@@ -71,11 +71,11 @@
 
 ### Marker inventory (что переносим/оставляем)
 
-**Переносим и оставляем (как UI-компоненты):**
+**Переносим и оставляем (как UI-компоненты, unified Atomic Design):**
 - `MapPriceBubbleMarker` (`satib/components/Molecules/MapPriceBubbleMarker/*`)
 - `MapClusterBubbleMarker` (`satib/components/Molecules/MapClusterBubbleMarker/*`)
-- `MapPickerPickPointMarker` (`satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/*`)
-- `RealtyMarker` / `RealtyMarkerBubble` (`satib/screens/RealtyMap/components/RealtyMarker/*`)
+- `MapPickerPickPointMarker` (перенос из `screens/*` в `satib/components/Molecules/MapPickerPickPointMarker/*`)
+- `RealtyMarker` / `RealtyMarkerBubble` (перенос из `screens/*` в `satib/components/Molecules/RealtyMarker/*`)
 - `CategoryFiltersMapPickerMarkerCard` (`satib/components/Molecules/CategoryFiltersMapPickerMarkerCard/*`)
 
 **Переносим (как contracts/flow):**
@@ -86,6 +86,28 @@
 **Удаляем/заменяем:**
 - RNM-specific marker wiring внутри screen files (после перехода на `MapService` adapter methods)
 - `react-native-map-clustering`-specific render branch в `RealtyMapCanvas`
+
+### Unified UI methodology (Atomic Design) для маркеров
+
+- **Atoms:** базовые marker primitives (иконка, пин-точка, badge, hitbox/pressable shell).
+- **Molecules:** `MapPriceBubbleMarker`, `MapClusterBubbleMarker`, `MapPickerPickPointMarker`, `RealtyMarker`, `CategoryFiltersMapPickerMarkerCard`.
+- **Organisms:** экранные map-canvases используют только готовые Molecules + `MapService` state; локальные screen-specific marker-компоненты не допускаются.
+- **Colocation rule:** marker UI хранится в `satib/components/{Atoms|Molecules}/...`, а не в `satib/screens/*`.
+
+### Screen integration map (UI + service)
+
+- `CategoryFiltersMapPicker`:
+  - потребляет `MapPickerPickPointMarker` и `CategoryFiltersMapPickerMarkerCard` из `components/Molecules`;
+  - источник данных/selection через `MapService`.
+- `RealtyMap`:
+  - потребляет `RealtyMarker` и `MapClusterBubbleMarker` из `components/Molecules`;
+  - cluster/selection только через `MapService` + adapter capabilities.
+- `DetailsMap`:
+  - переиспользует `MapPriceBubbleMarker` + marker-card VM из `MapService`.
+- `CreateListing/MapShell`:
+  - использует `MapPickerPickPointMarker` для pick-state и camera actions только через service API.
+- `MarketingMapBlock`:
+  - read-only marker rendering через общие Molecules без screen-local marker реализации.
 
 ---
 
@@ -123,6 +145,21 @@ Capability flags:
   - `MARKER_PRESSED`
   - `MAP_PRESSED`
   - `CARD_INDEX_CHANGED`
+
+### Console logging contract (runtime diagnostics)
+
+- Добавить debug-канал `map.debug.*` для консоли (dev/stage):
+  - `map.debug.marker.rendered`
+  - `map.debug.marker.pressed`
+  - `map.debug.cluster.computed`
+  - `map.debug.selection.changed`
+  - `map.debug.viewport.changed`
+  - `map.debug.error`
+- Минимальный payload:
+  - `screen`, `engineKind`, `markerKind`, `markerId`, `clusterId?`, `selectedPinId?`, `boundsHash?`, `reason?`.
+- Logging policy:
+  - в production оставлять только telemetry events,
+  - в dev/stage выводить console logs через единый helper (без `console.log` scatter по экранам).
 
 ### Camera/bounds flow
 
@@ -202,8 +239,10 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 | M6 | Интеграция `DetailsMap` (marker/focus/card sync) | M2, M3 | mobile | [ ] |
 | M7 | `RealtyMap` cluster migration (`react-native-map-clustering` replacement) | M2, M3 | mobile | [ ] |
 | M8 | Интеграция `MarketingMapBlock` | M2, M3 | mobile | [ ] |
-| M9 | Test harness migration (`yamap-plus` mocks, removal RNM mocks) | M2, M4-M8 | tests | [ ] |
-| M10 | i18n/telemetry cleanup + regression/smoke pass | M4-M9 | mobile+qa | [ ] |
+| M9 | Marker UI migration в Atomic Design (`screens/*` -> `components/Molecules/*`) | M4-M8 | mobile-ui | [ ] |
+| M10 | Map debug logging helper + screen-level instrumentation | M4-M8 | mobile | [ ] |
+| M11 | Test harness migration (`yamap-plus` mocks, removal RNM mocks) | M2, M4-M10 | tests | [ ] |
+| M12 | i18n/telemetry cleanup + regression/smoke pass | M4-M11 | mobile+qa | [ ] |
 
 ---
 
@@ -231,6 +270,8 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `DetailsMap`: stream updates, selected marker focus, card overlay stability.
 - `RealtyMap`: cluster selection, zoom/recenter actions, nearest pin focus.
 - `MarketingMapBlock`: ready/fit/marker press + caption flow.
+- Marker UI location assertions: нет screen-local marker компонент в `satib/screens/*` для target flows.
+- Logging assertions: корректный вызов `map.debug.*` helper на marker/cluster/selection/error путях.
 
 ### Test files to update/add (minimum target)
 
@@ -242,6 +283,7 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `satib/screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx`
 - `satib/core/maps/fabric/pinController.test.ts`
 - `satib/core/maps/fabric/pinFlow.test.ts`
+- `satib/core/maps/fabric/mapDebugLogger.test.ts`
 
 ### Smoke
 
@@ -264,4 +306,6 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - [x] маркеры: inventory + migration policy определены
 - [x] centralized map location: файлы и слой интеграции определены
 - [x] test plan: unit/integration/smoke и target files определены
+- [x] marker UI unification: перенос screen-local marker components в Atomic Design зафиксирован
+- [x] screen-level logging: debug/telemetry contracts и console diagnostics зафиксированы
 - [x] ADR/R&D ссылки добавлены

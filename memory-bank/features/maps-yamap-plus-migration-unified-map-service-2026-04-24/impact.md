@@ -9,6 +9,16 @@
 - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
 - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
 
+## UI migration targets (Atomic Design unification)
+
+- `satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/*` -> `satib/components/Molecules/MapPickerPickPointMarker/*`
+- `satib/screens/RealtyMap/components/RealtyMarker/*` -> `satib/components/Molecules/RealtyMarker/*`
+- Обновить импорты в:
+  - `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx`
+  - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
+  - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
+  - `satib/components/Molecules/MapShell/MapShell.tsx`
+
 ## Shared map-core
 
 - `satib/core/maps/fabric/types.ts`
@@ -26,3 +36,12 @@
 - `react-native-map-clustering` path in `RealtyMapCanvas`
 - RNM mocks in `satib/jest.setup.ts` and screen suites
 - RNM-specific copy in `satib/locales/*.json`
+- screen-local marker UI implementations в `satib/screens/*` (после миграции в `components/Molecules`)
+
+## Logging integration targets
+
+- `satib/core/maps/fabric/` (единый `mapDebugLogger`)
+- `satib/screens/CategoryFiltersMapPicker/...MapCanvas.tsx`
+- `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
+- `satib/screens/DetailsMap/DetailsMap.connected.tsx`
+- `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`

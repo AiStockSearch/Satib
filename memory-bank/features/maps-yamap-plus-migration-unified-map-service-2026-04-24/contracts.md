@@ -25,6 +25,12 @@
   - `MAP_PRESSED`
   - `CARD_INDEX_CHANGED`
 
+## Marker UI placement contract (Atomic Design)
+
+- Marker primitives and marker molecules хранятся в `satib/components/{Atoms|Molecules}`.
+- Запрещены новые screen-local marker components в `satib/screens/*` для целевых экранов.
+- Разрешены только screen-level composition wrappers без UI-логики маркера.
+
 ## Observability contract
 
 Events:
@@ -38,3 +44,15 @@ Events:
 - `map.race.guard_triggered`
 
 Required fields: `task_id`, `screen`, `engineKind`, `datasetCount`, `selectedPinId`, `boundsHash`.
+
+## Console debug logging contract
+
+- Debug namespace: `map.debug.*`
+- Events:
+  - `map.debug.marker.rendered`
+  - `map.debug.marker.pressed`
+  - `map.debug.cluster.computed`
+  - `map.debug.selection.changed`
+  - `map.debug.viewport.changed`
+  - `map.debug.error`
+- Required fields: `screen`, `engineKind`, `markerKind`, `markerId`, `reason`.

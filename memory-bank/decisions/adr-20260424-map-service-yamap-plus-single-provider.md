@@ -22,6 +22,8 @@
 3. Не создавать новый параллельный map-domain; расширять `satib/core/maps/fabric/*`.
 4. Для `RealtyMap` в wave 1 использовать JS precluster bridge (вместо немедленного native clustering), затем переоценить native path.
 5. Выполнять staged rollout через screen-level feature flags для безопасного cutover/rollback.
+6. Marker UI у целевых экранов хранить по Atomic Design в `satib/components/{Atoms|Molecules}`, без screen-local marker-компонентов.
+7. Добавить единый debug logging namespace `map.debug.*` для console-диагностики в dev/stage.
 
 ## Consequences
 

@@ -70,10 +70,11 @@
     - A5: test harness на `yamap-plus` заменяет RNM-only mocks в ключевых suite.
 - [x] **`/generate_rfc` (2026-04-24)** — финальный implementation plan сохранён: `memory-bank/rfc/rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md`.
 - [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован с детальным marker inventory, centralized map location, screen-level integration files, test matrix, feature hub, ADR/R&D ссылками.
+- [x] **`/sync_rfc` (2026-04-24, pass 2)** — RFC дополнен unified Atomic Design методикой для маркеров: перенос screen-local marker UI в `satib/components/{Atoms|Molecules}`, экранная матрица интеграции и обязательный `map.debug.*` logging contract для console-диагностики.
 - [x] Open questions resolved in RFC sync:
   - RealtyMap clustering strategy: **JS precluster bridge в wave 1**, native clustering evaluation after parity.
   - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
-- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M10) в атомарные build-микротаски с deps и owner.
+- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M12) в атомарные build-микротаски с deps и owner.
 
 ### Microtasks draft (from `/sync_rfc`, 2026-04-24)
 
@@ -85,8 +86,10 @@
 - [ ] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
 - [ ] **MAP-M7** — `RealtyMap` cluster migration (`react-native-map-clustering` replacement). `deps: MAP-M2, MAP-M3` `scope: mobile|perf|tests`
 - [ ] **MAP-M8** — Интеграция `MarketingMapBlock` через adapter/service helpers. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
-- [ ] **MAP-M9** — Unified jest harness for `yamap-plus`, remove RNM-only mocks from critical suites. `deps: MAP-M2, MAP-M4..MAP-M8` `scope: tests|dx`
-- [ ] **MAP-M10** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M4..MAP-M9` `scope: mobile|qa|observability`
+- [ ] **MAP-M9** — Marker UI migration: `MapPickerPickPointMarker` + `RealtyMarker` из `satib/screens/*` в `satib/components/Molecules/*` (Atomic Design alignment). `deps: MAP-M4..MAP-M8` `scope: mobile-ui|architecture|tests`
+- [ ] **MAP-M10** — Map debug logging helper (`map.debug.*`) + instrumentation across integrated screens. `deps: MAP-M4..MAP-M8` `scope: mobile|observability|tests`
+- [ ] **MAP-M11** — Unified jest harness for `yamap-plus`, remove RNM-only mocks from critical suites. `deps: MAP-M2, MAP-M4..MAP-M10` `scope: tests|dx`
+- [ ] **MAP-M12** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M4..MAP-M11` `scope: mobile|qa|observability`
 
 ### Backlog `[discovered-by: step2_scan 2026-04-24]`
 
