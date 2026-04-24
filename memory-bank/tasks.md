@@ -116,22 +116,41 @@
 - [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован: добавлены ADR/R&D ссылки, feature hub (`README/contracts/impact/test-matrix/runbook`), execution plan переведён в microtask table (M1..M10), coverage checklist доведён до self-contained состояния.
 - [x] **`/sync_rfc` (2026-04-24, pass 2)** — добавлен обязательный Android release keystore sub-contract: `.releaseKeystore` name + alias + store/key password поля включены в RFC/contracts/test-matrix/runbook.
 - [ ] Backlog `[discovered-by: sync_rfc]`: определить отдельное постоянное local-хранилище для release metadata/access groups (вне `@.securuty/signing`) и policy на retention/доступ.
-- [ ] Next command: **`/microtasks`** — разложить M1..M10 в actionable build queue с owner/deps/status updates.
+- [x] **`/microtasks` (2026-04-24)** — M1..M10 нормализованы в атомарный build checklist (`scope/depends/DoD`) и подготовлены к исполнению.
+- [x] **`/build` (2026-04-24, pass 1)** — реализован local signing security foundation:
+  - добавлены скрипты `satib/scripts/{validate-signing-manifest.js,check-secrets-boundary.js,release-with-local-secrets.js}` и `satib/scripts/release-secrets/shared.js`;
+  - добавлен test suite `satib/scripts/__tests__/release-secrets.test.ts` (validator + boundary + redaction + `.releaseKeystore` contract);
+  - добавлены package scripts: `secrets:validate-manifest`, `secrets:check-boundary`, `release:local`;
+  - обновлены docs/contracts: `contracts.md`, `satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`;
+  - выровнены ignore policies: `.gitignore`, `.agentignore`, `satib/.gitignore` (обновление `/.cursorignore` заблокировано permission guard и вынесено в follow-up).
+  - verification: `pnpm --dir satib exec jest scripts/__tests__/release-secrets.test.ts --runInBand --watchman=false` -> **1/1 suites, 4/4 tests passed**.
 
 ### Microtasks — `mobile-release-fastlane-secrets-hardening-2026-04-24`
 
-| # | Microtask | Depends on | Owner | Status |
-|---|-----------|------------|-------|--------|
-| M1 | Define `manifest.json` schema `v1.0.0` | — | mobile-infra | [ ] |
-| M2 | Implement `validate-signing-manifest` | M1 | mobile-infra | [ ] |
-| M3 | Implement `check-secrets-boundary` | M1 | mobile-infra | [ ] |
-| M4 | Implement log redaction helper | M2,M3 | mobile-infra | [ ] |
-| M5 | Implement release wrapper (`boundary -> validate -> build`) | M2,M3,M4 | mobile-infra | [ ] |
-| M6 | Update ignore policies (`.gitignore/.cursorignore/.agentignore/satib/.gitignore`) | M3 | mobile-infra | [ ] |
-| M7 | Update setup docs (`satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`) | M1,M5 | mobile-infra | [ ] |
-| M8 | Add local↔CI mapping table | M1 | mobile-infra | [ ] |
-| M9 | Add tests for validator/boundary/redaction | M2,M3,M4 | qa | [ ] |
-| M10 | Verification gate for `preview` and `production` + `.releaseKeystore` name/alias/storePass/keyPass checks | M5,M6,M7,M8,M9 | qa | [ ] |
+#### Phase 1 — Contracts & guardrails
+
+- [x] **M1. Define `manifest.json` schema `v1.0.0` (including `.releaseKeystore` fields).** `scope: security|infra|docs` `depends: —` `DoD: schema section зафиксирована в RFC/contracts и имеет обязательные profile fields для preview/production.`
+- [x] **M2. Implement `validate-signing-manifest` script.** `scope: security|infra` `depends: M1` `DoD: скрипт валидирует schema/profile/extensions/.releaseKeystore name+alias+store/key pass и возвращает typed errors.`
+- [x] **M3. Implement `check-secrets-boundary` script.** `scope: security|infra` `depends: M1` `DoD: скрипт блокирует build, если signing-файлы обнаружены в workspace/repo.`
+- [x] **M4. Implement log redaction helper for secret paths.** `scope: security|infra` `depends: M2,M3` `DoD: абсолютные пути маскируются во всех preflight/wrapper сообщениях.`
+
+#### Phase 2 — Pipeline integration
+
+- [x] **M5. Implement release wrapper (`boundary -> validate -> build`).** `scope: infra|security` `depends: M2,M3,M4` `DoD: deterministic chain enforced, и build не стартует при preflight failure.`
+- [ ] **M6. Align ignore policies (`.gitignore/.cursorignore/.agentignore/satib/.gitignore`).** `scope: security|docs` `depends: M3` `DoD: signing patterns покрыты, секреты не трекаются git/indexing агентами.` *(partial: `/.cursorignore` не обновлён из-за permission guard)*
+- [x] **M7. Update setup docs (`satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`).** `scope: docs|infra` `depends: M1,M5` `DoD: описан local-vs-CI split и `.releaseKeystore` contract/usage.`
+- [x] **M8. Finalize local↔CI mapping table.** `scope: docs|security` `depends: M1` `DoD: `contracts.md` содержит полный mapping для keystore name/alias/storePass/keyPass и iOS/Google files.`
+
+#### Phase 3 — Tests & verification gate
+
+- [x] **M9. Add tests for validator/boundary/redaction.** `scope: tests|security|infra` `depends: M2,M3,M4` `DoD: automated cases покрывают missing env/json/profile/extensions/repo leakage/redaction/.releaseKeystore contract.`
+- [ ] **M10. Run verification gate (`preview` + `production`).** `scope: tests|security|qa` `depends: M5,M6,M7,M8,M9` `DoD: smoke+automated checks green и подтверждён `.releaseKeystore` name/alias/storePass/keyPass validation.`
+
+### Backlog (microtasks extraction)
+
+- [ ] **Define separate local store for release metadata/access groups** (outside `@.securuty/signing`) with retention/access policy. `priority: high` `[discovered-by: microtasks]`
+- [ ] **Decide if checksum enforcement is mandatory in v1** (`checksums` policy + failure mode). `priority: medium` `[discovered-by: microtasks]`
+- [ ] **Choose canonical local release command** (`pnpm release:local` vs fastlane wrapper) and lock docs/scripts to one entrypoint. `priority: medium` `[discovered-by: microtasks]`
 
 ## VAN init (2026-04-24) — `maps-yamap-plus-migration-unified-map-service-2026-04-24`
 

@@ -4609,3 +4609,24 @@ Moving into requirements gathering phase.
   - Automated smoke-equivalent suites (`RealtyMap`, `CreateListing`, `DetailsMap`, `CategoryFiltersMapPicker`, `MarketingMapBlock`) зелёные.
   - Manual device smoke (iOS/Android) помечен как вне текущей CI/Jest сессии; блокеров по автопроверкам нет.
 - Следующий шаг `/build`: verification wave по RFC закрыта; далее — **`/reflect`** для task `maps-yamap-plus-migration-unified-map-service-2026-04-24`.
+
+## Build Update (2026-04-24, mobile-release-fastlane-secrets-hardening-2026-04-24, M1-M9 pass)
+
+- Закрыты security microtasks **M1, M2, M3, M4, M5, M7, M8, M9**:
+  - `satib/scripts/release-secrets/shared.js`: error taxonomy + path redaction helper (`redactSecretPath`, `redactSecretsText`) + safe event logger.
+  - `satib/scripts/validate-signing-manifest.js`: schema `v1.0.0`, profile contract, file-type checks, `.releaseKeystore` name/alias/store/key validation.
+  - `satib/scripts/check-secrets-boundary.js`: recursive workspace leak guard for signing file patterns.
+  - `satib/scripts/release-with-local-secrets.js`: deterministic chain `boundary -> validate -> build` with profile/mode support.
+  - `satib/scripts/__tests__/release-secrets.test.ts`: automated coverage for manifest happy-path, release keystore mismatch, boundary violation, and redaction.
+- Pipeline/docs integration:
+  - `satib/package.json`: `secrets:validate-manifest`, `secrets:check-boundary`, `release:local`.
+  - `satib/EAS-SETUP.md` + `satib/docs/maps-keys.md`: local-vs-CI split and release signing rules.
+  - `memory-bank/features/mobile-release-fastlane-secrets-hardening-2026-04-24/contracts.md`: schema `v1.0.0` freeze + explicit mapping table context.
+- Ignore policy status (**M6 partial**):
+  - updated: `.gitignore`, `.agentignore`, `satib/.gitignore`;
+  - blocked: `/.cursorignore` write denied by permissions guard in current session.
+- Verification:
+  - `pnpm --dir /Users/jsnanodegree/Desktop/EEECCSSS/satib exec jest scripts/__tests__/release-secrets.test.ts --runInBand --watchman=false`
+  - Result: **1/1 suite passed**, **4/4 tests passed**.
+- Next step:
+  - close remaining **M6** (`/.cursorignore` policy alignment) and run **M10** smoke verification for `preview` + `production` release commands.
