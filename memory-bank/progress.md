@@ -4429,3 +4429,15 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/RealtyMap --runInBand --watchman=false`
   - Результат: **11/11 suites passed**, **41 tests passed**.
 - Следующий шаг `/build`: **MAP-M8** (`MarketingMapBlock`), затем MAP-M9+.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M8)
+
+- Закрыт **MAP-M8** (`MarketingMapBlock`):
+  - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`: убраны screen-local RNM helper-вызовы (`utils/reactNativeMapViewRef`), добавлены `createMapEngineAdapter` + `createMapService`; `onMapReady` теперь проходит через `markMapReady/flushPostReadyRequests` и `fitBounds`, marker tap — через adapter `setCenter` + post-ready queue.
+  - Добавлены стабильные marker `testID` (`*-marker-0/1`) для прозрачного контракта тестов.
+  - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.test.tsx`: тесты синхронизированы с текущим API блока (map + marker press -> caption).
+  - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.fixture.tsx`: фикстуры очищены от legacy `caption/markerLabel` props и выровнены под актуальный контракт.
+- Verification:
+  - `pnpm --dir satib exec jest components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.test.tsx --runInBand --watchman=false`
+  - Результат: **1/1 suite passed**, **2 tests passed**.
+- Следующий шаг `/build`: **MAP-M9** (marker UI migration в Atomic Design), затем MAP-M16/17/18/19.

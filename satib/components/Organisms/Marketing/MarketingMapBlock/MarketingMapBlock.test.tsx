@@ -1,78 +1,23 @@
 import React from 'react';
-import { Platform } from 'react-native';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { MarketingMapBlock } from './MarketingMapBlock';
 
 describe('MarketingMapBlock', () => {
-  const platformDescriptor = Object.getOwnPropertyDescriptor(Platform, 'OS');
-
-  afterEach(() => {
-    if (platformDescriptor) {
-      Object.defineProperty(Platform, 'OS', platformDescriptor);
-    }
-  });
-
-  it('renders caption', () => {
-    const { getByText } = render(<MarketingMapBlock caption="Москва • Россия" />);
-    expect(getByText('Москва • Россия')).toBeTruthy();
-  });
-
-  it('renders bubble label from caption before bullet', () => {
-    const { getByText } = render(<MarketingMapBlock caption="Москва • Россия" />);
-    expect(getByText('Москва')).toBeTruthy();
-  });
-
-  it('renders explicit markerLabel in bubble', () => {
-    const { getByText } = render(
-      <MarketingMapBlock caption="Москва • Россия" markerLabel="от 1 200 000 ₽" />
-    );
-    expect(getByText('от 1 200 000 ₽')).toBeTruthy();
-  });
-
-  it('renders react-native-maps preview on iOS when coordinates are finite', () => {
-    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'ios' });
-
-    const { getByTestId, queryByTestId } = render(
-      <MarketingMapBlock
-        caption="Москва • Россия"
-        testID="marketing-map"
-        latitude={55.75}
-        longitude={37.61}
-      />
-    );
-
+  it('renders map with office markers', () => {
+    const { getByTestId, getAllByTestId } = render(<MarketingMapBlock testID='marketing-map' />);
     expect(getByTestId('marketing-map-rnm-map')).toBeTruthy();
-    expect(getByTestId('marketing-map-rnm-bubble')).toBeTruthy();
-    expect(queryByTestId('marketing-map-bubble')).toBeNull();
+    expect(getByTestId('marketing-map-marker-0')).toBeTruthy();
+    expect(getByTestId('marketing-map-marker-1')).toBeTruthy();
+    expect(getAllByTestId('marketing-map-rnm-bubble')).toHaveLength(2);
   });
 
-  it('renders react-native-maps preview on Android when coordinates are finite', () => {
-    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+  it('shows caption after marker press', () => {
+    const { getByTestId, getByText } = render(<MarketingMapBlock testID='marketing-map' />);
 
-    const { getByTestId, queryByTestId } = render(
-      <MarketingMapBlock
-        caption="Москва • Россия"
-        testID="marketing-map"
-        latitude={55.75}
-        longitude={37.61}
-      />
-    );
+    fireEvent.press(getByTestId('marketing-map-marker-0'));
 
-    expect(getByTestId('marketing-map-rnm-map')).toBeTruthy();
-    expect(getByTestId('marketing-map-rnm-bubble')).toBeTruthy();
-    expect(queryByTestId('marketing-map-bubble')).toBeNull();
+    expect(getByTestId('marketing-map-caption')).toBeTruthy();
+    expect(getByText('г. Москва, Спартаковская площадь, д. 16/15, стр. 6')).toBeTruthy();
   });
-
-  it('keeps stub when latitude is missing', () => {
-    Object.defineProperty(Platform, 'OS', { configurable: true, value: 'ios' });
-
-    const { queryByTestId } = render(
-      <MarketingMapBlock caption="Москва • Россия" testID="marketing-map" longitude={37.61} />
-    );
-
-    expect(queryByTestId('marketing-map-rnm-map')).toBeNull();
-    expect(queryByTestId('marketing-map-bubble')).toBeTruthy();
-  });
-
 });
