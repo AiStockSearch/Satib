@@ -154,7 +154,10 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const [mapModeModalVisible, setMapModeModalVisible] = useState(false);
   const mapServiceRef = useRef<MapService | null>(null);
   if (!mapServiceRef.current) {
-    mapServiceRef.current = createMapService();
+    mapServiceRef.current = createMapService({
+      debugScreen: 'CategoryFiltersMapPicker',
+      debugEngineKind: useNativeMap ? 'react-native-yamap-plus' : 'react-native-maps',
+    });
   }
   const mapService = mapServiceRef.current;
   const mapFabricState = useSyncExternalStore(mapService.subscribe, mapService.getState, mapService.getState);

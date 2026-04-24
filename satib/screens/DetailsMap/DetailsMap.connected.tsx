@@ -310,7 +310,10 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   const mapRef = useRef<MapView | null>(null);
   const mapServiceRef = useRef<MapService | null>(null);
   if (!mapServiceRef.current) {
-    mapServiceRef.current = createMapService();
+    mapServiceRef.current = createMapService({
+      debugScreen: 'DetailsMap',
+      debugEngineKind: 'react-native-maps',
+    });
   }
   const mapService = mapServiceRef.current;
   const mapFabricState = useSyncExternalStore(mapService.subscribe, mapService.getState, mapService.getState);

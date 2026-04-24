@@ -23,7 +23,12 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
   testID,
 }: MarketingMapBlockProps) {
   const mapRef = useRef<MapView | null>(null);
-  const mapServiceRef = useRef(createMapService());
+  const mapServiceRef = useRef(
+    createMapService({
+      debugScreen: 'MarketingMapBlock',
+      debugEngineKind: 'react-native-maps',
+    }),
+  );
   const [state, setState] = useState<MarketingMapOfficeMarker | undefined>(undefined);
   const mapEngineAdapter = useMemo(
     () =>
