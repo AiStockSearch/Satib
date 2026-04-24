@@ -4408,3 +4408,12 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib test -- --runInBand components/Molecules/MapShell/MapShell.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx`
   - Результат: **3/3 suites passed**, **21 tests passed**.
 - Следующий шаг `/build`: **MAP-M6** (`DetailsMap` marker/card/focus flow), затем `MAP-M7`/`MAP-M8`.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M6)
+
+- Закрыт **MAP-M6** (`DetailsMap`):
+  - `satib/screens/DetailsMap/DetailsMap.connected.tsx`: единый `MapService` на экран (`createMapService` + `useSyncExternalStore`); `isMapReady` из состояния сервиса; `onMapReady` вызывает `markMapReady` + `flushPostReadyRequests`; фокус маркера (`animateCamera`) через `enqueuePostReadyRequest` с дедуп id `details-map-focus-marker`; в stream-mode выбор маркера дублируется в сервис через `SELECT_PIN` (без `SET_SOURCE_PINS`, чтобы не менять кластеризацию/число маркеров на карте).
+- Verification:
+  - `pnpm --dir satib test -- --runInBand screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx`
+  - Результат: **1/1 suite passed**, **7 tests passed**.
+- Следующий шаг `/build`: **MAP-M7** (`RealtyMap` clustering migration), затем **MAP-M8**.

@@ -18,10 +18,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
 import { formatListingPriceText } from '@/utils/formatPrice';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { createMapService, type MapService } from '@/core/maps/fabric';
 import { useDetailsMapListingsStream } from './hooks/useDetailsMapListingsStream';
 import { useDetailsMapCard } from './hooks/useDetailsMapCard';
 import { s, vs } from '@/utils/scale';
@@ -307,13 +308,18 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     ? safeLongitude
     : (lastValidCoordsRef.current?.longitude ?? fallbackLongitude);
   const mapRef = useRef<MapView | null>(null);
+  const mapServiceRef = useRef<MapService | null>(null);
+  if (!mapServiceRef.current) {
+    mapServiceRef.current = createMapService();
+  }
+  const mapService = mapServiceRef.current;
+  const mapFabricState = useSyncExternalStore(mapService.subscribe, mapService.getState, mapService.getState);
   const { height: screenHeight } = useWindowDimensions();
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isImagesExpanded, setIsImagesExpanded] = useState(false);
   const [isGalleryVisible, setIsGalleryVisible] = useState(false);
   const [galleryStartIndex, setGalleryStartIndex] = useState(0);
-  const [isMapReady, setIsMapReady] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
   const insets = useSafeAreaInsets();
@@ -391,6 +397,13 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       cacheHit,
     });
   }, [queryClient, selectedMarkerGroupSize, stream.selectedId, streamMode]);
+
+  useEffect(() => {
+    if (!streamMode || !stream.selectedId) {
+      return;
+    }
+    mapService.dispatchPinEvent({ type: 'SELECT_PIN', pinId: stream.selectedId });
+  }, [mapService, stream.selectedId, streamMode]);
 
   useEffect(() => {
     if (!streamMode || !mapCard.error) {
@@ -560,17 +573,19 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   );
 
   const focusMarkerToTopThird = useCallback(() => {
-    if (!isMapReady) {
-      return;
-    }
     uiLogInfo('details_map.marker.focus_top_third', { itemId: effectiveItemId });
-    mapRef.current?.animateCamera(
-      {
-        center: { latitude: mapLatitude, longitude: mapLongitude },
+    mapService.enqueuePostReadyRequest({
+      id: 'details-map-focus-marker',
+      run: () => {
+        mapRef.current?.animateCamera(
+          {
+            center: { latitude: mapLatitude, longitude: mapLongitude },
+          },
+          { duration: 280 },
+        );
       },
-      { duration: 280 },
-    );
-  }, [effectiveItemId, isMapReady, mapLatitude, mapLongitude]);
+    });
+  }, [effectiveItemId, mapLatitude, mapLongitude, mapService]);
 
   const isSelectedMarkerReady = useMemo(() => {
     if (!streamMode) {
@@ -599,24 +614,25 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   ]);
 
   useEffect(() => {
-    if (!isMapReady || !Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) {
+    if (!mapFabricState.isMapReady || !Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) {
       return;
     }
     if (!isSelectedMarkerReady) {
       return;
     }
     focusMarkerToTopThird();
-  }, [focusMarkerToTopThird, isMapReady, isSelectedMarkerReady, mapLatitude, mapLongitude]);
+  }, [focusMarkerToTopThird, isSelectedMarkerReady, mapFabricState.isMapReady, mapLatitude, mapLongitude]);
 
   const onPressStreamMarker = useCallback(
     (markerId: string) => {
       uiLogInfo('details_map.marker.tap', {
         itemId: markerId,
       });
+      mapService.dispatchPinEvent({ type: 'SELECT_PIN', pinId: markerId });
       stream.setSelectedId(markerId);
       setIsImagesExpanded(false);
     },
-    [stream.setSelectedId],
+    [mapService, stream.setSelectedId],
   );
 
   const onPressSingleMarker = useCallback(() => {
@@ -670,7 +686,8 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
             longitudeDelta: 0.012,
           }}
           onMapReady={() => {
-            setIsMapReady(true);
+            mapService.markMapReady();
+            mapService.flushPostReadyRequests();
             uiLogInfo('details_map.map.ready', { itemId: effectiveItemId });
           }}
           onPress={() => {
