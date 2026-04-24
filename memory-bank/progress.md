@@ -4562,3 +4562,20 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest core/maps/fabric/mapService.test.ts core/maps/fabric/mapDebugLogger.test.ts components/Molecules/MapShell/MapShell.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx --runInBand --watchman=false`
   - Результат: **6/6 suites passed**, **31 tests passed**.
 - Следующий шаг `/build`: **MAP-M11** (unified jest harness `yamap-plus`), затем **MAP-M12/M22** verification wave.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M11)
+
+- Закрыт **MAP-M11** (unified jest harness `yamap-plus`):
+  - В `satib/jest.setup.ts` введён единый map harness:
+    - централизованный mock для `react-native-maps` (MapView/Marker с ref-methods + press semantics),
+    - централизованный mock для `react-native-yamap-plus`.
+  - Из target suites удалены локальные RNM-only моки `jest.mock('react-native-maps', ...)`:
+    - `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx`
+    - `satib/screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx`
+    - `satib/screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx`
+    - `satib/screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx`
+  - Тесты карт теперь опираются на единый harness и не содержат screen-local RNM mock duplication.
+- Verification:
+  - `pnpm --dir satib exec jest screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx components/Molecules/MapShell/MapShell.test.tsx --runInBand --watchman=false`
+  - Результат: **6/6 suites passed**, **42 tests passed**.
+- Следующий шаг `/build`: **MAP-M12** (i18n/telemetry cleanup + regression matrix), затем **MAP-M22** verification gate.
