@@ -4468,3 +4468,16 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/RealtyMap/components/__tests__/RealtyMapControls.test.tsx screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx --runInBand --watchman=false`
   - Результат: **2/2 suites passed**, **10 tests passed**.
 - Следующий шаг `/build`: **MAP-M17** (`MapAddressPickerField`), затем **MAP-M18/M19**.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M17)
+
+- Закрыт **MAP-M17** (`MapAddressPickerField` extraction):
+  - Добавлена глобальная молекула `satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.tsx` + публичный `index.ts`.
+  - `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx` переведён на `MapAddressPickerField`; screen-local разметка поискового поля/кнопки открытия модалки вынесена из экрана в shared слой без изменения контрактных `testID`.
+  - Сохранён текущий UX flow:
+    - tap по picker-полю открывает address modal,
+    - отдельная кнопка фильтра открывает editor path через `openAddressModal`.
+- Verification:
+  - `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx --runInBand --watchman=false`
+  - Результат: **2/2 suites passed**, **16 tests passed**.
+- Следующий шаг `/build`: **MAP-M18** (`MapAddressEditorModal`), затем **MAP-M19**.
