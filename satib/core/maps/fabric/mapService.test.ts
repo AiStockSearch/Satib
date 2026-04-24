@@ -1,4 +1,9 @@
 import { createMapService } from './mapService';
+import { mapDebugInfo } from './mapDebugLogger';
+
+jest.mock('./mapDebugLogger', () => ({
+  mapDebugInfo: jest.fn(),
+}));
 
 describe('mapService', () => {
   it('updates pin state via pin-controller events', () => {
@@ -115,6 +120,12 @@ describe('mapService', () => {
       expect(result.region.longitude).toBe(71.2);
     }
     expect(service.getState().initialRegion?.latitude).toBe(40.1);
+    expect(mapDebugInfo).toHaveBeenCalledWith(
+      'marker_fallback_to_initial',
+      expect.objectContaining({
+        reason: 'missing_marker',
+      }),
+    );
   });
 
   it('marks map ready and flushes queued requests', () => {

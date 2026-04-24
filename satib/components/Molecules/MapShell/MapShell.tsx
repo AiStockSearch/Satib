@@ -3,7 +3,7 @@ import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { View, useColorScheme } from 'react-native';
 import MapView, { Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
 
-import { createMapService, resolveMapEngineKind } from '@/core/maps/fabric';
+import { createMapService, mapDebugInfo, resolveMapEngineKind } from '@/core/maps/fabric';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
@@ -32,7 +32,10 @@ function MapShellInner({
   const resolvedEngineKind = resolveMapEngineKind({ requestedSource: 'webview' });
 
   const rnmMapRef = useRef<MapView | null>(null);
-  const mapServiceRef = useRef(createMapService());
+  const mapServiceRef = useRef(createMapService({
+    debugScreen: 'CreateListingStep1',
+    debugEngineKind: resolvedEngineKind,
+  }));
   const mapService = mapServiceRef.current;
 
   useEffect(() => {
@@ -74,6 +77,12 @@ function MapShellInner({
         onPress={(event: MapPressEvent) => {
           const pickedLatitude = event.nativeEvent.coordinate.latitude;
           const pickedLongitude = event.nativeEvent.coordinate.longitude;
+          mapDebugInfo('marker.pressed', {
+            screen: 'CreateListingStep1',
+            engineKind: resolvedEngineKind,
+            markerKind: 'picker',
+            reason: 'map_press_pick_coordinate',
+          });
           mapService.dispatchPinEvent({
             type: 'SEARCH_BY_COORDINATE',
             latitude: pickedLatitude,

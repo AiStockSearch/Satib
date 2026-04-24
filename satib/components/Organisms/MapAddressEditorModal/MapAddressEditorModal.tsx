@@ -18,6 +18,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import { colors as colorConstants } from '@/constants/Colors';
+import { mapDebugInfo } from '@/core/maps/fabric';
 import type { ListingWizardManualAddressForm } from '@/features/listing-wizard';
 import type { MapsSelectWizardCopy } from '@/screens/CreateListing/components/MapsSelectWizard/types';
 import { s, vs } from '@/utils/scale';
@@ -101,6 +102,13 @@ export function MapAddressEditorModal({
   onSubmitToMap,
   onClose,
 }: MapAddressEditorModalProps) {
+  useEffect(() => {
+    mapDebugInfo('address_modal.opened', {
+      screen: 'CreateListingStep1',
+      engineKind: 'react-native-yamap-plus',
+    });
+  }, []);
+
   const orderedFieldIds = useMemo(() => buildMapAddressEditorFieldOrder(initialForm), [initialForm]);
   const housePostalPairAtEnd = useMemo(() => {
     const n = orderedFieldIds.length;
@@ -172,6 +180,11 @@ export function MapAddressEditorModal({
     }
     setHouseRequiredShown(false);
     const ok = await onSubmitToMap(form);
+    mapDebugInfo('address_modal.submitted', {
+      screen: 'CreateListingStep1',
+      engineKind: 'react-native-yamap-plus',
+      reason: ok ? 'success' : 'rejected',
+    });
     if (ok) {
       onClose();
     }

@@ -4,6 +4,7 @@ import { SvgXml } from 'react-native-svg';
 
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { colors as colorConstants } from '@/constants/Colors';
+import { mapDebugInfo } from '@/core/maps/fabric';
 import type { AppRestyleTheme } from '@/theme';
 import { useTheme } from '@shopify/restyle';
 import { vs } from '@/utils/scale';
@@ -41,6 +42,13 @@ export const MapAddressPickerField = memo(function MapAddressPickerField({
   styles,
 }: MapAddressPickerFieldProps) {
   const theme = useTheme<AppRestyleTheme>();
+  const logPickerOpen = (reason: 'search_picker' | 'address_editor') => {
+    mapDebugInfo('address_picker.opened', {
+      screen: 'CreateListingStep1',
+      engineKind: 'react-native-yamap-plus',
+      reason,
+    });
+  };
 
   return (
     <>
@@ -58,14 +66,20 @@ export const MapAddressPickerField = memo(function MapAddressPickerField({
               numberOfLines: 3,
             }}
             mode='picker'
-            onPress={onOpenSearchPicker}
+            onPress={() => {
+              logPickerOpen('search_picker');
+              onOpenSearchPicker();
+            }}
           />
         </View>
         <Pressable
           accessibilityRole='button'
           accessibilityLabel={openAddressEditorAccessibilityLabel}
           hitSlop={8}
-          onPress={onOpenAddressEditor}
+          onPress={() => {
+            logPickerOpen('address_editor');
+            onOpenAddressEditor();
+          }}
           style={({ pressed }) => [styles.addressOpenBtn, { opacity: pressed ? 0.85 : 1 }]}
           testID='listing-wizard-step1-address-open'
         >

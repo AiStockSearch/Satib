@@ -7,7 +7,7 @@ import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
 import { RealtyMarker, RealtyMarkerBubble } from '@/components/Molecules/RealtyMarker';
 import type { RealtyMapCoordinate, RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
 import { uiLogInfo } from '@/core/logger';
-import { clusterListingPinsAdaptive } from '@/core/maps/fabric';
+import { clusterListingPinsAdaptive, mapDebugInfo } from '@/core/maps/fabric';
 
 import { buildRegionFromCoordinate, isGesturePressBlocked } from './RealtyMapCanvas.helpers';
 
@@ -171,6 +171,21 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
     useEffect(() => {
       if (!__DEV__) return;
       const multiClusters = clusteredPins.filter((p) => (p.clusterSize ?? 1) > 1).length;
+      mapDebugInfo('marker.rendered', {
+        screen: 'RealtyMap',
+        engineKind: 'react-native-yamap-plus',
+        markerKind: 'unknown',
+        markersRendered: clusteredPins.length,
+        markersInput: markers.length,
+      });
+      mapDebugInfo('cluster.computed', {
+        screen: 'RealtyMap',
+        engineKind: 'react-native-yamap-plus',
+        reason: 'adaptive_precluster',
+        markerKind: 'cluster',
+        markersInput: markers.length,
+        clustersRendered: multiClusters,
+      });
       uiLogInfo('realty_map.canvas.cluster_counts', {
         markersInput: markers.length,
         clustersRendered: multiClusters,
@@ -232,6 +247,11 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
           onRegionChangeComplete={(region: Region) => {
             isPanGestureRef.current = false;
             currentRegionRef.current = region;
+            mapDebugInfo('viewport.changed', {
+              screen: 'RealtyMap',
+              engineKind: 'react-native-yamap-plus',
+              boundsHash: `${region.latitude.toFixed(4)}:${region.longitude.toFixed(4)}:${region.latitudeDelta.toFixed(4)}:${region.longitudeDelta.toFixed(4)}`,
+            });
             onRegionChangeComplete(region);
           }}
         >
@@ -253,6 +273,12 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
                   coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
                   onPress={() => {
                     markClusterOrMarkerPress();
+                    mapDebugInfo('marker.pressed', {
+                      screen: 'RealtyMap',
+                      engineKind: 'react-native-yamap-plus',
+                      markerKind: 'cluster',
+                      clusterId: pin.id,
+                    });
                     fitToCoordinates(memberCoords);
                   }}
                 >
@@ -272,6 +298,12 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
                 coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
                 onPress={() => {
                   markClusterOrMarkerPress();
+                  mapDebugInfo('marker.pressed', {
+                    screen: 'RealtyMap',
+                    engineKind: 'react-native-yamap-plus',
+                    markerKind: 'single',
+                    markerId: marker.listingId,
+                  });
                   animateToCoordinate({ latitude: marker.latitude, longitude: marker.longitude });
                   updateActiveListing(marker.listingId);
                 }}

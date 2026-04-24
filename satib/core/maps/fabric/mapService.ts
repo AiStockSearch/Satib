@@ -12,6 +12,7 @@ import {
   type MapMarkerCardStackVm,
 } from './pinFlow';
 import { buildInitialRegionFromLocationKit } from './region';
+import { mapDebugInfo } from './mapDebugLogger';
 import type { PinControllerEvent, PinControllerState } from './pinController.types';
 import type { ClusterableListingPin } from './pins';
 import type { MapGeoPoint, MapRegion } from './types';
@@ -26,6 +27,8 @@ export type MapServiceState = PinControllerState & {
 type CreateMapServiceParams = {
   initialPins?: ReadonlyArray<ClusterableListingPin>;
   onRunPostReadyViewportSync?: () => void;
+  debugScreen?: string;
+  debugEngineKind?: string;
   readLocationCache?: (
     lat: number,
     lng: number,
@@ -86,6 +89,8 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
   });
   const readLocationCache =
     params.readLocationCache ?? ((lat: number, lng: number, lang = 'ru') => locationHistoryCacheStore.getByCoordinate(lat, lng, lang));
+  const debugScreen = params.debugScreen ?? 'unknown';
+  const debugEngineKind = params.debugEngineKind ?? 'react-native-yamap-plus';
 
   const emit = () => {
     listeners.forEach((listener) => listener(state));
@@ -104,6 +109,14 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
         ...state,
         ...reducePinControllerState(state, event),
       };
+      if (event.type === 'SELECT_PIN') {
+        mapDebugInfo('selection.changed', {
+          screen: debugScreen,
+          engineKind: debugEngineKind,
+          selectedPinId: state.selectedPinId,
+          markerId: event.pinId,
+        });
+      }
       emit();
     },
     dispatchMarkerCardEvent(event) {
@@ -132,6 +145,13 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
         ...state,
         initialRegion: nextRegion,
       };
+      mapDebugInfo('initial_region.resolved', {
+        screen: debugScreen,
+        engineKind: debugEngineKind,
+        reason: buildParams.routeCoordinate ? 'route' : buildParams.cachedLocation ? 'cache' : 'fallback',
+        latitude: nextRegion.latitude,
+        longitude: nextRegion.longitude,
+      });
       emit();
       return nextRegion;
     },
@@ -145,9 +165,22 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
           ...reducePinControllerState(state, { type: 'SELECT_PIN', pinId }),
         };
         emit();
+        mapDebugInfo('marker.pressed', {
+          screen: debugScreen,
+          engineKind: debugEngineKind,
+          markerKind: 'single',
+          markerId: pinId,
+          selectedPinId: pinId,
+        });
         return { mode: 'marker' };
       }
 
+      mapDebugInfo('marker_fallback_to_initial', {
+        screen: debugScreen,
+        engineKind: debugEngineKind,
+        markerId: pinId || null,
+        reason: 'missing_marker',
+      });
       const region = this.setInitialRegionFromLocationKit({
         routeCoordinate: params.routeCoordinate,
         cachedLocation: params.cachedLocation,
@@ -182,6 +215,13 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
         ...state,
         myPinInitialCoordinate: resolved,
       };
+      mapDebugInfo('my_pin.initialized', {
+        screen: debugScreen,
+        engineKind: debugEngineKind,
+        reason: fromCache ? 'cache' : fallback ? 'fallback' : 'empty',
+        latitude: resolved?.lat ?? null,
+        longitude: resolved?.lng ?? null,
+      });
       emit();
       return resolved;
     },
@@ -195,6 +235,11 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
           ...state,
           isMapReady: true,
         };
+        mapDebugInfo('map_ready.flush', {
+          screen: debugScreen,
+          engineKind: debugEngineKind,
+          reason: 'mark_map_ready',
+        });
         emit();
       }
     },

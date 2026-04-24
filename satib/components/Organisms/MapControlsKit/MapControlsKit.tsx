@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { colors } from '@/constants/Colors';
+import { mapDebugInfo } from '@/core/maps/fabric';
 import { vs } from '@/utils/scale';
 
 const searchIcon = `<svg width="29" height="27" viewBox="0 0 29 27" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -74,18 +75,54 @@ export const MapControlsKit = memo(function MapControlsKit({
     [],
   );
 
+  const handleControlPress = (action: 'address_search' | 'my_location' | 'zoom_in' | 'zoom_out') => {
+    mapDebugInfo('controls.action', {
+      screen: 'RealtyMap',
+      engineKind: 'react-native-yamap-plus',
+      reason: action,
+    });
+  };
+
   return (
     <View style={styles.root}>
-      <Pressable testID='realty-map-control-address-search' style={styles.button} onPress={onOpenAddressSearchPress}>
+      <Pressable
+        testID='realty-map-control-address-search'
+        style={styles.button}
+        onPress={() => {
+          handleControlPress('address_search');
+          onOpenAddressSearchPress();
+        }}
+      >
         <SvgXml xml={searchIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
       </Pressable>
-      <Pressable testID='realty-map-control-my-location' style={styles.button} onPress={onMyLocationPress}>
+      <Pressable
+        testID='realty-map-control-my-location'
+        style={styles.button}
+        onPress={() => {
+          handleControlPress('my_location');
+          onMyLocationPress();
+        }}
+      >
         <SvgXml xml={myLocationIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
       </Pressable>
-      <Pressable testID='realty-map-control-zoom-in' style={styles.button} onPress={onZoomInPress}>
+      <Pressable
+        testID='realty-map-control-zoom-in'
+        style={styles.button}
+        onPress={() => {
+          handleControlPress('zoom_in');
+          onZoomInPress();
+        }}
+      >
         <SvgXml xml={zoomInIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
       </Pressable>
-      <Pressable testID='realty-map-control-zoom-out' style={styles.button} onPress={onZoomOutPress}>
+      <Pressable
+        testID='realty-map-control-zoom-out'
+        style={styles.button}
+        onPress={() => {
+          handleControlPress('zoom_out');
+          onZoomOutPress();
+        }}
+      >
         <SvgXml xml={zoomOutIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
       </Pressable>
     </View>
