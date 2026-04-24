@@ -27,6 +27,7 @@
   - `map.debug.map_ready.flush` fired after map-ready pipeline
   - `map.debug.controls.action` fired on zoom/my-location/search controls
   - `map.debug.address_modal.opened/submitted` fired on create-listing address editor flow
+  - `map.debug.marker_fallback_to_initial` fired when marker is absent
 - Location-kit reuse checks:
   - `myPinInitialCoordinate` uses `core/location-kit` cache/history
   - no screen-local duplicate coordinate resolver
@@ -48,6 +49,13 @@
 - `satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.test.tsx`
 - `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.test.tsx`
 - `satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.test.tsx`
+- `satib/core/maps/fabric/markerInteractionFallback.test.ts`
+
+## Verification gate
+
+- All target tests above are green.
+- No duplicated map UI logic remains in `satib/screens/*` for extracted components.
+- Legacy blocks are deleted only after green test + smoke evidence.
 
 ## Smoke (manual)
 

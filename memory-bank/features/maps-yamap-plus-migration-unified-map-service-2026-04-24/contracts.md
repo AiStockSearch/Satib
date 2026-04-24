@@ -31,6 +31,15 @@
 - Priority: route params -> persisted snapshot/cache -> my pin -> fallback region.
 - Invalid coordinates are sanitized before region output.
 
+## Marker interaction fallback contract
+
+- Unified handler: `handleMarkerInteraction(event)`.
+- If marker exists -> run marker selection flow (`MARKER_PRESSED` path).
+- If marker missing/invalid -> run initial backend fallback:
+  - `buildInitialRegionFromLocationKit(...)`
+  - location-kit snapshot/cache priority
+  - stable map state without crash.
+
 ## Marker contracts
 
 - Input: `MapRecommendationPinSource`
@@ -84,8 +93,16 @@ Required fields: `task_id`, `screen`, `engineKind`, `datasetCount`, `selectedPin
   - `map.debug.address_picker.opened`
   - `map.debug.address_modal.opened`
   - `map.debug.address_modal.submitted`
+  - `map.debug.marker_fallback_to_initial`
   - `map.debug.error`
 - Required fields: `screen`, `engineKind`, `markerKind`, `markerId`, `reason`.
+
+## Deletion gate contract
+
+- Legacy screen-local map UI blocks can be removed only after:
+  - extraction to global UI kit components,
+  - target tests pass,
+  - smoke checklist completed.
 
 ## OnMapReady orchestration contract
 

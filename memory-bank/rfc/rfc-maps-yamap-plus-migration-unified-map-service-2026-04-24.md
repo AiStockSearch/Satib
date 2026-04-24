@@ -2,7 +2,7 @@
 
 **Task ID:** `maps-yamap-plus-migration-unified-map-service-2026-04-24`  
 **Date created:** 2026-04-24  
-**Last synced:** 2026-04-24 23:40  
+**Last synced:** 2026-04-25 00:05  
 **Status:** `draft`  
 **Complexity:** `Level 4`
 
@@ -123,6 +123,17 @@
   - source touch point: `satib/screens/RealtyMap/RealtyMap.screen.tsx`
   - target: `satib/components/Organisms/MapListingCardOverlay/*`
 
+### Anti-duplication policy + deletion gates
+
+- После миграции запрещается параллельное существование screen-local и global UI kit реализаций для одинакового поведения.
+- Все старые screen-local реализации переносятся в deletion list и удаляются после integration pass + green tests.
+- Кандидаты на удаление (после migration gates):
+  - `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx` (после extraction в `MapAddressEditorModal`)
+  - screen-local block в `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx` (`renderInputModal` section)
+  - screen-local controls block в `satib/screens/RealtyMap/RealtyMap.screen.tsx` (`RealtyMapControls` usage wrapper)
+  - screen-local selected-card block в `satib/screens/RealtyMap/RealtyMap.screen.tsx` (`DetailsMapCardOverlayState` + `DetailsMapListingCard` composition)
+- Deletion gate: удаление разрешено только после прохождения целевых unit/integration tests и ручного smoke по `RealtyMap`/`CreateListing`.
+
 ### Screen integration map (UI + service)
 
 - `CategoryFiltersMapPicker`:
@@ -201,6 +212,14 @@ Capability flags:
   - `MAP_PRESSED`
   - `CARD_INDEX_CHANGED`
 
+### Unified marker interaction layer (press -> fallback)
+
+- Единый handler `handleMarkerInteraction(event)` в map service/fabric layer:
+  - если marker есть: выполняем `MARKER_PRESSED` flow (`selected/focused/card-sync`),
+  - если marker отсутствует/invalid: запускаем `initial backend flow` (`buildInitialRegionFromLocationKit` + location-kit snapshot/cache fallback).
+- Fallback path не должен ломать UX: при отсутствии marker карта стабилизируется на `initialRegion` и продолжает принимать жесты/поиск.
+- Событие `map.debug.marker_fallback_to_initial` логируется при входе в fallback.
+
 ### Console logging contract (runtime diagnostics)
 
 - Добавить debug-канал `map.debug.*` для консоли (dev/stage):
@@ -216,6 +235,7 @@ Capability flags:
   - `map.debug.address_modal.opened`
   - `map.debug.address_modal.submitted`
   - `map.debug.address_picker.opened`
+  - `map.debug.marker_fallback_to_initial`
   - `map.debug.error`
 - Минимальный payload:
   - `screen`, `engineKind`, `markerKind`, `markerId`, `clusterId?`, `selectedPinId?`, `boundsHash?`, `reason?`.
@@ -250,6 +270,7 @@ Capability flags:
 - Initial region invalid/stale: fallback на `location-kit` cache/`myPinInitialCoordinate`.
 - Map ready delay: queued post-ready requests не теряются и не дублируются.
 - Missing my-pin coordinate: graceful fallback region + `map.debug.my_pin.initialized` reason.
+- Marker press on missing marker id: fallback в initial backend flow + `map.debug.marker_fallback_to_initial`.
 
 ### Race conditions
 
@@ -266,6 +287,8 @@ Capability flags:
 - Cluster behavior согласован с выбранной стратегией (см. Architecture Decisions).
 - Regression matrix green для unit/integration/smoke.
 - Realty controls/address picker/address modal/listing-card-overlay вынесены в глобальные UI-kit компоненты и переиспользуются минимум в `RealtyMap` + `CreateListing`.
+- Отсутствует дублирование UI-логики между `satib/screens/*` и `satib/components/*` для map controls/address flows.
+- Deletion gate выполнен: legacy screen-local blocks удалены после green verification.
 
 ---
 
@@ -318,6 +341,9 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 | M17 | Extract `MapAddressPickerField` from `MapsSelectWizard/connected.tsx` | M5, M13 | mobile-ui | [ ] |
 | M18 | Extract `MapAddressEditorModal` from `MapsSelectWizard/AddressModal.tsx` | M5, M13 | mobile-ui | [ ] |
 | M19 | Extract `MapListingCardOverlay` from `RealtyMap.screen.tsx` selected-card block | M6, M16 | mobile-ui | [ ] |
+| M20 | Implement unified marker interaction fallback (`marker -> initial backend flow`) | M3, M13, M15 | mobile-core | [ ] |
+| M21 | Legacy cleanup + deletion gates for screen-local UI blocks | M16-M20 | mobile-ui | [ ] |
+| M22 | Verification gate: run target tests + smoke checklist and record evidence | M21 | qa+mobile | [ ] |
 
 ---
 
@@ -354,6 +380,9 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
   - `MapListingCardOverlay` изолирован от screen-local business state.
 - Marker UI location assertions: нет screen-local marker компонент в `satib/screens/*` для target flows.
 - Logging assertions: корректный вызов `map.debug.*` helper на marker/cluster/selection/error путях.
+- Marker fallback assertions:
+  - missing marker id triggers `map.debug.marker_fallback_to_initial`
+  - fallback path uses `buildInitialRegionFromLocationKit` + location-kit cache order
 
 ### Test files to update/add (minimum target)
 
@@ -373,10 +402,17 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.test.tsx`
 - `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.test.tsx`
 - `satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.test.tsx`
+- `satib/core/maps/fabric/markerInteractionFallback.test.ts`
 
 ### Smoke
 
 - iOS + Android manual smoke: map ready, marker tap, cluster action, fit/recenter, back navigation, empty/bad dataset resilience.
+
+### Verification commands (must pass before deletion gate close)
+
+- `pnpm --dir satib test -- --runInBand satib/core/maps/fabric/region.test.ts satib/core/maps/fabric/onMapReadyPipeline.test.ts satib/core/maps/fabric/markerInteractionFallback.test.ts`
+- `pnpm --dir satib test -- --runInBand satib/screens/RealtyMap/__tests__/RealtyMap.integration.test.tsx satib/screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx`
+- `pnpm --dir satib test -- --runInBand satib/components/Organisms/MapControlsKit/MapControlsKit.test.tsx satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.test.tsx satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.test.tsx satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.test.tsx`
 
 ---
 
@@ -402,4 +438,6 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - [x] onMapReady flow: post-ready pipeline вместо focus-first semantics зафиксирован
 - [x] initial my pin: bootstrap через `core/location-kit` зафиксирован
 - [x] map ui kit extraction: controls/address picker/modal/overlay вынесены в глобальные UI-kit contracts
+- [x] anti-duplication + deletion-gates: policy и remove list зафиксированы
+- [x] marker fallback layer: marker-press / no-marker initial-backend fallback зафиксирован
 - [x] ADR/R&D ссылки добавлены

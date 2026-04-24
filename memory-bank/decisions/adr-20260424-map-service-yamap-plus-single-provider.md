@@ -27,6 +27,8 @@
 8. Использовать единый `Initial Region` builder и канонический coordinate type `GeoPoint` (через `satib/core/location-kit`).
 9. Перевести post-ready запросы/синхронизацию на `onMapReady` pipeline (queue/flush), а `useFocusEffect` оставить вторичным триггером без дублей.
 10. Вынести map UI controls/address UI в глобальный UI kit: `MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`.
+11. Ввести unified marker interaction fallback: при отсутствии marker выполнять initial backend flow через `location-kit` и логировать `map.debug.marker_fallback_to_initial`.
+12. Закрывать migration только через deletion gate: удаление legacy screen-local блоков допускается после green tests + smoke evidence.
 
 ## Consequences
 

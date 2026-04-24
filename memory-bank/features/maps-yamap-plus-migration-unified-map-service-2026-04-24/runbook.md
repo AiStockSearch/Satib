@@ -34,3 +34,11 @@
 - If marker selection mismatch occurs: compare `selectedPinId` vs card stack marker id in logs.
 - If screen-level marker rendering breaks: verify imports point to `satib/components/Molecules/*` and not `satib/screens/*`.
 - If wrong initial position appears: inspect `GeoPoint` source order (route -> snapshot/cache -> my pin -> fallback) and `location-kit` cache entries.
+- If marker tap does nothing: verify fallback event `map.debug.marker_fallback_to_initial` and check marker id validity in dataset.
+
+## Deletion gate checklist
+
+- Global components created and wired (`MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`).
+- Screen-local duplicate blocks removed from `RealtyMap.screen.tsx` and `MapsSelectWizard`.
+- Target tests are green.
+- Smoke evidence recorded for RealtyMap/CreateListing flows.

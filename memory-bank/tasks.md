@@ -73,10 +73,11 @@
 - [x] **`/sync_rfc` (2026-04-24, pass 2)** — RFC дополнен unified Atomic Design методикой для маркеров: перенос screen-local marker UI в `satib/components/{Atoms|Molecules}`, экранная матрица интеграции и обязательный `map.debug.*` logging contract для console-диагностики.
 - [x] **`/sync_rfc` (2026-04-24, pass 3)** — добавлены missing contracts: единый `Initial Region`, канонический `GeoPoint`, `onMapReady` pipeline (queue/flush) вместо focus-first semantics, bootstrap начального `myPinInitialCoordinate`, явная интеграция с `satib/core/location-kit`.
 - [x] **`/sync_rfc` (2026-04-24, pass 4)** — добавлена map UI kit унификация для `RealtyMap` и `CreateListing`: глобальные `MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`; расширен logging contract для controls/address-modal событий.
+- [x] **`/sync_rfc` (2026-04-25, pass 5)** — добавлены anti-duplication/deletion gates, unified marker interaction fallback (`marker -> initial backend flow`), verification gate с обязательными test-командами и cleanup policy legacy screen-local blocks.
 - [x] Open questions resolved in RFC sync:
   - RealtyMap clustering strategy: **JS precluster bridge в wave 1**, native clustering evaluation after parity.
   - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
-- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M19) в атомарные build-микротаски с deps и owner.
+- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M22) в атомарные build-микротаски с deps и owner.
 
 ### Microtasks draft (from `/sync_rfc`, 2026-04-24)
 
@@ -99,6 +100,9 @@
 - [ ] **MAP-M17** — Extract `MapAddressPickerField` from `MapsSelectWizard/connected.tsx` search/open-address block. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
 - [ ] **MAP-M18** — Extract `MapAddressEditorModal` from `MapsSelectWizard/AddressModal.tsx` в global organism + reuse contract. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
 - [ ] **MAP-M19** — Extract `MapListingCardOverlay` from `RealtyMap.screen.tsx` selected point card block. `deps: MAP-M6, MAP-M16` `scope: mobile-ui|tests`
+- [ ] **MAP-M20** — Implement unified marker interaction fallback (marker hit -> select, marker miss -> initial backend flow via location-kit). `deps: MAP-M3, MAP-M13, MAP-M15` `scope: mobile-core|tests`
+- [ ] **MAP-M21** — Legacy cleanup and deletion-gates: remove extracted screen-local map UI blocks after migration wiring. `deps: MAP-M16..MAP-M20` `scope: mobile-ui|cleanup|tests`
+- [ ] **MAP-M22** — Verification gate: run target tests + smoke checklist and store evidence before close. `deps: MAP-M21` `scope: qa|mobile|tests`
 
 ### Backlog `[discovered-by: step2_scan 2026-04-24]`
 
