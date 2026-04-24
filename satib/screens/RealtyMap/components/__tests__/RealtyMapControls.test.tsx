@@ -2,12 +2,12 @@
 import React from 'react';
 import { act, fireEvent, render, renderHook } from '@testing-library/react-native';
 
+import { MapControlsKit } from '@/components/Organisms/MapControlsKit';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { useRealtyMapController } from '@/screens/RealtyMap/hooks/useRealtyMapController';
 import type { RealtyMapAddressOption } from '@/screens/RealtyMap/RealtyMap.types';
 
 import { RealtyMapAddressSearchModal } from '../RealtyMapAddressSearchModal/RealtyMapAddressSearchModal';
-import { RealtyMapControls } from '../RealtyMapControls/RealtyMapControls';
 
 const TEST_ADDRESS_OPTIONS: RealtyMapAddressOption[] = [
   { id: '1', label: 'Test Address 1', latitude: 41.3113, longitude: 69.2797 },
@@ -25,11 +25,11 @@ describe('RealtyMap controls and address modal', () => {
     const onOpenAddressSearch = jest.fn();
 
     const { getByTestId } = renderWithLingui(
-      <RealtyMapControls
+      <MapControlsKit
         onMyLocationPress={onMyLocationPress}
-        onZoomIn={onZoomIn}
-        onZoomOut={onZoomOut}
-        onOpenAddressSearch={onOpenAddressSearch}
+        onZoomInPress={onZoomIn}
+        onZoomOutPress={onZoomOut}
+        onOpenAddressSearchPress={onOpenAddressSearch}
       />,
     );
 
@@ -46,11 +46,11 @@ describe('RealtyMap controls and address modal', () => {
 
   it('renders spec-compliant control chrome (stable testIDs)', () => {
     const { getByTestId } = renderWithLingui(
-      <RealtyMapControls
+      <MapControlsKit
         onMyLocationPress={jest.fn()}
-        onZoomIn={jest.fn()}
-        onZoomOut={jest.fn()}
-        onOpenAddressSearch={jest.fn()}
+        onZoomInPress={jest.fn()}
+        onZoomOutPress={jest.fn()}
+        onOpenAddressSearchPress={jest.fn()}
       />,
     );
 

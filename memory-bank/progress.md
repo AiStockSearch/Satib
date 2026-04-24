@@ -4455,3 +4455,16 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx --runInBand --watchman=false`
   - Результат: **2/2 suites passed**, **11 tests passed**.
 - Следующий шаг `/build`: **MAP-M16** (extract `MapControlsKit`), затем **MAP-M17/M18/M19**.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M16)
+
+- Закрыт **MAP-M16** (`MapControlsKit` extraction):
+  - Добавлен глобальный organism `satib/components/Organisms/MapControlsKit/MapControlsKit.tsx` + публичный `index.ts`.
+  - `satib/screens/RealtyMap/RealtyMap.screen.tsx` переведён со screen-local `RealtyMapControls` на `MapControlsKit`.
+  - Обновлён тест `satib/screens/RealtyMap/components/__tests__/RealtyMapControls.test.tsx` на новый shared organism API.
+  - Удалён legacy screen-local контрол:
+    - `satib/screens/RealtyMap/components/RealtyMapControls/RealtyMapControls.tsx`
+- Verification:
+  - `pnpm --dir satib exec jest screens/RealtyMap/components/__tests__/RealtyMapControls.test.tsx screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx --runInBand --watchman=false`
+  - Результат: **2/2 suites passed**, **10 tests passed**.
+- Следующий шаг `/build`: **MAP-M17** (`MapAddressPickerField`), затем **MAP-M18/M19**.

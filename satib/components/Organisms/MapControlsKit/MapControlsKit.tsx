@@ -1,9 +1,9 @@
 import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 
 import { colors } from '@/constants/Colors';
 import { vs } from '@/utils/scale';
-import { SvgXml } from 'react-native-svg';
 
 const searchIcon = `<svg width="29" height="27" viewBox="0 0 29 27" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M3 10L13 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -38,19 +38,19 @@ const zoomOutIcon = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"
 </svg>
 `;
 
-type Props = {
+type MapControlsKitProps = {
   onMyLocationPress: () => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onOpenAddressSearch: () => void;
+  onZoomInPress: () => void;
+  onZoomOutPress: () => void;
+  onOpenAddressSearchPress: () => void;
 };
 
-export const RealtyMapControls = memo(function RealtyMapControls({
+export const MapControlsKit = memo(function MapControlsKit({
   onMyLocationPress,
-  onZoomIn,
-  onZoomOut,
-  onOpenAddressSearch,
-}: Props) {
+  onZoomInPress,
+  onZoomOutPress,
+  onOpenAddressSearchPress,
+}: MapControlsKitProps) {
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -58,10 +58,6 @@ export const RealtyMapControls = memo(function RealtyMapControls({
           position: 'absolute',
           right: 16,
           top: 350,
-          gap: 8,
-        },
-        row: {
-          flexDirection: 'row',
           gap: 8,
         },
         button: {
@@ -80,18 +76,18 @@ export const RealtyMapControls = memo(function RealtyMapControls({
 
   return (
     <View style={styles.root}>
-      <Pressable testID='realty-map-control-address-search' style={styles.button} onPress={onOpenAddressSearch}>
-        <SvgXml xml={searchIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text}/>
+      <Pressable testID='realty-map-control-address-search' style={styles.button} onPress={onOpenAddressSearchPress}>
+        <SvgXml xml={searchIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
       </Pressable>
-        <Pressable testID='realty-map-control-my-location' style={styles.button} onPress={onMyLocationPress}>
-          <SvgXml xml={myLocationIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text}/>
-        </Pressable>
-        <Pressable testID='realty-map-control-zoom-in' style={styles.button} onPress={onZoomIn}>
-          <SvgXml xml={zoomInIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text}/>
-        </Pressable>
-        <Pressable testID='realty-map-control-zoom-out' style={styles.button} onPress={onZoomOut}>
-          <SvgXml xml={zoomOutIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text}/>
-        </Pressable>
+      <Pressable testID='realty-map-control-my-location' style={styles.button} onPress={onMyLocationPress}>
+        <SvgXml xml={myLocationIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
+      </Pressable>
+      <Pressable testID='realty-map-control-zoom-in' style={styles.button} onPress={onZoomInPress}>
+        <SvgXml xml={zoomInIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
+      </Pressable>
+      <Pressable testID='realty-map-control-zoom-out' style={styles.button} onPress={onZoomOutPress}>
+        <SvgXml xml={zoomOutIcon} width={vs(18)} height={vs(18)} color={colors.mainColor.text} />
+      </Pressable>
     </View>
   );
 });

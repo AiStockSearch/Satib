@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DetailsMapListingCard } from '@/components/Organisms/DetailsMapListingCard/DetailsMapListingCard';
 import { DetailsMapCardOverlayState } from '@/components/Organisms/DetailsMapCardOverlayState/DetailsMapCardOverlayState';
 import { ListingImageGalleryModal } from '@/components/Organisms/ListingImageGalleryModal/ListingImageGalleryModal';
+import { MapControlsKit } from '@/components/Organisms/MapControlsKit';
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
 import { type RealtyMapController } from '@/screens/RealtyMap/RealtyMap.types';
@@ -18,7 +19,6 @@ import {
   type RealtyMapCanvasHandle,
   type RealtyMapCanvasProps,
 } from './components/RealtyMapCanvas/RealtyMapCanvas';
-import { RealtyMapControls } from './components/RealtyMapControls/RealtyMapControls';
 import { RealtyMapCrashBoundary } from './components/RealtyMapCrashBoundary/RealtyMapCrashBoundary';
 
 type Props = {
@@ -195,11 +195,11 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({
           />
         )}
       </RealtyMapCrashBoundary>
-      <RealtyMapControls
+      <MapControlsKit
         onMyLocationPress={controller.onMyLocationPress ?? (() => undefined)}
-        onZoomIn={controller.onZoomInPress ?? (() => undefined)}
-        onZoomOut={controller.onZoomOutPress ?? (() => undefined)}
-        onOpenAddressSearch={controller.onOpenAddressSearch ?? (() => undefined)}
+        onZoomInPress={controller.onZoomInPress ?? (() => undefined)}
+        onZoomOutPress={controller.onZoomOutPress ?? (() => undefined)}
+        onOpenAddressSearchPress={controller.onOpenAddressSearch ?? (() => undefined)}
       />
       <RealtyMapAddressSearchModal
         visible={Boolean(controller.isAddressSearchVisible)}
