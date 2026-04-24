@@ -46,6 +46,14 @@
 - Запрещены новые screen-local marker components в `satib/screens/*` для целевых экранов.
 - Разрешены только screen-level composition wrappers без UI-логики маркера.
 
+## Map UI kit placement contract (controls/modals/overlay)
+
+- `MapControlsKit` (`zoom-in`, `zoom-out`, `my-location`, `open-address-search`) хранится глобально в `satib/components/Organisms/MapControlsKit/*`.
+- `MapAddressPickerField` (search input + open editor action) хранится в `satib/components/Molecules/MapAddressPickerField/*`.
+- `MapAddressEditorModal` (manual address editor) хранится в `satib/components/Organisms/MapAddressEditorModal/*`.
+- `MapListingCardOverlay` (selected listing card + gallery launcher) хранится в `satib/components/Organisms/MapListingCardOverlay/*`.
+- Screen-layer не должен содержать полноценную UI реализацию этих блоков, только wiring и callbacks.
+
 ## Observability contract
 
 Events:
@@ -72,6 +80,10 @@ Required fields: `task_id`, `screen`, `engineKind`, `datasetCount`, `selectedPin
   - `map.debug.initial_region.resolved`
   - `map.debug.map_ready.flush`
   - `map.debug.my_pin.initialized`
+  - `map.debug.controls.action`
+  - `map.debug.address_picker.opened`
+  - `map.debug.address_modal.opened`
+  - `map.debug.address_modal.submitted`
   - `map.debug.error`
 - Required fields: `screen`, `engineKind`, `markerKind`, `markerId`, `reason`.
 

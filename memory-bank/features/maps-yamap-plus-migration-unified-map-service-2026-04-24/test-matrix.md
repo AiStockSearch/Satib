@@ -25,6 +25,8 @@
   - `map.debug.error` fired on map adapter errors
   - `map.debug.initial_region.resolved` fired once per screen mount
   - `map.debug.map_ready.flush` fired after map-ready pipeline
+  - `map.debug.controls.action` fired on zoom/my-location/search controls
+  - `map.debug.address_modal.opened/submitted` fired on create-listing address editor flow
 - Location-kit reuse checks:
   - `myPinInitialCoordinate` uses `core/location-kit` cache/history
   - no screen-local duplicate coordinate resolver
@@ -42,6 +44,10 @@
 - `satib/core/maps/fabric/mapDebugLogger.test.ts`
 - `satib/core/maps/fabric/region.test.ts`
 - `satib/core/maps/fabric/onMapReadyPipeline.test.ts`
+- `satib/components/Organisms/MapControlsKit/MapControlsKit.test.tsx`
+- `satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.test.tsx`
+- `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.test.tsx`
+- `satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.test.tsx`
 
 ## Smoke (manual)
 

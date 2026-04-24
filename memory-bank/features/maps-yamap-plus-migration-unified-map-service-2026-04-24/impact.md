@@ -8,11 +8,18 @@
 - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
 - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
 - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
+- `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx`
+- `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx`
+- `satib/screens/RealtyMap/RealtyMap.screen.tsx`
 
 ## UI migration targets (Atomic Design unification)
 
 - `satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/*` -> `satib/components/Molecules/MapPickerPickPointMarker/*`
 - `satib/screens/RealtyMap/components/RealtyMarker/*` -> `satib/components/Molecules/RealtyMarker/*`
+- `satib/screens/RealtyMap/RealtyMap.screen.tsx` controls block -> `satib/components/Organisms/MapControlsKit/*`
+- `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx` search/address open block -> `satib/components/Molecules/MapAddressPickerField/*`
+- `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx` -> `satib/components/Organisms/MapAddressEditorModal/*`
+- `satib/screens/RealtyMap/RealtyMap.screen.tsx` selected listing card block -> `satib/components/Organisms/MapListingCardOverlay/*`
 - Обновить импорты в:
   - `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx`
   - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
@@ -57,3 +64,6 @@
 - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
 - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
 - `satib/components/Molecules/MapShell/MapShell.tsx` (initial region + map ready debug)
+- `satib/components/Organisms/MapControlsKit/*`
+- `satib/components/Molecules/MapAddressPickerField/*`
+- `satib/components/Organisms/MapAddressEditorModal/*`

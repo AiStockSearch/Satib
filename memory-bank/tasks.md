@@ -72,10 +72,11 @@
 - [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован с детальным marker inventory, centralized map location, screen-level integration files, test matrix, feature hub, ADR/R&D ссылками.
 - [x] **`/sync_rfc` (2026-04-24, pass 2)** — RFC дополнен unified Atomic Design методикой для маркеров: перенос screen-local marker UI в `satib/components/{Atoms|Molecules}`, экранная матрица интеграции и обязательный `map.debug.*` logging contract для console-диагностики.
 - [x] **`/sync_rfc` (2026-04-24, pass 3)** — добавлены missing contracts: единый `Initial Region`, канонический `GeoPoint`, `onMapReady` pipeline (queue/flush) вместо focus-first semantics, bootstrap начального `myPinInitialCoordinate`, явная интеграция с `satib/core/location-kit`.
+- [x] **`/sync_rfc` (2026-04-24, pass 4)** — добавлена map UI kit унификация для `RealtyMap` и `CreateListing`: глобальные `MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`; расширен logging contract для controls/address-modal событий.
 - [x] Open questions resolved in RFC sync:
   - RealtyMap clustering strategy: **JS precluster bridge в wave 1**, native clustering evaluation after parity.
   - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
-- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M15) в атомарные build-микротаски с deps и owner.
+- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M19) в атомарные build-микротаски с deps и owner.
 
 ### Microtasks draft (from `/sync_rfc`, 2026-04-24)
 
@@ -94,6 +95,10 @@
 - [ ] **MAP-M13** — Unified initial region builder (`buildInitialRegionFromLocationKit`) + shared `GeoPoint` adapters. `deps: MAP-M1..MAP-M3` `scope: shared|mobile-core|tests`
 - [ ] **MAP-M14** — `onMapReady` request pipeline (mark/queue/flush/sync) и отказ от focus-first запросов. `deps: MAP-M3, MAP-M13` `scope: mobile-core|observability|tests`
 - [ ] **MAP-M15** — Bootstrap `myPinInitialCoordinate` через `satib/core/location-kit` cache/history + fallback policy. `deps: MAP-M3, MAP-M13` `scope: mobile|location-kit|tests`
+- [ ] **MAP-M16** — Extract `MapControlsKit` from `RealtyMap.screen.tsx` (`onZoomIn`, `onZoomOut`, `onMyLocation`, `onOpenAddressSearch`) в global organism. `deps: MAP-M7` `scope: mobile-ui|tests`
+- [ ] **MAP-M17** — Extract `MapAddressPickerField` from `MapsSelectWizard/connected.tsx` search/open-address block. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
+- [ ] **MAP-M18** — Extract `MapAddressEditorModal` from `MapsSelectWizard/AddressModal.tsx` в global organism + reuse contract. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
+- [ ] **MAP-M19** — Extract `MapListingCardOverlay` from `RealtyMap.screen.tsx` selected point card block. `deps: MAP-M6, MAP-M16` `scope: mobile-ui|tests`
 
 ### Backlog `[discovered-by: step2_scan 2026-04-24]`
 

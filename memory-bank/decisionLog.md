@@ -1567,6 +1567,7 @@
 - `rnd-20260424-map-markers-and-clustering-migration-strategy.md` — выбран Option 2 (JS precluster wave 1), с post-parity оценкой native clustering.
 - `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` (sync pass 2) — зафиксирован Atomic Design marker policy: screen-local marker UI переносится в `satib/components/Molecules`, добавлен `map.debug.*` logging contract и screen integration matrix для диагностики через консоль.
 - `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` (sync pass 3) — добавлены missing runtime contracts: unified `Initial Region`, canonical `GeoPoint`, `onMapReady` queue/flush pipeline (без focus-first дублей), `myPinInitialCoordinate` bootstrap через `satib/core/location-kit`.
+- `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` (sync pass 4) — добавлена унификация map UI kit: `MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`; обновлены screen touch points и `map.debug.controls/address_modal` contracts.
 
 ---
 

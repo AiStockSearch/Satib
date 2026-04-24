@@ -26,6 +26,7 @@
 7. Добавить единый debug logging namespace `map.debug.*` для console-диагностики в dev/stage.
 8. Использовать единый `Initial Region` builder и канонический coordinate type `GeoPoint` (через `satib/core/location-kit`).
 9. Перевести post-ready запросы/синхронизацию на `onMapReady` pipeline (queue/flush), а `useFocusEffect` оставить вторичным триггером без дублей.
+10. Вынести map UI controls/address UI в глобальный UI kit: `MapControlsKit`, `MapAddressPickerField`, `MapAddressEditorModal`, `MapListingCardOverlay`.
 
 ## Consequences
 

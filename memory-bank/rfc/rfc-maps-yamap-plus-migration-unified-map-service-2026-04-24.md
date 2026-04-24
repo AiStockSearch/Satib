@@ -2,7 +2,7 @@
 
 **Task ID:** `maps-yamap-plus-migration-unified-map-service-2026-04-24`  
 **Date created:** 2026-04-24  
-**Last synced:** 2026-04-24 23:05  
+**Last synced:** 2026-04-24 23:40  
 **Status:** `draft`  
 **Complexity:** `Level 4`
 
@@ -50,6 +50,9 @@
 - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
 - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
 - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
+- `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx`
+- `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx`
+- `satib/screens/RealtyMap/RealtyMap.screen.tsx`
 
 ### Shared/map-core touch points
 
@@ -105,6 +108,21 @@
 - **Organisms:** экранные map-canvases используют только готовые Molecules + `MapService` state; локальные screen-specific marker-компоненты не допускаются.
 - **Colocation rule:** marker UI хранится в `satib/components/{Atoms|Molecules}/...`, а не в `satib/screens/*`.
 
+### Unified Map UI kit methodology (controls + address picker modal)
+
+- **Realty map controls** (`zoom-in`, `zoom-out`, `my-location`, `open-address-search`) выделяются в глобальный UI kit компонент:
+  - source touch point: `satib/screens/RealtyMap/RealtyMap.screen.tsx`
+  - target: `satib/components/Organisms/MapControlsKit/*`
+- **CreateListing address search/picker field** (AppTextField picker + open modal button) выделяется в глобальный UI kit компонент:
+  - source touch point: `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx`
+  - target: `satib/components/Molecules/MapAddressPickerField/*`
+- **CreateListing address modal editor** (manual address form modal) выделяется в глобальный UI kit компонент:
+  - source touch point: `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx`
+  - target: `satib/components/Organisms/MapAddressEditorModal/*`
+- **Realty listing card overlay for map point** (selected listing bottom card + gallery modal launcher) выделяется в reusable map-card organism:
+  - source touch point: `satib/screens/RealtyMap/RealtyMap.screen.tsx`
+  - target: `satib/components/Organisms/MapListingCardOverlay/*`
+
 ### Screen integration map (UI + service)
 
 - `CategoryFiltersMapPicker`:
@@ -117,8 +135,11 @@
   - переиспользует `MapPriceBubbleMarker` + marker-card VM из `MapService`.
 - `CreateListing/MapShell`:
   - использует `MapPickerPickPointMarker` для pick-state и camera actions только через service API.
+  - использует глобальные `MapAddressPickerField` + `MapAddressEditorModal` вместо screen-local реализации.
 - `MarketingMapBlock`:
   - read-only marker rendering через общие Molecules без screen-local marker реализации.
+- `RealtyMap`:
+  - использует глобальные `MapControlsKit` и `MapListingCardOverlay` вместо screen-local composition.
 
 ---
 
@@ -191,6 +212,10 @@ Capability flags:
   - `map.debug.initial_region.resolved`
   - `map.debug.map_ready.flush`
   - `map.debug.my_pin.initialized`
+  - `map.debug.controls.action`
+  - `map.debug.address_modal.opened`
+  - `map.debug.address_modal.submitted`
+  - `map.debug.address_picker.opened`
   - `map.debug.error`
 - Минимальный payload:
   - `screen`, `engineKind`, `markerKind`, `markerId`, `clusterId?`, `selectedPinId?`, `boundsHash?`, `reason?`.
@@ -240,6 +265,7 @@ Capability flags:
 - Marker selection/focus/card synchronization стабильны при data refresh.
 - Cluster behavior согласован с выбранной стратегией (см. Architecture Decisions).
 - Regression matrix green для unit/integration/smoke.
+- Realty controls/address picker/address modal/listing-card-overlay вынесены в глобальные UI-kit компоненты и переиспользуются минимум в `RealtyMap` + `CreateListing`.
 
 ---
 
@@ -255,6 +281,7 @@ Capability flags:
 - Provider strategy: `react-native-yamap-plus` only.
 - State strategy: centralized `MapService` (single SoT).
 - Reuse strategy: расширяем `core/maps/fabric`, не создаём параллельный map-domain.
+- UI strategy: map-specific controls/modals/overlay-карточки выносятся в глобальный UI kit (`components/Molecules|Organisms`), screen-layer хранит только composition.
 - Cluster strategy (RealtyMap): **JS precluster bridge в wave 1**, затем оценка native-кластеризации `yamap-plus` после паритета.
 - Rollout strategy: **screen-level feature flag** для staged cutover и безопасного rollback.
 
@@ -287,6 +314,10 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 | M13 | Unified initial region builder + shared `GeoPoint` adapters | M1-M3 | mobile-core | [ ] |
 | M14 | `onMapReady` request pipeline (queue/flush/sync) replacing focus-first flow | M3, M13 | mobile-core | [ ] |
 | M15 | `myPinInitialCoordinate` bootstrap via `core/location-kit` cache/history | M3, M13 | mobile | [ ] |
+| M16 | Extract `MapControlsKit` from `RealtyMap.screen.tsx` | M4, M7 | mobile-ui | [ ] |
+| M17 | Extract `MapAddressPickerField` from `MapsSelectWizard/connected.tsx` | M5, M13 | mobile-ui | [ ] |
+| M18 | Extract `MapAddressEditorModal` from `MapsSelectWizard/AddressModal.tsx` | M5, M13 | mobile-ui | [ ] |
+| M19 | Extract `MapListingCardOverlay` from `RealtyMap.screen.tsx` selected-card block | M6, M16 | mobile-ui | [ ] |
 
 ---
 
@@ -317,6 +348,10 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - Initial region assertions: одинаковый `buildInitialRegionFromLocationKit` path во всех target screens.
 - `onMapReady` assertions: post-ready requests flush once, без дублей от `useFocusEffect`.
 - My-pin bootstrap assertions: `myPinInitialCoordinate` корректно резолвится через `core/location-kit`.
+- UI kit assertions:
+  - `MapControlsKit` переиспользуется в `RealtyMap` и совместимых map-экранах.
+  - `MapAddressPickerField` + `MapAddressEditorModal` переиспользуются в CreateListing/других адресных map-flow.
+  - `MapListingCardOverlay` изолирован от screen-local business state.
 - Marker UI location assertions: нет screen-local marker компонент в `satib/screens/*` для target flows.
 - Logging assertions: корректный вызов `map.debug.*` helper на marker/cluster/selection/error путях.
 
@@ -334,6 +369,10 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `satib/core/maps/fabric/region.test.ts`
 - `satib/core/maps/fabric/onMapReadyPipeline.test.ts`
 - `satib/core/location-kit/__tests__/forwardSelection.test.ts` (reuse for initial pin coordinate)
+- `satib/components/Organisms/MapControlsKit/MapControlsKit.test.tsx`
+- `satib/components/Molecules/MapAddressPickerField/MapAddressPickerField.test.tsx`
+- `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.test.tsx`
+- `satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.test.tsx`
 
 ### Smoke
 
@@ -362,4 +401,5 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - [x] unified coordinates: канонический `GeoPoint` и adapter boundary зафиксированы
 - [x] onMapReady flow: post-ready pipeline вместо focus-first semantics зафиксирован
 - [x] initial my pin: bootstrap через `core/location-kit` зафиксирован
+- [x] map ui kit extraction: controls/address picker/modal/overlay вынесены в глобальные UI-kit contracts
 - [x] ADR/R&D ссылки добавлены

@@ -24,6 +24,8 @@
 - Validate marker debug traces (`map.debug.marker.*`) on integrated screens
 - Validate `map.debug.initial_region.resolved` consistency across screens
 - Validate `map.debug.map_ready.flush` happens once per mount cycle
+- Validate `map.debug.controls.action` for each controls tap (`zoom+`, `zoom-`, `my-location`, `address-search`)
+- Validate `map.debug.address_modal.opened/submitted` on address edit flow
 
 ## Incident actions
 
