@@ -22,6 +22,8 @@
 - Validate `map.viewport.commit` volume consistency after rollout
 - Validate `map.debug.error` console traces on dev/stage
 - Validate marker debug traces (`map.debug.marker.*`) on integrated screens
+- Validate `map.debug.initial_region.resolved` consistency across screens
+- Validate `map.debug.map_ready.flush` happens once per mount cycle
 
 ## Incident actions
 
@@ -29,3 +31,4 @@
 - If viewport races spike: increase debounce and inspect stale commit guards.
 - If marker selection mismatch occurs: compare `selectedPinId` vs card stack marker id in logs.
 - If screen-level marker rendering breaks: verify imports point to `satib/components/Molecules/*` and not `satib/screens/*`.
+- If wrong initial position appears: inspect `GeoPoint` source order (route -> snapshot/cache -> my pin -> fallback) and `location-kit` cache entries.

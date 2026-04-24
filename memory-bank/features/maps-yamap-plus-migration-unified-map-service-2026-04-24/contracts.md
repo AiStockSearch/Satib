@@ -9,12 +9,27 @@
   - `zoomBy(delta, anchor)`
   - `getBounds()`
 
+## Unified coordinate contract
+
+- Canonical coordinate type for map flows: `GeoPoint` (`lat`, `lng`) from `satib/core/location-kit/types.ts`.
+- Screen/domain layers не должны хранить отдельные coordinate shapes как SoT.
+- Adapter boundary отвечает за transform `GeoPoint <-> provider coordinate model`.
+
 ## Centralized state contract
 
 - `sourcePins`, `clusteredPins`, `visiblePinIds`, `nearestPinIds`
 - `selectedPinId`, `focusedPinId`
 - `viewportBounds`, `viewportCenter`
 - `markerCardStack`
+- `initialRegion`
+- `myPinInitialCoordinate`
+- `isMapReady`
+
+## Initial region contract
+
+- Helper: `buildInitialRegionFromLocationKit(...)` (`satib/core/maps/fabric/region.ts`).
+- Priority: route params -> persisted snapshot/cache -> my pin -> fallback region.
+- Invalid coordinates are sanitized before region output.
 
 ## Marker contracts
 
@@ -54,5 +69,16 @@ Required fields: `task_id`, `screen`, `engineKind`, `datasetCount`, `selectedPin
   - `map.debug.cluster.computed`
   - `map.debug.selection.changed`
   - `map.debug.viewport.changed`
+  - `map.debug.initial_region.resolved`
+  - `map.debug.map_ready.flush`
+  - `map.debug.my_pin.initialized`
   - `map.debug.error`
 - Required fields: `screen`, `engineKind`, `markerKind`, `markerId`, `reason`.
+
+## OnMapReady orchestration contract
+
+- Helpers:
+  - `markMapReady(screen)`
+  - `flushPostReadyRequests(screen)`
+  - `runPostReadyViewportSync(screen)`
+- Rule: network/query/camera side effects that depend on map readiness run through onMapReady pipeline first; `useFocusEffect` is secondary and must not duplicate post-ready requests.

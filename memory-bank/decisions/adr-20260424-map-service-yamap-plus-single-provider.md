@@ -24,6 +24,8 @@
 5. Выполнять staged rollout через screen-level feature flags для безопасного cutover/rollback.
 6. Marker UI у целевых экранов хранить по Atomic Design в `satib/components/{Atoms|Molecules}`, без screen-local marker-компонентов.
 7. Добавить единый debug logging namespace `map.debug.*` для console-диагностики в dev/stage.
+8. Использовать единый `Initial Region` builder и канонический coordinate type `GeoPoint` (через `satib/core/location-kit`).
+9. Перевести post-ready запросы/синхронизацию на `onMapReady` pipeline (queue/flush), а `useFocusEffect` оставить вторичным триггером без дублей.
 
 ## Consequences
 
@@ -40,6 +42,6 @@
 
 ## Required follow-up
 
-- Реализовать microtasks M1-M10 из RFC.
+- Реализовать microtasks M1-M15 из RFC.
 - Перевести map-тесты с RNM mocks на unified yamap harness.
 - Удалить legacy RNM helper/mocks после завершения migration gates.

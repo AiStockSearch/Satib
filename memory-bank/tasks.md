@@ -71,10 +71,11 @@
 - [x] **`/generate_rfc` (2026-04-24)** — финальный implementation plan сохранён: `memory-bank/rfc/rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md`.
 - [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован с детальным marker inventory, centralized map location, screen-level integration files, test matrix, feature hub, ADR/R&D ссылками.
 - [x] **`/sync_rfc` (2026-04-24, pass 2)** — RFC дополнен unified Atomic Design методикой для маркеров: перенос screen-local marker UI в `satib/components/{Atoms|Molecules}`, экранная матрица интеграции и обязательный `map.debug.*` logging contract для console-диагностики.
+- [x] **`/sync_rfc` (2026-04-24, pass 3)** — добавлены missing contracts: единый `Initial Region`, канонический `GeoPoint`, `onMapReady` pipeline (queue/flush) вместо focus-first semantics, bootstrap начального `myPinInitialCoordinate`, явная интеграция с `satib/core/location-kit`.
 - [x] Open questions resolved in RFC sync:
   - RealtyMap clustering strategy: **JS precluster bridge в wave 1**, native clustering evaluation after parity.
   - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
-- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M12) в атомарные build-микротаски с deps и owner.
+- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M15) в атомарные build-микротаски с deps и owner.
 
 ### Microtasks draft (from `/sync_rfc`, 2026-04-24)
 
@@ -90,6 +91,9 @@
 - [ ] **MAP-M10** — Map debug logging helper (`map.debug.*`) + instrumentation across integrated screens. `deps: MAP-M4..MAP-M8` `scope: mobile|observability|tests`
 - [ ] **MAP-M11** — Unified jest harness for `yamap-plus`, remove RNM-only mocks from critical suites. `deps: MAP-M2, MAP-M4..MAP-M10` `scope: tests|dx`
 - [ ] **MAP-M12** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M4..MAP-M11` `scope: mobile|qa|observability`
+- [ ] **MAP-M13** — Unified initial region builder (`buildInitialRegionFromLocationKit`) + shared `GeoPoint` adapters. `deps: MAP-M1..MAP-M3` `scope: shared|mobile-core|tests`
+- [ ] **MAP-M14** — `onMapReady` request pipeline (mark/queue/flush/sync) и отказ от focus-first запросов. `deps: MAP-M3, MAP-M13` `scope: mobile-core|observability|tests`
+- [ ] **MAP-M15** — Bootstrap `myPinInitialCoordinate` через `satib/core/location-kit` cache/history + fallback policy. `deps: MAP-M3, MAP-M13` `scope: mobile|location-kit|tests`
 
 ### Backlog `[discovered-by: step2_scan 2026-04-24]`
 

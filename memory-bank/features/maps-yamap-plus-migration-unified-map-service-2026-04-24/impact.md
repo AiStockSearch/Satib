@@ -29,6 +29,17 @@
 - `satib/core/maps/fabric/pinController.selectors.ts`
 - `satib/core/maps/fabric/pins.ts`
 - `satib/core/maps/fabric/bounds.ts`
+- `satib/core/maps/fabric/region.ts` (new unified initial-region helper)
+- `satib/core/maps/fabric/onMapReadyPipeline.ts` (new ready/flush helper)
+
+## Location-kit integration targets
+
+- `satib/core/location-kit/types.ts`
+- `satib/core/location-kit/index.ts`
+- `satib/core/location-kit/resolve/reverseGeocodeChain.ts`
+- `satib/core/location-kit/resolve/forwardGeocodeFactory.ts`
+- `satib/core/location-kit/resolve/forwardSelection.ts`
+- `satib/core/location-kit/cache/locationCacheStore.ts`
 
 ## Legacy and removal targets
 
@@ -45,3 +56,4 @@
 - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`
 - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
 - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
+- `satib/components/Molecules/MapShell/MapShell.tsx` (initial region + map ready debug)

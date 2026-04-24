@@ -7,6 +7,8 @@
 - Pin controller reducer/selectors consistency
 - Pin flow normalization (`dropped` reasons, deterministic grouping)
 - Marker jitter determinism
+- Initial region resolver (`route/cache/my-pin/fallback` priority)
+- OnMapReady queue/flush semantics
 
 ## Integration
 
@@ -21,6 +23,11 @@
 - Logging checks:
   - `map.debug.marker.pressed` fired on marker interaction
   - `map.debug.error` fired on map adapter errors
+  - `map.debug.initial_region.resolved` fired once per screen mount
+  - `map.debug.map_ready.flush` fired after map-ready pipeline
+- Location-kit reuse checks:
+  - `myPinInitialCoordinate` uses `core/location-kit` cache/history
+  - no screen-local duplicate coordinate resolver
 
 ## Target files
 
@@ -33,6 +40,8 @@
 - `satib/core/maps/fabric/pinController.test.ts`
 - `satib/core/maps/fabric/pinFlow.test.ts`
 - `satib/core/maps/fabric/mapDebugLogger.test.ts`
+- `satib/core/maps/fabric/region.test.ts`
+- `satib/core/maps/fabric/onMapReadyPipeline.test.ts`
 
 ## Smoke (manual)
 

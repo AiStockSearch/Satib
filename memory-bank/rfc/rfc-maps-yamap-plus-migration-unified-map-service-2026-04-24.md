@@ -2,7 +2,7 @@
 
 **Task ID:** `maps-yamap-plus-migration-unified-map-service-2026-04-24`  
 **Date created:** 2026-04-24  
-**Last synced:** 2026-04-24 22:20  
+**Last synced:** 2026-04-24 23:05  
 **Status:** `draft`  
 **Complexity:** `Level 4`
 
@@ -61,6 +61,17 @@
 - `satib/core/maps/fabric/pinController.selectors.ts`
 - `satib/core/maps/fabric/pins.ts`
 - `satib/core/maps/fabric/bounds.ts`
+- `satib/core/maps/fabric/region.ts` (new: unified initial-region builder)
+
+### Location-kit touch points (единый координатный/гео контракт)
+
+- `satib/core/location-kit/types.ts`
+- `satib/core/location-kit/resolve/reverseGeocodeChain.ts`
+- `satib/core/location-kit/resolve/forwardGeocodeFactory.ts`
+- `satib/core/location-kit/resolve/forwardSelection.ts`
+- `satib/core/location-kit/resolve/pipeline/factory.ts`
+- `satib/core/location-kit/cache/locationCacheStore.ts`
+- `satib/core/location-kit/index.ts`
 
 ### Legacy coupling для удаления
 
@@ -135,6 +146,29 @@ Capability flags:
 - `selectedPinId`, `focusedPinId`
 - `viewportBounds`, `viewportCenter`
 - `markerCardStack`
+- `initialRegion` (канонический initial camera/region snapshot)
+- `myPinInitialCoordinate` (первичная координата моего пина из location-kit)
+- `isMapReady` (gate для post-ready запросов/камера-команд)
+
+### Unified coordinate contract
+
+- Канонический координатный тип: `GeoPoint` (`lat`, `lng`) из `satib/core/location-kit/types.ts`.
+- В map-layer запрещается локальный shape `latitude/longitude` как source-of-truth; допускается только adapter-level transform.
+- Все flows (`initialRegion`, `myPinInitialCoordinate`, search/focus/viewport) используют `GeoPoint` и shared converters.
+
+### Initial region & onMapReady helpers
+
+- Вводится единый helper `buildInitialRegionFromLocationKit(...)` в `core/maps/fabric/region.ts`.
+- Источники для initial region (в порядке приоритета):
+  1. `route params` (если валидны),
+  2. persisted `locationSnapshot`/cache из `location-kit`,
+  3. `myPinInitialCoordinate`,
+  4. fallback region.
+- Вводится `onMapReady` orchestration helper:
+  - `markMapReady(screen)`
+  - `flushPostReadyRequests(screen)` (queued camera/query actions)
+  - `runPostReadyViewportSync(screen)`
+- Policy: map data refresh и viewport-dependent запросы запускаются через `onMapReady` pipeline, а не через `useFocusEffect` как первичный триггер.
 
 ### Marker/card contracts
 
@@ -154,6 +188,9 @@ Capability flags:
   - `map.debug.cluster.computed`
   - `map.debug.selection.changed`
   - `map.debug.viewport.changed`
+  - `map.debug.initial_region.resolved`
+  - `map.debug.map_ready.flush`
+  - `map.debug.my_pin.initialized`
   - `map.debug.error`
 - Минимальный payload:
   - `screen`, `engineKind`, `markerKind`, `markerId`, `clusterId?`, `selectedPinId?`, `boundsHash?`, `reason?`.
@@ -185,6 +222,9 @@ Capability flags:
 - `getBounds()` null/lag: invalid viewport не попадает в query-pipeline.
 - Unsupported capability: capability-guard + fallback path.
 - Cluster path failure: graceful fallback без блокировки UX.
+- Initial region invalid/stale: fallback на `location-kit` cache/`myPinInitialCoordinate`.
+- Map ready delay: queued post-ready requests не теряются и не дублируются.
+- Missing my-pin coordinate: graceful fallback region + `map.debug.my_pin.initialized` reason.
 
 ### Race conditions
 
@@ -192,6 +232,7 @@ Capability flags:
 - marker tap vs map press suppression.
 - stale debounced viewport commit.
 - `DetailsMap` stream update vs selected marker focus.
+- `useFocusEffect` re-entry vs `onMapReady` flush (исключить двойные запросы).
 
 ### Acceptance criteria
 
@@ -243,6 +284,9 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 | M10 | Map debug logging helper + screen-level instrumentation | M4-M8 | mobile | [ ] |
 | M11 | Test harness migration (`yamap-plus` mocks, removal RNM mocks) | M2, M4-M10 | tests | [ ] |
 | M12 | i18n/telemetry cleanup + regression/smoke pass | M4-M11 | mobile+qa | [ ] |
+| M13 | Unified initial region builder + shared `GeoPoint` adapters | M1-M3 | mobile-core | [ ] |
+| M14 | `onMapReady` request pipeline (queue/flush/sync) replacing focus-first flow | M3, M13 | mobile-core | [ ] |
+| M15 | `myPinInitialCoordinate` bootstrap via `core/location-kit` cache/history | M3, M13 | mobile | [ ] |
 
 ---
 
@@ -270,6 +314,9 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `DetailsMap`: stream updates, selected marker focus, card overlay stability.
 - `RealtyMap`: cluster selection, zoom/recenter actions, nearest pin focus.
 - `MarketingMapBlock`: ready/fit/marker press + caption flow.
+- Initial region assertions: одинаковый `buildInitialRegionFromLocationKit` path во всех target screens.
+- `onMapReady` assertions: post-ready requests flush once, без дублей от `useFocusEffect`.
+- My-pin bootstrap assertions: `myPinInitialCoordinate` корректно резолвится через `core/location-kit`.
 - Marker UI location assertions: нет screen-local marker компонент в `satib/screens/*` для target flows.
 - Logging assertions: корректный вызов `map.debug.*` helper на marker/cluster/selection/error путях.
 
@@ -284,6 +331,9 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - `satib/core/maps/fabric/pinController.test.ts`
 - `satib/core/maps/fabric/pinFlow.test.ts`
 - `satib/core/maps/fabric/mapDebugLogger.test.ts`
+- `satib/core/maps/fabric/region.test.ts`
+- `satib/core/maps/fabric/onMapReadyPipeline.test.ts`
+- `satib/core/location-kit/__tests__/forwardSelection.test.ts` (reuse for initial pin coordinate)
 
 ### Smoke
 
@@ -308,4 +358,8 @@ ADR: `memory-bank/decisions/adr-20260424-map-service-yamap-plus-single-provider.
 - [x] test plan: unit/integration/smoke и target files определены
 - [x] marker UI unification: перенос screen-local marker components в Atomic Design зафиксирован
 - [x] screen-level logging: debug/telemetry contracts и console diagnostics зафиксированы
+- [x] unified initial region: единый builder и приоритеты источников зафиксированы
+- [x] unified coordinates: канонический `GeoPoint` и adapter boundary зафиксированы
+- [x] onMapReady flow: post-ready pipeline вместо focus-first semantics зафиксирован
+- [x] initial my pin: bootstrap через `core/location-kit` зафиксирован
 - [x] ADR/R&D ссылки добавлены
