@@ -1,44 +1,33 @@
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
-import MapView, { Marker, type Camera, type Region } from 'react-native-maps';
-import ClusteredMapView from 'react-native-map-clustering';
+import MapView, { Marker, type Camera, type MapPressEvent, type Region } from 'react-native-maps';
 
 import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
 import type { RealtyMapCoordinate, RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
 import { uiLogInfo } from '@/core/logger';
+import { clusterListingPinsAdaptive } from '@/core/maps/fabric';
 
-import {
-  buildRegionFromCoordinate,
-  extractClusterCoordinates,
-  isGesturePressBlocked,
-  type ClusterPressMarkerPoint,
-} from './RealtyMapCanvas.helpers';
+import { buildRegionFromCoordinate, isGesturePressBlocked } from './RealtyMapCanvas.helpers';
 import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
 import { RealtyMarkerBubble } from '../RealtyMarker/RealtyMarkerBubble';
 
-type ClusterLeaf = {
-  properties?: {
-    index?: number;
-  };
-};
-
-function resolveClusterLabel(leaves: ClusterLeaf[], markers: RealtyMapMarkerItem[]): string {
+function resolveClusterLabelFromMemberIds(memberIds: string[], markers: RealtyMapMarkerItem[]): string {
   let minPrice: number | null = null;
   let fallbackLabel: string | null = null;
 
-  leaves.forEach((leaf) => {
-    const markerIndex = leaf.properties?.index;
-    const marker = typeof markerIndex === 'number' ? markers[markerIndex] : null;
-    const priceValue = marker?.price ?? null;
-    const priceLabel = marker?.priceLabel?.trim() || null;
+  for (const listingId of memberIds) {
+    const marker = markers.find((m) => m.listingId === listingId);
+    if (!marker) continue;
+    const priceValue = marker.price ?? null;
+    const priceLabel = marker.priceLabel?.trim() || null;
     if (fallbackLabel == null && priceLabel) {
       fallbackLabel = priceLabel;
     }
     if (typeof priceValue === 'number' && Number.isFinite(priceValue)) {
       minPrice = minPrice == null ? priceValue : Math.min(minPrice, priceValue);
     }
-  });
+  }
 
   if (minPrice != null) {
     return String(minPrice);
@@ -91,7 +80,6 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
     ref,
   ) {
     const internalMapRef = useRef<MapView | null>(null);
-    const superClusterRef = useRef<{ getLeaves?: (clusterId: number, limit: number) => ClusterLeaf[] } | null>(null);
     const skipNextMapPressRef = useRef(false);
     const isPanGestureRef = useRef(false);
     const markerPressResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,6 +88,20 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
     const updateActiveListing = (listingId: string | null) => {
       onActiveListingChange?.(listingId);
     };
+
+    const markerPins = useMemo(
+      () =>
+        markers.map((m) => ({
+          id: m.listingId,
+          latitude: m.latitude,
+          longitude: m.longitude,
+          priceLabel: m.priceLabel?.trim() ?? '',
+          currencySymbol: m.currency ?? undefined,
+        })),
+      [markers],
+    );
+
+    const clusteredPins = useMemo(() => clusterListingPinsAdaptive(markerPins), [markerPins]);
 
     const animateToCoordinate = useCallback(
       (coordinate: RealtyMapCoordinate, durationMs = 350) => {
@@ -157,13 +159,6 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
       }, 140);
     }, []);
 
-    const fitToClusterPoints = useCallback(
-      (points: ClusterPressMarkerPoint[]) => {
-        fitToCoordinates(extractClusterCoordinates(points));
-      },
-      [fitToCoordinates],
-    );
-
     const styles = useMemo(
       () =>
         StyleSheet.create({
@@ -176,13 +171,14 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
 
     useEffect(() => {
       if (!__DEV__) return;
+      const multiClusters = clusteredPins.filter((p) => (p.clusterSize ?? 1) > 1).length;
       uiLogInfo('realty_map.canvas.cluster_counts', {
         markersInput: markers.length,
-        clustersRendered: null,
-        singleMarkersRendered: markers.length,
-        multiClustersRendered: null,
+        clustersRendered: multiClusters,
+        singleMarkersRendered: clusteredPins.length - multiClusters,
+        multiClustersRendered: multiClusters,
       });
-    }, [markers.length]);
+    }, [clusteredPins, markers.length]);
 
     useEffect(
       () => () => {
@@ -211,49 +207,21 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
 
     return (
       <View style={styles.mapWrap}>
-        <ClusteredMapView
+        <MapView
           ref={internalMapRef}
           style={style}
           testID={testID}
           initialRegion={initialRegion}
-          animationEnabled
-          radius={60}
-          minPoints={2}
           scrollEnabled
           zoomEnabled
           zoomTapEnabled={false}
           rotateEnabled={false}
           pitchEnabled={false}
-          superClusterRef={superClusterRef}
-          renderCluster={(cluster) => {
-            const clusterId = cluster.properties?.cluster_id as number | undefined;
-            const pointCount = Number(cluster.properties?.point_count ?? 0);
-            const leaves =
-              clusterId != null ? superClusterRef.current?.getLeaves?.(clusterId, pointCount || Infinity) ?? [] : [];
-            const clusterLabel = resolveClusterLabel(leaves, markers);
-
-            return (
-              <Marker
-                key={`cluster-${cluster.id}`}
-                coordinate={{
-                  longitude: cluster.geometry.coordinates[0],
-                  latitude: cluster.geometry.coordinates[1],
-                }}
-                onPress={cluster.onPress}
-              >
-                <RealtyMarkerBubble variant='cluster' count={pointCount} label={clusterLabel} />
-              </Marker>
-            );
-          }}
           onPanDrag={() => {
             isPanGestureRef.current = true;
           }}
-          onClusterPress={(_cluster, clusterPoints) => {
-            markClusterOrMarkerPress();
-            fitToClusterPoints(Array.isArray(clusterPoints) ? clusterPoints : []);
-          }}
           onMapReady={onMapReady}
-          onPress={(event) => {
+          onPress={(event: MapPressEvent) => {
             if (isGesturePressBlocked({ isPanGesture: isPanGestureRef.current, skipMapPress: skipNextMapPressRef.current })) {
               isPanGestureRef.current = false;
               return;
@@ -262,26 +230,58 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
             animateToCoordinate(targetCoordinate);
             onMapPress?.(targetCoordinate);
           }}
-          onRegionChangeComplete={(region) => {
+          onRegionChangeComplete={(region: Region) => {
             isPanGestureRef.current = false;
             currentRegionRef.current = region;
             onRegionChangeComplete(region);
           }}
         >
-          {markers.map((marker) => (
-            <Marker
-              key={`marker-${marker.listingId}`}
-              coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
-              onPress={() => {
-                markClusterOrMarkerPress();
-                animateToCoordinate({ latitude: marker.latitude, longitude: marker.longitude });
-                updateActiveListing(marker.listingId);
-              }}
-            >
-              <RealtyMarker marker={marker} />
-            </Marker>
-          ))}
-        </ClusteredMapView>
+          {clusteredPins.map((pin) => {
+            const clusterSize = pin.clusterSize ?? 1;
+            const isCluster = clusterSize > 1 && (pin.memberIds?.length ?? 0) > 0;
+
+            if (isCluster) {
+              const memberIds = pin.memberIds ?? [];
+              const clusterLabel = resolveClusterLabelFromMemberIds(memberIds, markers);
+              const memberCoords = memberIds
+                .map((id) => markers.find((m) => m.listingId === id))
+                .filter((m): m is RealtyMapMarkerItem => m != null)
+                .map((m) => ({ latitude: m.latitude, longitude: m.longitude }));
+
+              return (
+                <Marker
+                  key={`cluster-${pin.id}`}
+                  coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
+                  onPress={() => {
+                    markClusterOrMarkerPress();
+                    fitToCoordinates(memberCoords);
+                  }}
+                >
+                  <RealtyMarkerBubble variant='cluster' count={clusterSize} label={clusterLabel} />
+                </Marker>
+              );
+            }
+
+            const marker = markers.find((m) => m.listingId === pin.id);
+            if (!marker) {
+              return null;
+            }
+
+            return (
+              <Marker
+                key={`marker-${marker.listingId}`}
+                coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
+                onPress={() => {
+                  markClusterOrMarkerPress();
+                  animateToCoordinate({ latitude: marker.latitude, longitude: marker.longitude });
+                  updateActiveListing(marker.listingId);
+                }}
+              >
+                <RealtyMarker marker={marker} />
+              </Marker>
+            );
+          })}
+        </MapView>
       </View>
     );
   },

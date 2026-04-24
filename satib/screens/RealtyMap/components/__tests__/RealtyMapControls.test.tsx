@@ -44,8 +44,8 @@ describe('RealtyMap controls and address modal', () => {
     expect(onOpenAddressSearch).toHaveBeenCalledTimes(1);
   });
 
-  it('renders spec-compliant control labels', () => {
-    const { getByText } = renderWithLingui(
+  it('renders spec-compliant control chrome (stable testIDs)', () => {
+    const { getByTestId } = renderWithLingui(
       <RealtyMapControls
         onMyLocationPress={jest.fn()}
         onZoomIn={jest.fn()}
@@ -54,10 +54,10 @@ describe('RealtyMap controls and address modal', () => {
       />,
     );
 
-    expect(getByText('Моя геолокация')).toBeTruthy();
-    expect(getByText('Zoom in')).toBeTruthy();
-    expect(getByText('Zoom out')).toBeTruthy();
-    expect(getByText('Поиск по адресу')).toBeTruthy();
+    expect(getByTestId('realty-map-control-address-search')).toBeTruthy();
+    expect(getByTestId('realty-map-control-my-location')).toBeTruthy();
+    expect(getByTestId('realty-map-control-zoom-in')).toBeTruthy();
+    expect(getByTestId('realty-map-control-zoom-out')).toBeTruthy();
   });
 
   it('selects address in modal and closes in controller when map is ready', () => {

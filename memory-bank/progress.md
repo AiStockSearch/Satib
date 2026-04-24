@@ -4417,3 +4417,15 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib test -- --runInBand screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx`
   - Результат: **1/1 suite passed**, **7 tests passed**.
 - Следующий шаг `/build`: **MAP-M7** (`RealtyMap` clustering migration), затем **MAP-M8**.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M7)
+
+- Закрыт **MAP-M7** (`RealtyMap` / JS precluster вместо `react-native-map-clustering`):
+  - `satib/core/maps/fabric/pins.ts`: у `ClusterableListingPin` добавлено поле `memberIds` для кластеров (подпись мин. цены и `fitToCoordinates` без разбора `id` по дефису).
+  - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx`: `MapView` + `clusterListingPinsAdaptive`; кластер — `RealtyMarkerBubble`, тап кластера — `fitToCoordinates` по участникам; dev-лог `realty_map.canvas.cluster_counts` уточнён под multi/single.
+  - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.helpers.ts`: удалены неиспользуемые тип/функция для supercluster press points.
+  - `satib/screens/RealtyMap/components/__tests__/RealtyMapControls.test.tsx`: ассерты по стабильным `testID` (иконки без текстовых лейблов).
+- Verification:
+  - `pnpm --dir satib exec jest screens/RealtyMap --runInBand --watchman=false`
+  - Результат: **11/11 suites passed**, **41 tests passed**.
+- Следующий шаг `/build`: **MAP-M8** (`MarketingMapBlock`), затем MAP-M9+.

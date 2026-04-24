@@ -6,6 +6,8 @@ export type ClusterableListingPin = {
   currencySymbol?: string;
   clusterSize?: number;
   priceSummary?: string;
+  /** When `clusterSize > 1`, listing ids merged into this cluster (stable for labels / fit-to-bounds). */
+  memberIds?: string[];
 };
 
 export function clusterListingPinsAdaptive(
@@ -69,6 +71,7 @@ export function clusterListingPinsByThreshold(
       currencySymbol: first?.currencySymbol,
       clusterSize: group.length,
       priceSummary,
+      memberIds: group.map((point) => point.id),
     });
   }
   return out;
