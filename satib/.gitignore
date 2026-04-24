@@ -20,6 +20,11 @@ memory-bank/
 *.p12
 *.key
 *.mobileprovision
+.releaseKeystore
+google-services.json
+GoogleService-Info.plist
+@.securuty/
+**/@.securuty/
 
 # Metro
 .metro-health-check*

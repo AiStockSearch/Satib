@@ -18,6 +18,11 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+.releaseKeystore
+google-services.json
+GoogleService-Info.plist
+@.securuty/
+**/@.securuty/
 
 # Metro
 .metro-health-check*
@@ -41,3 +46,4 @@ satib/.env
 # generated native folders
 /ios
 /android
+.worktrees/

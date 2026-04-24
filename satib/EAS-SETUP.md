@@ -258,3 +258,35 @@ pnpm exec eas login
 - [Apple Developer](https://developer.apple.com/)
 - [Google Play Console](https://play.google.com/console)
 - [EAS CLI Reference](https://docs.expo.dev/eas-cli/introduction/)
+
+## Local signing boundary (mandatory)
+
+For local release preflight, use only path-based signing secrets from local secure storage:
+
+- `SATIB_SIGNING_MANIFEST_PATH=/absolute/path/to/@.securuty/manifest.json`
+- Run `pnpm run release:local -- --profile=preview` or `--profile=production`
+
+### Local preflight chain
+
+`check-secrets-boundary -> validate-signing-manifest -> eas build`
+
+### `.releaseKeystore` contract
+
+For `preview` and `production`, manifest must include:
+
+- `androidJksPath` (absolute path to `.releaseKeystore`)
+- `androidReleaseKeystoreName` (`.releaseKeystore`)
+- `androidReleaseKeystoreAlias`
+- `androidReleaseKeystoreStorePassword`
+- `androidReleaseKeystoreKeyPassword`
+
+All fields are validated fail-fast before EAS build starts.
+
+### Local vs CI split
+
+- **Local:** reads only `SATIB_SIGNING_MANIFEST_PATH` from local filesystem.
+- **CI:** does not use local path; map secrets in CI/EAS environment with 1:1 key parity:
+  - `ANDROID_RELEASE_KEYSTORE_NAME`
+  - `ANDROID_RELEASE_KEYSTORE_ALIAS`
+  - `ANDROID_RELEASE_KEYSTORE_STORE_PASSWORD`
+  - `ANDROID_RELEASE_KEYSTORE_KEY_PASSWORD`

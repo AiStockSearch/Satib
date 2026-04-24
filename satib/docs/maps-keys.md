@@ -40,3 +40,10 @@ Set the same variables in EAS Environment Variables/Secrets for each profile (`d
 ## Security note
 
 Variables with `EXPO_PUBLIC_` are embedded into the client bundle. Treat them as public and rely on provider-side restrictions.
+
+## Release signing note
+
+Map keys are public-config variables and are not signing secrets.
+
+- Keep signing material only in local `@.securuty` manifest (`SATIB_SIGNING_MANIFEST_PATH`).
+- Do not place `.p12`, `.mobileprovision`, `.jks`, `.releaseKeystore`, `google-services.json`, `GoogleService-Info.plist` in this repository.

@@ -47,7 +47,10 @@
     "translate:tg": "node ./scripts/translate-locale.mjs ./locales/tg.json 'ru|tg'",
     "eas:list": "eas build:list",
     "eas:whoami": "eas whoami",
-    "eas:new-project": "eas project:init"
+    "eas:new-project": "eas project:init",
+    "secrets:validate-manifest": "node ./scripts/validate-signing-manifest.js",
+    "secrets:check-boundary": "node ./scripts/check-secrets-boundary.js",
+    "release:local": "node ./scripts/release-with-local-secrets.js --mode=local"
   },
   "dependencies": {
     "@avasapp/react-native-otp-autofill": "^1.0.2",

@@ -3,7 +3,7 @@
 ## Local secret manifest contract
 
 - Location: `@.securuty/manifest.json` (outside repo).
-- Versioned schema: `version`.
+- Versioned schema: `version` must be exactly `1.0.0` (frozen for v1 rollout).
 - Profiles: `development`, `preview`, `production`.
 - Secret path fields:
   - `iosP12Path`
@@ -17,6 +17,28 @@
   - `googleServiceInfoPlistPath`
 - Optional integrity:
   - `checksums[secretKey] = sha256`.
+
+### Manifest schema v1.0.0 (required keys)
+
+```json
+{
+  "version": "1.0.0",
+  "profiles": {
+    "preview": {
+      "iosP12Path": "/absolute/path/to/cert.p12",
+      "iosProvisionPath": "/absolute/path/to/profile.mobileprovision",
+      "androidJksPath": "/absolute/path/to/.releaseKeystore",
+      "androidReleaseKeystoreName": ".releaseKeystore",
+      "androidReleaseKeystoreAlias": "release_alias",
+      "androidReleaseKeystoreStorePassword": "store_password",
+      "androidReleaseKeystoreKeyPassword": "key_password",
+      "googleServicesJsonPath": "/absolute/path/to/google-services.json",
+      "googleServiceInfoPlistPath": "/absolute/path/to/GoogleService-Info.plist"
+    },
+    "production": {}
+  }
+}
+```
 
 ## Build pointer contract
 
