@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import type { ListingWizardManualAddressForm } from '@/features/listing-wizard';
 
-import { buildAddressModalFieldOrder } from '../AddressModal';
+import { buildMapAddressEditorFieldOrder } from '@/components/Organisms/MapAddressEditorModal';
 
 const empty: ListingWizardManualAddressForm = {
   regionName: '',
@@ -13,10 +13,10 @@ const empty: ListingWizardManualAddressForm = {
   apartment: '',
 };
 
-describe('buildAddressModalFieldOrder', () => {
+describe('buildMapAddressEditorFieldOrder', () => {
   it('puts postal first when postalCode is non-empty', () => {
     const form = { ...empty, postalCode: ' 100200 ' };
-    expect(buildAddressModalFieldOrder(form)).toEqual([
+    expect(buildMapAddressEditorFieldOrder(form)).toEqual([
       'postal',
       'region',
       'city',
@@ -27,7 +27,7 @@ describe('buildAddressModalFieldOrder', () => {
   });
 
   it('uses default tail (house+postal row) when postal is empty', () => {
-    expect(buildAddressModalFieldOrder(empty)).toEqual([
+    expect(buildMapAddressEditorFieldOrder(empty)).toEqual([
       'region',
       'city',
       'district',

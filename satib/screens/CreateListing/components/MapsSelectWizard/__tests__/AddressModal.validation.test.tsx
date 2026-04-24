@@ -5,7 +5,7 @@ import type { ListingWizardManualAddressForm } from '@/features/listing-wizard';
 import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
-import { AddressModal } from '../AddressModal';
+import { MapAddressEditorModal } from '@/components/Organisms/MapAddressEditorModal';
 import type { MapsSelectWizardCopy } from '../types';
 
 const MOCK_COPY: MapsSelectWizardCopy = {
@@ -38,12 +38,12 @@ const BASE_FORM: ListingWizardManualAddressForm = {
   apartment: '',
 };
 
-describe('AddressModal house validation', () => {
+describe('MapAddressEditorModal house validation', () => {
   it('highlights house and blocks submit when house is empty', () => {
     const onSubmit = jest.fn().mockResolvedValue(true);
     const { getByTestId, getByText, queryByText } = renderWithRestyle(
       <LinguiProvider>
-        <AddressModal
+        <MapAddressEditorModal
           copy={MOCK_COPY}
           initialForm={BASE_FORM}
           submitting={false}
@@ -65,7 +65,7 @@ describe('AddressModal house validation', () => {
     const onSubmit = jest.fn().mockResolvedValue(true);
     const { getByTestId, queryByText } = renderWithRestyle(
       <LinguiProvider>
-        <AddressModal
+        <MapAddressEditorModal
           copy={MOCK_COPY}
           initialForm={BASE_FORM}
           submitting={false}
