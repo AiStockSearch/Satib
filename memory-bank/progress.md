@@ -4538,3 +4538,27 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.order.test.ts screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx --runInBand --watchman=false`
   - Результат: **3/3 suites passed**, **13 tests passed**.
 - Следующий шаг `/build`: **MAP-M10** (map debug logging helper + instrumentation), затем **MAP-M11/M12/M22** verification wave.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M10)
+
+- Закрыт **MAP-M10** (map debug logging helper + instrumentation):
+  - Добавлен единый helper `satib/core/maps/fabric/mapDebugLogger.ts` (`mapDebugInfo|Warn|Error`) с namespace `map.debug.*`.
+  - `MapService` дополнен стандартными debug событиями:
+    - `map.debug.selection.changed`
+    - `map.debug.initial_region.resolved`
+    - `map.debug.my_pin.initialized`
+    - `map.debug.map_ready.flush`
+    - `map.debug.marker_fallback_to_initial`
+  - На UI-слое добавлено screen-level логирование:
+    - `MapControlsKit` -> `map.debug.controls.action`
+    - `MapAddressPickerField` -> `map.debug.address_picker.opened`
+    - `MapAddressEditorModal` -> `map.debug.address_modal.opened|submitted`
+    - `MapShell` / `RealtyMapCanvas` -> `map.debug.marker.pressed`, `map.debug.marker.rendered`, `map.debug.cluster.computed`, `map.debug.viewport.changed`
+  - Экспорты обновлены в `satib/core/maps/fabric/index.ts`.
+- Тесты:
+  - Добавлен `satib/core/maps/fabric/mapDebugLogger.test.ts`.
+  - Расширен `satib/core/maps/fabric/mapService.test.ts` (assert marker fallback debug event).
+- Verification:
+  - `pnpm --dir satib exec jest core/maps/fabric/mapService.test.ts core/maps/fabric/mapDebugLogger.test.ts components/Molecules/MapShell/MapShell.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx --runInBand --watchman=false`
+  - Результат: **6/6 suites passed**, **31 tests passed**.
+- Следующий шаг `/build`: **MAP-M11** (unified jest harness `yamap-plus`), затем **MAP-M12/M22** verification wave.

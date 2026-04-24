@@ -112,7 +112,7 @@
 
 #### Phase 4 — Logging, tests, verification gate
 
-- [ ] **MAP-M10** — Ввести map debug logging helper + instrumentation (`map.debug.*`). `deps: MAP-M4, MAP-M5, MAP-M6, MAP-M7, MAP-M8` `tags: mobile|observability|tests` `DoD: controls/address/marker/ready/fallback события логируются единообразно`.
+- [x] **MAP-M10** — Ввести map debug logging helper + instrumentation (`map.debug.*`). `deps: MAP-M4, MAP-M5, MAP-M6, MAP-M7, MAP-M8` `tags: mobile|observability|tests` `DoD: controls/address/marker/ready/fallback события логируются единообразно`.
 - [ ] **MAP-M11** — Unified jest harness (`yamap-plus`) и удаление RNM-only mocks из target suites. `deps: MAP-M2, MAP-M4, MAP-M5, MAP-M6, MAP-M7, MAP-M8, MAP-M10` `tags: tests|dx` `DoD: map suites не зависят от RNM mocks`.
 - [ ] **MAP-M12** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M10, MAP-M11` `tags: mobile|qa|observability` `DoD: copy/events выровнены, regression checklist без блокеров`.
 - [ ] **MAP-M22** — Verification gate: run target tests + smoke, приложить evidence. `deps: MAP-M21, MAP-M11, MAP-M12` `tags: qa|mobile|tests` `DoD: обязательные команды тестов зелёные + smoke протокол заполнен`.
