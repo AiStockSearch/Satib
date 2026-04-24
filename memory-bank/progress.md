@@ -4394,3 +4394,17 @@ Moving into requirements gathering phase.
   - `pnpm test -- --runInBand core/maps/fabric/mapService.test.ts screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx`
   - Результат: **2/2 suites passed**, **20 tests passed**.
 - Следующий шаг `/build`: **MAP-M5** (CreateListing / MapShell), затем MAP-M6–M8 по RFC.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M5)
+
+- Закрыт **MAP-M5** (`CreateListing/MapShell`):
+  - `satib/components/Molecules/MapShell/MapShell.tsx`: удалён legacy dual-engine (`osm|rnm`) branch, оставлен единый map-layer path (`*-engine-unified`) c `MapService` dispatch для map-pick событий.
+  - `satib/components/Molecules/MapShell/types.ts`: убран `engine` prop и старые `MapShellEngine` варианты.
+  - `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx`: добавлен стабильный root testID `listing-wizard-step1-root` для integration-contract.
+- Тесты обновлены:
+  - `satib/components/Molecules/MapShell/MapShell.test.tsx`
+  - `satib/screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx`
+- Verification:
+  - `pnpm --dir satib test -- --runInBand components/Molecules/MapShell/MapShell.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx`
+  - Результат: **3/3 suites passed**, **21 tests passed**.
+- Следующий шаг `/build`: **MAP-M6** (`DetailsMap` marker/card/focus flow), затем `MAP-M7`/`MAP-M8`.

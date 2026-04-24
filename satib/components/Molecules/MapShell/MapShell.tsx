@@ -1,23 +1,15 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useEffect, useMemo, useRef } from 'react';
-import { Platform, View, useColorScheme } from 'react-native';
+import { View, useColorScheme } from 'react-native';
 import MapView, { Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
 
-import { buildLeafletOsmMapHtml, isValidLeafletMapCoordinate } from '@/core/maps/leafletOsmHtml';
+import { createMapService, resolveMapEngineKind } from '@/core/maps/fabric';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
-import { isRncWebViewNativeAvailable } from '@/utils/isRncWebViewNativeAvailable';
 
 import { createMapShellStyles } from './MapShell.styles';
-import type { MapShellEngine, MapShellProps } from './types';
-
-function resolveEngine(engine: MapShellEngine): Exclude<MapShellEngine, 'auto'> {
-  if (engine !== 'auto') {
-    return engine;
-  }
-  return Platform.OS === 'android' ? 'osm' : 'rnm';
-}
+import type { MapShellProps } from './types';
 
 function MapShellInner({
   latitude,
@@ -25,7 +17,6 @@ function MapShellInner({
   onPickCoordinate,
   marker,
   onMarkerPress,
-  engine = 'auto',
   testID = 'map-shell',
   topOverlay,
   bottomOverlay,
@@ -35,30 +26,29 @@ function MapShellInner({
 }: MapShellProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createMapShellStyles(theme.colors), [theme.colors]);
-  const resolvedEngine = resolveEngine(engine);
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
   const themeName = isDark ? 'dark' : 'light';
+  const resolvedEngineKind = resolveMapEngineKind({ requestedSource: 'webview' });
 
   const rnmMapRef = useRef<MapView | null>(null);
+  const mapServiceRef = useRef(createMapService());
+  const mapService = mapServiceRef.current;
 
   useEffect(() => {
     uiLogInfo('create_listing_step1_map_engine_selected', {
-      platform: Platform.OS,
-      engine: resolvedEngine,
+      engine: resolvedEngineKind,
       theme: themeName,
     });
-    if (resolvedEngine === 'osm' && isDark) {
+    if (isDark) {
       uiLogInfo('create_listing_step1_map_dark_mode_tiles_applied', {
-        platform: Platform.OS,
-        engine: resolvedEngine,
+        engine: resolvedEngineKind,
         theme: themeName,
       });
     }
-  }, [resolvedEngine, themeName, isDark]);
+  }, [resolvedEngineKind, themeName, isDark]);
 
   useEffect(() => {
-    if (resolvedEngine !== 'rnm') return;
     rnmMapRef.current?.animateToRegion(
       {
         latitude,
@@ -68,89 +58,37 @@ function MapShellInner({
       },
       250,
     );
-  }, [resolvedEngine, latitude, longitude]);
+  }, [latitude, longitude]);
 
-  const mapLayer =
-    resolvedEngine === 'osm' ? (
-      <View style={styles.mapLayer} testID={`${testID}-engine-osm`}>
-        {isRncWebViewNativeAvailable() ? (
-          (() => {
-            // Avoid top-level import: react-native-webview may crash when module unavailable.
-            const WebView = require('react-native-webview').WebView as React.ComponentType<{
-              testID?: string;
-              source: { html: string };
-              style?: object;
-              originWhitelist?: string[];
-              mixedContentMode?: 'always';
-              javaScriptEnabled?: boolean;
-              domStorageEnabled?: boolean;
-              onMessage?: (event: { nativeEvent: { data: string } }) => void;
-            }>;
-
-            return (
-              <WebView
-                testID={`${testID}-osm-webview`}
-                style={styles.webViewMap}
-                originWhitelist={['*']}
-                mixedContentMode='always'
-                javaScriptEnabled
-                domStorageEnabled
-                source={{
-                  html: buildLeafletOsmMapHtml({
-                    latitude,
-                    longitude,
-                    darkMode: isDark,
-                    interactive: true,
-                  }),
-                }}
-                onMessage={(event) => {
-                  try {
-                    const payload = JSON.parse(event.nativeEvent.data) as {
-                      type?: string;
-                      latitude?: number;
-                      longitude?: number;
-                    };
-                    if (
-                      payload.type === 'pick' &&
-                      typeof payload.latitude === 'number' &&
-                      typeof payload.longitude === 'number' &&
-                      isValidLeafletMapCoordinate(payload.latitude, payload.longitude)
-                    ) {
-                      onPickCoordinate(payload.latitude, payload.longitude);
-                    }
-                  } catch {
-                    // Keep map resilient to malformed bridge messages.
-                  }
-                }}
-              />
-            );
-          })()
-        ) : (
-          <View testID={`${testID}-osm-fallback`} style={styles.fallback} />
-        )}
-      </View>
-    ) : (
-      <View style={styles.mapLayer} testID={`${testID}-engine-rnm`}>
-        <MapView
-          ref={rnmMapRef}
-          style={styles.rnmMap}
-          initialRegion={{
-            latitude,
-            longitude,
-            latitudeDelta: 0.02,
-            longitudeDelta: 0.02,
-          }}
-          onPress={(event: MapPressEvent) =>
-            onPickCoordinate(event.nativeEvent.coordinate.latitude, event.nativeEvent.coordinate.longitude)
-          }
-          testID={`${testID}-rnm`}
-        >
-          <RnmMarker coordinate={{ latitude, longitude }} onPress={onMarkerPress}>
-            {marker ?? <View />}
-          </RnmMarker>
-        </MapView>
-      </View>
-    );
+  const mapLayer = (
+    <View style={styles.mapLayer} testID={`${testID}-engine-unified`}>
+      <MapView
+        ref={rnmMapRef}
+        style={styles.rnmMap}
+        initialRegion={{
+          latitude,
+          longitude,
+          latitudeDelta: 0.02,
+          longitudeDelta: 0.02,
+        }}
+        onPress={(event: MapPressEvent) => {
+          const pickedLatitude = event.nativeEvent.coordinate.latitude;
+          const pickedLongitude = event.nativeEvent.coordinate.longitude;
+          mapService.dispatchPinEvent({
+            type: 'SEARCH_BY_COORDINATE',
+            latitude: pickedLatitude,
+            longitude: pickedLongitude,
+          });
+          onPickCoordinate(pickedLatitude, pickedLongitude);
+        }}
+        testID={`${testID}-map`}
+      >
+        <RnmMarker coordinate={{ latitude, longitude }} onPress={onMarkerPress}>
+          {marker ?? <View />}
+        </RnmMarker>
+      </MapView>
+    </View>
+  );
 
   return (
     <View testID={testID} style={styles.root}>

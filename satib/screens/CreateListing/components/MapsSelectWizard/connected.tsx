@@ -116,7 +116,7 @@ export function MapsSelectWizard({
 
   return (
     <>
-      <View style={{ flex: 1, position: 'relative' }}>
+      <View style={{ flex: 1, position: 'relative' }} testID='listing-wizard-step1-root'>
         <MapsSelectWizardMap
           markerLatitude={markerLatitude}
           markerLongitude={markerLongitude}

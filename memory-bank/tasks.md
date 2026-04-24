@@ -95,7 +95,7 @@
 #### Phase 2 — Screen migration to service/API
 
 - [x] **MAP-M4** — Интеграция `CategoryFiltersMapPicker` на `MapService`. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: picker flow работает через service API + интеграционные тесты`.
-- [ ] **MAP-M5** — Интеграция `CreateListing/MapShell`, удалить dual-engine branch. `deps: MAP-M2, MAP-M3, MAP-M13` `tags: mobile|tests` `DoD: create-listing map flow работает без legacy `osm|rnm` ветки`.
+- [x] **MAP-M5** — Интеграция `CreateListing/MapShell`, удалить dual-engine branch. `deps: MAP-M2, MAP-M3, MAP-M13` `tags: mobile|tests` `DoD: create-listing map flow работает без legacy `osm|rnm` ветки`. **Build 2026-04-24:** `MapShell` переведён на единый engine-path без `osm/rnm` branch; подключён `MapService` для map-pick dispatch; обновлены suite `MapShell` + `MapsSelectWizard` под unified testIDs/contract.
 - [ ] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: marker/card sync стабилен при refresh/selection`.
 - [ ] **MAP-M7** — Миграция `RealtyMap` кластеризации (замена `react-native-map-clustering`). `deps: MAP-M2, MAP-M3` `tags: mobile|perf|tests` `DoD: кластерный сценарий parity-pass и fallback path работает`.
 - [ ] **MAP-M8** — Интеграция `MarketingMapBlock` на общий adapter/service. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: ready/fit/marker сценарии проходят без screen-local map hacks`.
