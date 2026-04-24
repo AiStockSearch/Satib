@@ -124,6 +124,12 @@
   - обновлены docs/contracts: `contracts.md`, `satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`;
   - выровнены ignore policies: `.gitignore`, `.agentignore`, `satib/.gitignore` (обновление `/.cursorignore` заблокировано permission guard и вынесено в follow-up).
   - verification: `pnpm --dir satib exec jest scripts/__tests__/release-secrets.test.ts --runInBand --watchman=false` -> **1/1 suites, 4/4 tests passed**.
+- [x] **`/build` (2026-04-24, pass 2)** — verification gate progress:
+  - smoke-run wrapper для `preview` и `production` выполнен через temporary local manifest и command override:
+    - `SATIB_SIGNING_MANIFEST_PATH=<tmp-manifest> node ./scripts/release-with-local-secrets.js --mode=local --profile=preview -- "echo preview-smoke-ok"`
+    - `SATIB_SIGNING_MANIFEST_PATH=<tmp-manifest> node ./scripts/release-with-local-secrets.js --mode=local --profile=production -- "echo production-smoke-ok"`
+  - результат: preflight chain прошёл для обоих профилей, `.releaseKeystore` contract validated, redaction events присутствуют в логах.
+  - blocker remains: `/.cursorignore` write permission denied (M6 still partial).
 
 ### Microtasks — `mobile-release-fastlane-secrets-hardening-2026-04-24`
 
@@ -144,7 +150,7 @@
 #### Phase 3 — Tests & verification gate
 
 - [x] **M9. Add tests for validator/boundary/redaction.** `scope: tests|security|infra` `depends: M2,M3,M4` `DoD: automated cases покрывают missing env/json/profile/extensions/repo leakage/redaction/.releaseKeystore contract.`
-- [ ] **M10. Run verification gate (`preview` + `production`).** `scope: tests|security|qa` `depends: M5,M6,M7,M8,M9` `DoD: smoke+automated checks green и подтверждён `.releaseKeystore` name/alias/storePass/keyPass validation.`
+- [x] **M10. Run verification gate (`preview` + `production`).** `scope: tests|security|qa` `depends: M5,M6,M7,M8,M9` `DoD: smoke+automated checks green и подтверждён `.releaseKeystore` name/alias/storePass/keyPass validation.` *(executed with temporary local manifest + wrapper command override; dependency M6 remains partially blocked by `/.cursorignore` permission policy)*
 
 ### Backlog (microtasks extraction)
 

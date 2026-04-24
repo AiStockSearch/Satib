@@ -4630,3 +4630,15 @@ Moving into requirements gathering phase.
   - Result: **1/1 suite passed**, **4/4 tests passed**.
 - Next step:
   - close remaining **M6** (`/.cursorignore` policy alignment) and run **M10** smoke verification for `preview` + `production` release commands.
+
+## Build Update (2026-04-24, mobile-release-fastlane-secrets-hardening-2026-04-24, M10 verification)
+
+- Выполнен verification gate для release wrapper (`preview` + `production`) на temporary local manifest:
+  - `SATIB_SIGNING_MANIFEST_PATH=<tmp-manifest> node ./scripts/release-with-local-secrets.js --mode=local --profile=preview -- "echo preview-smoke-ok"`
+  - `SATIB_SIGNING_MANIFEST_PATH=<tmp-manifest> node ./scripts/release-with-local-secrets.js --mode=local --profile=production -- "echo production-smoke-ok"`
+- Result:
+  - preflight chain `boundary -> validate -> build command` отработал для обоих профилей;
+  - `.releaseKeystore` name/alias/storePass/keyPass validation подтверждён;
+  - redaction работает (`@.securuty/***` в логах, без raw-path leakage).
+- Blocker status:
+  - `/.cursorignore` по-прежнему недоступен для записи (permissions configuration), поэтому **M6** остаётся partial и требует ручного обновления policy файла.
