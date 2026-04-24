@@ -11,6 +11,7 @@
 ### R&D (2026-04-24) — `mobile-release-fastlane-secrets-hardening-2026-04-24`
 
 - **2026-04-24** | `rnd-mobile-release-local-secrets-boundary-and-ci-contract-2026-04-24.md` | Рассмотрены local-only, CI-only и hybrid модели; выбран hybrid boundary (локальный secure container + CI-native secrets) с parity mapping и log redaction.
+- **Sync addendum:** в RFC/contracts добавлен Android release keystore sub-contract (`.releaseKeystore` name + alias + store/key password) как обязательный validation gate для `preview/production`.
 
 ### ADR (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
 

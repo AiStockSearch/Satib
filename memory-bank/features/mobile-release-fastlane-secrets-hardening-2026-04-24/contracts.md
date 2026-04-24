@@ -9,6 +9,10 @@
   - `iosP12Path`
   - `iosProvisionPath`
   - `androidJksPath`
+  - `androidReleaseKeystoreName` (expected default: `.releaseKeystore`)
+  - `androidReleaseKeystoreAlias`
+  - `androidReleaseKeystoreStorePassword`
+  - `androidReleaseKeystoreKeyPassword`
   - `googleServicesJsonPath`
   - `googleServiceInfoPlistPath`
 - Optional integrity:
@@ -46,8 +50,20 @@ Order is mandatory and deterministic.
 | `iosP12Path` | `IOS_P12_FILE` |
 | `iosProvisionPath` | `IOS_MOBILEPROVISION_FILE` |
 | `androidJksPath` | `ANDROID_JKS_FILE` |
+| `androidReleaseKeystoreName` | `ANDROID_RELEASE_KEYSTORE_NAME` |
+| `androidReleaseKeystoreAlias` | `ANDROID_RELEASE_KEYSTORE_ALIAS` |
+| `androidReleaseKeystoreStorePassword` | `ANDROID_RELEASE_KEYSTORE_STORE_PASSWORD` |
+| `androidReleaseKeystoreKeyPassword` | `ANDROID_RELEASE_KEYSTORE_KEY_PASSWORD` |
 | `googleServicesJsonPath` | `GOOGLE_SERVICES_JSON_FILE` |
 | `googleServiceInfoPlistPath` | `GOOGLE_SERVICE_INFO_PLIST_FILE` |
+
+## Android keystore validation contract
+
+- For `preview` and `production` profiles:
+  - `androidReleaseKeystoreAlias` is mandatory;
+  - `androidReleaseKeystoreStorePassword` is mandatory;
+  - `androidReleaseKeystoreKeyPassword` is mandatory;
+  - `androidReleaseKeystoreName` must be `.releaseKeystore` unless explicitly overridden by policy.
 
 ## Error taxonomy contract
 

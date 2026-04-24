@@ -10,6 +10,11 @@ Debug and operate local secure release flow with `@.securuty` manifest boundary.
 2. Export pointer:
    - `SATIB_SIGNING_MANIFEST_PATH=/absolute/path/to/@.securuty/manifest.json`
 3. Ensure workspace has no signing files.
+4. Verify Android release keystore fields in manifest:
+   - `androidReleaseKeystoreName` (usually `.releaseKeystore`)
+   - `androidReleaseKeystoreAlias`
+   - `androidReleaseKeystoreStorePassword`
+   - `androidReleaseKeystoreKeyPassword`
 
 ## Execution order
 
@@ -23,6 +28,7 @@ Debug and operate local secure release flow with `@.securuty` manifest boundary.
 - `MANIFEST_NOT_FOUND` -> wrong path or file moved.
 - `MANIFEST_INVALID` -> JSON/schema error.
 - `PROFILE_MISSING` -> target profile absent.
+- `MANIFEST_INVALID` -> `.releaseKeystore` name/alias/pass fields missing or inconsistent.
 - `SECRET_PATH_VIOLATION` -> signing file found in workspace.
 - `PERMISSION_DENIED` -> local file ACL issue.
 

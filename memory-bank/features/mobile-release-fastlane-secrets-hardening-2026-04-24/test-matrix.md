@@ -9,6 +9,10 @@
   - missing profile
   - wrong extension/type
   - permission denied
+  - missing `androidReleaseKeystoreAlias`
+  - missing `androidReleaseKeystoreStorePassword`
+  - missing `androidReleaseKeystoreKeyPassword`
+  - mismatch between `androidReleaseKeystoreName` and `androidJksPath` basename
 - `check-secrets-boundary`
   - detects `.p12/.mobileprovision/.jks/google-services.json/GoogleService-Info.plist` in workspace
   - passes when files are outside workspace
@@ -38,3 +42,4 @@
 - Run local production wrapper once.
 - Verify no secret files are staged in git.
 - Verify output logs contain no raw secret paths.
+- Verify `.releaseKeystore` name/alias/storePass/keyPass are present and validated.

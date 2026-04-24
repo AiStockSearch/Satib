@@ -114,6 +114,7 @@
 - [ ] Backlog candidate `[discovered-by: step4_edge]`: добавить automated test matrix для `validate-signing-manifest` (`missing env`, `bad json`, `wrong extension`, `repo leakage`, `profile mismatch`, `redaction`) и smoke-check в release wrapper.
 - [x] **`/generate_rfc` (2026-04-24)** — итоговый implementation RFC сохранён: `memory-bank/rfc/rfc-mobile-release-fastlane-secrets-hardening-2026-04-24.md` (Summary + Business Requirements + Scope/Impact + Data Contracts + Edge Cases + Execution Plan).
 - [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован: добавлены ADR/R&D ссылки, feature hub (`README/contracts/impact/test-matrix/runbook`), execution plan переведён в microtask table (M1..M10), coverage checklist доведён до self-contained состояния.
+- [x] **`/sync_rfc` (2026-04-24, pass 2)** — добавлен обязательный Android release keystore sub-contract: `.releaseKeystore` name + alias + store/key password поля включены в RFC/contracts/test-matrix/runbook.
 - [ ] Backlog `[discovered-by: sync_rfc]`: определить отдельное постоянное local-хранилище для release metadata/access groups (вне `@.securuty/signing`) и policy на retention/доступ.
 - [ ] Next command: **`/microtasks`** — разложить M1..M10 в actionable build queue с owner/deps/status updates.
 
@@ -130,7 +131,7 @@
 | M7 | Update setup docs (`satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`) | M1,M5 | mobile-infra | [ ] |
 | M8 | Add local↔CI mapping table | M1 | mobile-infra | [ ] |
 | M9 | Add tests for validator/boundary/redaction | M2,M3,M4 | qa | [ ] |
-| M10 | Verification gate for `preview` and `production` | M5,M6,M7,M8,M9 | qa | [ ] |
+| M10 | Verification gate for `preview` and `production` + `.releaseKeystore` name/alias/storePass/keyPass checks | M5,M6,M7,M8,M9 | qa | [ ] |
 
 ## VAN init (2026-04-24) — `maps-yamap-plus-migration-unified-map-service-2026-04-24`
 

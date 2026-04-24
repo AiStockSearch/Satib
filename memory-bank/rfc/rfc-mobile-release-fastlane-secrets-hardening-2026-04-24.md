@@ -2,7 +2,7 @@
 
 **Task ID:** `mobile-release-fastlane-secrets-hardening-2026-04-24`  
 **Date created:** 2026-04-24  
-**Last synced:** 2026-04-24 20:25  
+**Last synced:** 2026-04-24 20:45  
 **Status:** `draft`  
 **Complexity:** `Level 3`
 
@@ -100,6 +100,10 @@ Fastlane/EAS automation рассматривается как транспорт
       "iosP12Path": "...",
       "iosProvisionPath": "...",
       "androidJksPath": "...",
+      "androidReleaseKeystoreName": ".releaseKeystore",
+      "androidReleaseKeystoreAlias": "...",
+      "androidReleaseKeystoreStorePassword": "...",
+      "androidReleaseKeystoreKeyPassword": "...",
       "googleServicesJsonPath": "...",
       "googleServiceInfoPlistPath": "..."
     },
@@ -107,6 +111,10 @@ Fastlane/EAS automation рассматривается как транспорт
       "iosP12Path": "...",
       "iosProvisionPath": "...",
       "androidJksPath": "...",
+      "androidReleaseKeystoreName": ".releaseKeystore",
+      "androidReleaseKeystoreAlias": "...",
+      "androidReleaseKeystoreStorePassword": "...",
+      "androidReleaseKeystoreKeyPassword": "...",
       "googleServicesJsonPath": "...",
       "googleServiceInfoPlistPath": "..."
     },
@@ -114,6 +122,10 @@ Fastlane/EAS automation рассматривается как транспорт
       "iosP12Path": "...",
       "iosProvisionPath": "...",
       "androidJksPath": "...",
+      "androidReleaseKeystoreName": ".releaseKeystore",
+      "androidReleaseKeystoreAlias": "...",
+      "androidReleaseKeystoreStorePassword": "...",
+      "androidReleaseKeystoreKeyPassword": "...",
       "googleServicesJsonPath": "...",
       "googleServiceInfoPlistPath": "..."
     }
@@ -132,6 +144,18 @@ Fastlane/EAS automation рассматривается как транспорт
   - raw secret payload in env;
   - base64 secret blobs in committed scripts/docs;
   - printing raw secret paths into logs.
+
+### Android release keystore sub-contract
+
+- Required manifest fields for Android release signing:
+  - `androidJksPath`
+  - `androidReleaseKeystoreName` (default expected: `.releaseKeystore`)
+  - `androidReleaseKeystoreAlias`
+  - `androidReleaseKeystoreStorePassword`
+  - `androidReleaseKeystoreKeyPassword`
+- Validation rules:
+  - `androidReleaseKeystoreName` must match basename of `androidJksPath` when explicitly set;
+  - alias/store/key password cannot be empty for `preview` and `production` profiles.
 
 ### Local vs CI contract
 
@@ -163,6 +187,7 @@ Fastlane/EAS automation рассматривается как транспорт
 - Raw absolute secret path appears in logs.
 - Local and CI modes activated simultaneously.
 - Requested profile missing in manifest.
+- `.releaseKeystore` name/alias/password fields missing or inconsistent with `androidJksPath`.
 
 ### Error policy
 
@@ -200,6 +225,7 @@ Fastlane/EAS automation рассматривается как транспорт
 - A3: Local manifest keys and CI secret keys documented 1:1.
 - A4: No raw secret path or secret payload in logs.
 - A5: Edge-case matrix passes for `preview` and `production`.
+- A6: Android release contract validates `.releaseKeystore` name + alias + store/key passwords for `preview` and `production`.
 
 ---
 
@@ -249,7 +275,7 @@ Fastlane/EAS automation рассматривается как транспорт
 | M7 | Update docs (`satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`) with local-vs-CI split | M1,M5 | mobile-infra | [ ] |
 | M8 | Create local↔CI key mapping table in contracts/runbook | M1 | mobile-infra | [ ] |
 | M9 | Add tests for manifest validator + boundary guard + redaction | M2,M3,M4 | qa | [ ] |
-| M10 | Run verification matrix for `preview` and `production` | M5,M6,M7,M8,M9 | qa | [ ] |
+| M10 | Run verification matrix for `preview` and `production` (including `.releaseKeystore` pass/name/alias checks) | M5,M6,M7,M8,M9 | qa | [ ] |
 
 ---
 
