@@ -1,7 +1,7 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { View, useColorScheme } from 'react-native';
-import MapView, { Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
+import { Marker as YamapMarker, Yamap, type YamapRef } from 'react-native-yamap-plus';
 
 import { createMapService, mapDebugInfo, resolveMapEngineKind } from '@/core/maps/fabric';
 import { uiLogInfo } from '@/core/logger';
@@ -10,6 +10,16 @@ import type { AppRestyleTheme } from '@/theme';
 
 import { createMapShellStyles } from './MapShell.styles';
 import type { MapShellProps } from './types';
+
+type MapPressEvent = {
+  nativeEvent: {
+    coordinate?: { latitude: number; longitude: number };
+    point?: { lat: number; lon: number };
+  };
+};
+
+const MapView = Yamap as unknown as React.ComponentType<any>;
+const RnmMarker = YamapMarker as unknown as React.ComponentType<any>;
 
 function MapShellInner({
   latitude,
@@ -31,7 +41,7 @@ function MapShellInner({
   const themeName = isDark ? 'dark' : 'light';
   const resolvedEngineKind = resolveMapEngineKind({ requestedSource: 'webview' });
 
-  const rnmMapRef = useRef<MapView | null>(null);
+  const rnmMapRef = useRef<YamapRef | null>(null);
   const mapServiceRef = useRef(createMapService({
     debugScreen: 'CreateListingStep1',
     debugEngineKind: resolvedEngineKind,
@@ -52,15 +62,7 @@ function MapShellInner({
   }, [resolvedEngineKind, themeName, isDark]);
 
   useEffect(() => {
-    rnmMapRef.current?.animateToRegion(
-      {
-        latitude,
-        longitude,
-        latitudeDelta: 0.02,
-        longitudeDelta: 0.02,
-      },
-      250,
-    );
+    rnmMapRef.current?.setCenter?.({ lat: latitude, lon: longitude }, 14);
   }, [latitude, longitude]);
 
   const mapLayer = (
@@ -69,14 +71,18 @@ function MapShellInner({
         ref={rnmMapRef}
         style={styles.rnmMap}
         initialRegion={{
-          latitude,
-          longitude,
-          latitudeDelta: 0.02,
-          longitudeDelta: 0.02,
+          lat: latitude,
+          lon: longitude,
+          zoom: 14,
         }}
-        onPress={(event: MapPressEvent) => {
-          const pickedLatitude = event.nativeEvent.coordinate.latitude;
-          const pickedLongitude = event.nativeEvent.coordinate.longitude;
+        onMapPress={(event: MapPressEvent) => {
+          const fallbackPoint = event.nativeEvent.point;
+          const fallbackCoordinate = event.nativeEvent.coordinate;
+          const pickedLatitude = fallbackCoordinate?.latitude ?? fallbackPoint?.lat;
+          const pickedLongitude = fallbackCoordinate?.longitude ?? fallbackPoint?.lon;
+          if (typeof pickedLatitude !== 'number' || typeof pickedLongitude !== 'number') {
+            return;
+          }
           mapDebugInfo('marker.pressed', {
             screen: 'CreateListingStep1',
             engineKind: resolvedEngineKind,
@@ -92,7 +98,7 @@ function MapShellInner({
         }}
         testID={`${testID}-map`}
       >
-        <RnmMarker coordinate={{ latitude, longitude }} onPress={onMarkerPress}>
+        <RnmMarker point={{ lat: latitude, lon: longitude }} onPress={onMarkerPress}>
           {marker ?? <View />}
         </RnmMarker>
       </MapView>

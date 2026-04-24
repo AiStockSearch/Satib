@@ -44,6 +44,10 @@ const vmBase = {
   mapTopBarSearchPlaceholder: 'Введите населённый пункт',
   mapTopBarFilterAccessibilityLabel: 'Фильтрация режима карты',
   mapCardNoPhotoLabel: 'Нет фото',
+  mapCardCallLabel: 'Позвонить',
+  mapCardChatLabel: 'Написать',
+  mapCardFallbackTitle: 'Объявления в этой области',
+  mapCardFallbackAddressLine: 'Выберите метку на карте, чтобы посмотреть карточку',
 };
 
 const defaultBounds: MapLatLngBounds = {

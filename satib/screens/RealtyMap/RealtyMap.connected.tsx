@@ -1,7 +1,6 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRoute } from '@react-navigation/native';
 import { useQuery } from '@tanstack/react-query';
-import type { Region } from 'react-native-maps';
 
 import { adsApi, favoritesApi } from '@/api/ads';
 import type { AdListItemDto, MapMarker, MapPoint } from '@/api/ads/ads.types';
@@ -19,6 +18,13 @@ import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
 import type { RealtyMapCanvasHandle } from './components/RealtyMapCanvas/RealtyMapCanvas';
 import { RealtyMapScreen } from './RealtyMap.screen';
+
+type Region = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
 
 const DEFAULT_INITIAL_REGION: Region = {
   latitude: 41.2995,

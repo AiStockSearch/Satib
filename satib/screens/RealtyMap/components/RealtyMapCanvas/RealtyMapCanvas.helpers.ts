@@ -1,5 +1,11 @@
 import type { RealtyMapCoordinate } from '@/screens/RealtyMap/RealtyMap.types';
-import type { Region } from 'react-native-maps';
+
+type Region = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
 
 export function buildRegionFromCoordinate(region: Region, coordinate: RealtyMapCoordinate): Region {
   return {

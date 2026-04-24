@@ -1,10 +1,11 @@
 # Active Context
 
-**Updated:** 2026-04-24 (`/van` — **`maps-yamap-plus-migration-unified-map-service-2026-04-24`**)
+**Updated:** 2026-04-24 (`/van` — **`mobile-release-fastlane-secrets-hardening-2026-04-24`**, priority update: isolated secret-storage)
 
 ## Current Focus
 
 - 🚧 **RFC 2026-04-23:** **`create-listing-wizard-promotion-ux-epic-2026-04-23`** — **`/build` Phase 1 закрыт** (CL-PUX-A5, A8, A9): bottom sheet confirm publish + keyboard dismiss; back с продвижения на `Advertisement`; выбор объявлений ADR-PUX-3 + API-guard + toast. **Следующий шаг:** **`/build` Phase 1b** (A1–A2 карта) и Phase 2 (A6–A7); A3–A4 — после ответа продукта.
+- 🚧 **RFC SYNCED 2026-04-24:** **`mobile-release-fastlane-secrets-hardening-2026-04-24`** (Level 3) — RFC синхронизирован до self-contained формата: добавлены `Document links`, `Architecture Decisions`, `R&D References`, `Coverage Checklist`, microtasks `M1..M10`, создан feature hub (`contracts/impact/test-matrix/runbook`) и оформлены ADR/R&D документы. **Следующий шаг:** **`/microtasks`** (перевести M1..M10 в build queue).
 - 🚧 **RFC SYNCED 2026-04-25 (pass 5):** **`maps-yamap-plus-migration-unified-map-service-2026-04-24`** — зафиксированы anti-duplication/deletion gates, unified marker fallback (`marker press` / `marker miss -> initial backend flow`) и verification gate (target tests + smoke evidence) перед удалением legacy screen-local map UI. **Следующий шаг:** **`/microtasks`** (атомизация MAP-M1..MAP-M22 перед `/build`).
 - ✅ **GEO backend migration 2026-04-23:** **`create-listing-geo-backend-yandex-replacement-2026-04-23`** — RFC `memory-bank/rfc/rfc-create-listing-geo-backend-yandex-replacement-2026-04-23.md`, build CL-GEO-B1–B7 + observability; **осталось:** `/reflect` (и при необходимости `/archive`).
 

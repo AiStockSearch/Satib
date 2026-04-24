@@ -37,7 +37,15 @@ export type CategoryFiltersMapPickerMapCanvasProps = {
   mapInteractionHint?: string;
   vm: Pick<
     CategoryFiltersMapPickerViewModel,
-    'pickPointLabel' | 'myLocationLabel' | 'zoomInLabel' | 'zoomOutLabel' | 'mapCardNoPhotoLabel'
+    | 'pickPointLabel'
+    | 'myLocationLabel'
+    | 'zoomInLabel'
+    | 'zoomOutLabel'
+    | 'mapCardNoPhotoLabel'
+    | 'mapCardCallLabel'
+    | 'mapCardChatLabel'
+    | 'mapCardFallbackTitle'
+    | 'mapCardFallbackAddressLine'
   >;
   onPickCoordinate: (latitude: number, longitude: number) => void;
   onMyLocationPress: () => void | Promise<void>;

@@ -156,7 +156,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   if (!mapServiceRef.current) {
     mapServiceRef.current = createMapService({
       debugScreen: 'CategoryFiltersMapPicker',
-      debugEngineKind: useNativeMap ? 'react-native-yamap-plus' : 'react-native-maps',
+      debugEngineKind: 'react-native-yamap-plus',
     });
   }
   const mapService = mapServiceRef.current;
@@ -220,6 +220,10 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       mapTopBarSearchPlaceholder: i18n._(t`Введите населённый пункт`),
       mapTopBarFilterAccessibilityLabel: i18n._(t`Фильтрация режима карты`),
       mapCardNoPhotoLabel: i18n._(t`Нет фото`),
+      mapCardCallLabel: i18n._(t`Позвонить`),
+      mapCardChatLabel: i18n._(t`Написать`),
+      mapCardFallbackTitle: i18n._(t`Объявления в этой области`),
+      mapCardFallbackAddressLine: i18n._(t`Выберите метку на карте, чтобы посмотреть карточку`),
       mapInteractionHint: useNativeMap
         ? i18n._(t`Точку на карте можно сменить тапом по карте.`)
         : undefined,
@@ -231,7 +235,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const mapProviderHint = useMemo(() => {
     const parts: string[] = [];
     if (Platform.OS === 'ios' && !useNativeMap) {
-      parts.push(i18n._(t`Карта: Apple MapKit (react-native-maps)`));
+      parts.push(i18n._(t`Карта: fallback runtime`));
     }
     if (shouldShowFallbackMapHint({ requestedSource: params.source, useNativeMapActual: useNativeMap })) {
       parts.push(i18n._(t`Показана запасная карта.`));

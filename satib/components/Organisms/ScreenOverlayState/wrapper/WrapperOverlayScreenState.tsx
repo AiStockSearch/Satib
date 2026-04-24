@@ -103,7 +103,7 @@ export function WrapperOverlayScreenState({
     children
   );
 
-  if (mode === 'none') return <View>{safeChildren}</View>;
+  if (mode === 'none') return <View style={customStyles}>{safeChildren}</View>;
 
   if (mode === 'refreshing') {
     return <>

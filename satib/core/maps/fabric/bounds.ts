@@ -1,5 +1,9 @@
-import type { BoundingBox } from 'react-native-maps';
 import type { MapLatLngBounds } from './types';
+
+type BoundingBox = {
+  northEast: { latitude: number; longitude: number };
+  southWest: { latitude: number; longitude: number };
+};
 
 export function boundingBoxToBounds(box: BoundingBox): MapLatLngBounds {
   return {

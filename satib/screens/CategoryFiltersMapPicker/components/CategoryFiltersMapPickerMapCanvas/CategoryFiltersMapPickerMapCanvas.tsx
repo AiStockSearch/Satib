@@ -12,9 +12,9 @@ import { SymbolView } from 'expo-symbols';
 import type { AppRestyleTheme } from '@/theme';
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Dimensions, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { Dimensions, StyleSheet, TextInput, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
-import MapView, { PROVIDER_GOOGLE, Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
+import { Marker as YamapMarker, Yamap, type YamapRef } from 'react-native-yamap-plus';
 import {
   MAP_PICKER_PICK_POINT_ANCHOR,
   MapPickerPickPointMarker,
@@ -28,9 +28,17 @@ import {
 } from './CategoryFiltersMapPickerMapEngine';
 import { CategoryFiltersMapPickerMarkerCard } from '@/components/Molecules/CategoryFiltersMapPickerMarkerCard';
 
-/**
- * Оболочка: Яндекс (YaMap) или MapEngine + react-native-maps; кластеры — на стороне JS.
- */
+type MapPressEvent = {
+  nativeEvent: {
+    coordinate?: { latitude: number; longitude: number };
+    point?: { lat: number; lon: number };
+  };
+};
+
+const MapView = Yamap as unknown as React.ComponentType<any>;
+const RnmMarker = YamapMarker as unknown as React.ComponentType<any>;
+
+/** Оболочка карты на `react-native-yamap-plus`; кластеры считаются на стороне JS. */
 export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMapPickerMapCanvas({
   markerLat,
   markerLng,
@@ -67,13 +75,11 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   const mapEngineAdapter = useMemo(
     () =>
       createMapEngineAdapter({
-        kind: 'react-native-maps',
-        getReactNativeMap: () => mapEngineRef.current as MapView | null,
+        kind: 'react-native-yamap-plus',
+        getYamapMap: () => mapEngineRef.current as YamapRef | null,
       }),
     []
   );
-
-  const mapViewProvider = Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined;
   const themed = useMemo(
     () =>
       StyleSheet.create({
@@ -130,7 +136,14 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   }, [markerLabel, vm.pickPointLabel]);
 
   const onGoogleMapPress = (event: MapPressEvent) => {
-    onPickCoordinate(event.nativeEvent.coordinate.latitude, event.nativeEvent.coordinate.longitude);
+    const coordinate = event.nativeEvent.coordinate;
+    const point = event.nativeEvent.point;
+    const latitude = coordinate?.latitude ?? point?.lat;
+    const longitude = coordinate?.longitude ?? point?.lon;
+    if (typeof latitude !== 'number' || typeof longitude !== 'number') {
+      return;
+    }
+    onPickCoordinate(latitude, longitude);
   };
 
   const setEngineRef = useCallback((inst: CategoryFiltersMapPickerMapEngineRef | null) => {
@@ -220,12 +233,11 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   const mapNode = (
     <CategoryFiltersMapPickerMapEngine
       ref={setEngineRef}
-      mode='react-native-maps'
+      mode='react-native-yamap-plus'
       testID='category-map-picker-canvas'
       style={styles.map}
       markerLat={markerLat}
       markerLng={markerLng}
-      provider={mapViewProvider}
       onMapPress={onGoogleMapPress}
       onMapIdle={onViewportBoundsCommit ? commitViewport : undefined}
     >
@@ -238,7 +250,7 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         return (
           <RnmMarker
             key={`pin-${p.id}`}
-            coordinate={{ latitude: p.latitude, longitude: p.longitude }}
+            point={{ lat: p.latitude, lon: p.longitude }}
             anchor={isCluster ? MAP_CLUSTER_BUBBLE_ANCHOR : MAP_PRICE_BUBBLE_MARKER_ANCHOR}
             tracksViewChanges={false}
             onPress={() => onSelectListingPin?.(p.id)}
@@ -256,12 +268,9 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         );
       })}
       <RnmMarker
-        coordinate={{ latitude: markerLat, longitude: markerLng }}
+        point={{ lat: markerLat, lon: markerLng }}
         anchor={MAP_PICKER_PICK_POINT_ANCHOR}
-        draggable
-        onDragEnd={(e) =>
-          onPickCoordinate(e.nativeEvent.coordinate.latitude, e.nativeEvent.coordinate.longitude)
-        }
+        onPress={() => onPickCoordinate(markerLat, markerLng)}
         tracksViewChanges={false}
       >
         <MapPickerPickPointMarker accessibilityHint={formattedMarkerLocationLabel} />
@@ -354,6 +363,10 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         markerCardStack={markerCardStack}
         cardWidth={cardWidth}
         emptyMediaLabel={vm.mapCardNoPhotoLabel}
+        callLabel={vm.mapCardCallLabel}
+        chatLabel={vm.mapCardChatLabel}
+        title={vm.mapCardFallbackTitle}
+        addressLine={vm.mapCardFallbackAddressLine}
         onMarkerCardIndexChange={onMarkerCardIndexChange}
       />
     </View>

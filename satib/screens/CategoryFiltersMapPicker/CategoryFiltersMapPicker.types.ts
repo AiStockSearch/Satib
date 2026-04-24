@@ -31,6 +31,10 @@ export type CategoryFiltersMapPickerViewModel = {
   mapTopBarSearchPlaceholder: string;
   mapTopBarFilterAccessibilityLabel: string;
   mapCardNoPhotoLabel: string;
+  mapCardCallLabel: string;
+  mapCardChatLabel: string;
+  mapCardFallbackTitle: string;
+  mapCardFallbackAddressLine: string;
 };
 
 export type MapFocusPulse = {

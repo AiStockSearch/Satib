@@ -20,7 +20,7 @@ import { formatListingPriceText } from '@/utils/formatPrice';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, Linking, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
+import { Marker as YamapMarker, Yamap, type YamapRef } from 'react-native-yamap-plus';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createMapService, type MapService } from '@/core/maps/fabric';
 import { useDetailsMapListingsStream } from './hooks/useDetailsMapListingsStream';
@@ -28,6 +28,8 @@ import { useDetailsMapCard } from './hooks/useDetailsMapCard';
 import { s, vs } from '@/utils/scale';
 import { SvgXml } from 'react-native-svg';
 type Props = NativeStackScreenProps<AppStackParamList, 'DetailsMap'>;
+const MapView = Yamap as unknown as React.ComponentType<any>;
+const Marker = YamapMarker as unknown as React.ComponentType<any>;
 
 const arrowLeftIcon = `
 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -307,12 +309,12 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   const mapLongitude = hasActiveCoords
     ? safeLongitude
     : (lastValidCoordsRef.current?.longitude ?? fallbackLongitude);
-  const mapRef = useRef<MapView | null>(null);
+  const mapRef = useRef<YamapRef | null>(null);
   const mapServiceRef = useRef<MapService | null>(null);
   if (!mapServiceRef.current) {
     mapServiceRef.current = createMapService({
       debugScreen: 'DetailsMap',
-      debugEngineKind: 'react-native-maps',
+      debugEngineKind: 'react-native-yamap-plus',
     });
   }
   const mapService = mapServiceRef.current;
@@ -580,12 +582,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     mapService.enqueuePostReadyRequest({
       id: 'details-map-focus-marker',
       run: () => {
-        mapRef.current?.animateCamera(
-          {
-            center: { latitude: mapLatitude, longitude: mapLongitude },
-          },
-          { duration: 280 },
-        );
+        mapRef.current?.setCenter?.({ lat: mapLatitude, lon: mapLongitude }, 15);
       },
     });
   }, [effectiveItemId, mapLatitude, mapLongitude, mapService]);
@@ -683,17 +680,16 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           style={styles.map}
           mapPadding={mapPadding}
           initialRegion={{
-            latitude: mapLatitude,
-            longitude: mapLongitude,
-            latitudeDelta: 0.012,
-            longitudeDelta: 0.012,
+            lat: mapLatitude,
+            lon: mapLongitude,
+            zoom: 15,
           }}
-          onMapReady={() => {
+          onMapLoaded={() => {
             mapService.markMapReady();
             mapService.flushPostReadyRequests();
             uiLogInfo('details_map.map.ready', { itemId: effectiveItemId });
           }}
-          onPress={() => {
+          onMapPress={() => {
             uiLogInfo('details_map.map.tap', {
               itemId: effectiveItemId,
               imagesExpanded: isImagesExpanded,
@@ -709,7 +705,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
               return (
                 <Marker
                   key={m.id}
-                  coordinate={{ latitude: m.displayLat, longitude: m.displayLng }}
+                  point={{ lat: m.displayLat, lon: m.displayLng }}
                   draggable={false}
                   anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
                   onPress={() => onPressStreamMarker(m.id)}
@@ -720,7 +716,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
             })
             : (
               <Marker
-                coordinate={{ latitude: mapLatitude, longitude: mapLongitude }}
+                point={{ lat: mapLatitude, lon: mapLongitude }}
                 draggable={false}
                 anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
                 onPress={onPressSingleMarker}

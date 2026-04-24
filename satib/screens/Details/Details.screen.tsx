@@ -102,6 +102,8 @@ export const DetailsView = memo(function DetailsView({
     ]
   );
 
+  console.log('detailsOverlayMode', detailsOverlayMode);
+
   return (
     <>
       <AppHeader
@@ -115,6 +117,11 @@ export const DetailsView = memo(function DetailsView({
       <View style={styles.body}>
         <WrapperOverlayScreenState
           mode={detailsOverlayMode}
+          customStyles={{
+            backgroundColor: colorsConstants.mainColor.background,
+            width: '100%',
+            flex:1
+          }}
           title={{
             initialLoading: {
               title: detailsOverlayCopy.initialLoadingTitle,

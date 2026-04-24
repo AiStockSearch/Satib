@@ -1,7 +1,7 @@
 import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
-import MapView, { Marker, type Camera, type MapPressEvent, type Region } from 'react-native-maps';
+import { Marker as YamapMarker, Yamap, type YamapRef } from 'react-native-yamap-plus';
 
 import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
 import { RealtyMarker, RealtyMarkerBubble } from '@/components/Molecules/RealtyMarker';
@@ -10,6 +10,30 @@ import { uiLogInfo } from '@/core/logger';
 import { clusterListingPinsAdaptive, mapDebugInfo } from '@/core/maps/fabric';
 
 import { buildRegionFromCoordinate, isGesturePressBlocked } from './RealtyMapCanvas.helpers';
+
+type Camera = {
+  center?: { latitude: number; longitude: number };
+  zoom?: number;
+  pitch?: number;
+  heading?: number;
+};
+
+type Region = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
+
+type MapPressEvent = {
+  nativeEvent: {
+    coordinate?: { latitude: number; longitude: number };
+    point?: { lat: number; lon: number };
+  };
+};
+
+const MapView = Yamap as unknown as React.ComponentType<any>;
+const Marker = YamapMarker as unknown as React.ComponentType<any>;
 
 function resolveClusterLabelFromMemberIds(memberIds: string[], markers: RealtyMapMarkerItem[]): string {
   let minPrice: number | null = null;
@@ -78,7 +102,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
     },
     ref,
   ) {
-    const internalMapRef = useRef<MapView | null>(null);
+    const internalMapRef = useRef<YamapRef | null>(null);
     const skipNextMapPressRef = useRef(false);
     const isPanGestureRef = useRef(false);
     const markerPressResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -105,22 +129,28 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
     const animateToCoordinate = useCallback(
       (coordinate: RealtyMapCoordinate, durationMs = 350) => {
         const nextRegion = buildRegionFromCoordinate(currentRegionRef.current, coordinate);
-        internalMapRef.current?.animateToRegion(nextRegion, durationMs);
+        internalMapRef.current?.setCenter?.({ lat: nextRegion.latitude, lon: nextRegion.longitude }, 14);
       },
       [],
     );
 
     const animateToRegion = useCallback((region: Region, durationMs = 350) => {
-      internalMapRef.current?.animateToRegion(region, durationMs);
+      void durationMs;
+      internalMapRef.current?.setCenter?.({ lat: region.latitude, lon: region.longitude }, 14);
     }, []);
 
     const animateCamera = useCallback((camera: Partial<Camera>, durationMs = 180) => {
-      internalMapRef.current?.animateCamera(camera, { duration: durationMs });
+      void durationMs;
+      const center = camera.center;
+      if (center) {
+        internalMapRef.current?.setCenter?.({ lat: center.latitude, lon: center.longitude }, camera.zoom ?? 14);
+      } else if (typeof camera.zoom === 'number') {
+        internalMapRef.current?.setZoom?.(camera.zoom);
+      }
     }, []);
 
     const getCamera = useCallback(async (): Promise<Camera | null> => {
-      const camera = await internalMapRef.current?.getCamera?.();
-      return camera ?? null;
+      return null;
     }, []);
     const getCurrentRegion = useCallback((): Region | null => currentRegionRef.current ?? null, []);
 
@@ -129,10 +159,9 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
         return;
       }
 
-      internalMapRef.current?.fitToCoordinates(coordinates, {
-        animated: true,
-        edgePadding: { top: 48, right: 48, bottom: 48, left: 48 },
-      });
+      internalMapRef.current?.fitMarkers?.(
+        coordinates.map((coordinate) => ({ lat: coordinate.latitude, lon: coordinate.longitude }))
+      );
     }, []);
 
     useImperativeHandle(
@@ -225,7 +254,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
           ref={internalMapRef}
           style={style}
           testID={testID}
-          initialRegion={initialRegion}
+          initialRegion={{ lat: initialRegion.latitude, lon: initialRegion.longitude, zoom: 14 }}
           scrollEnabled
           zoomEnabled
           zoomTapEnabled={false}
@@ -234,13 +263,23 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
           onPanDrag={() => {
             isPanGestureRef.current = true;
           }}
-          onMapReady={onMapReady}
-          onPress={(event: MapPressEvent) => {
+          onMapLoaded={onMapReady}
+          onMapPress={(event: MapPressEvent) => {
             if (isGesturePressBlocked({ isPanGesture: isPanGestureRef.current, skipMapPress: skipNextMapPressRef.current })) {
               isPanGestureRef.current = false;
               return;
             }
-            const targetCoordinate = event.nativeEvent.coordinate;
+            const point = event.nativeEvent.coordinate ??
+              (event.nativeEvent.point
+                ? {
+                    latitude: event.nativeEvent.point.lat,
+                    longitude: event.nativeEvent.point.lon,
+                  }
+                : undefined);
+            if (!point) {
+              return;
+            }
+            const targetCoordinate = point;
             animateToCoordinate(targetCoordinate);
             onMapPress?.(targetCoordinate);
           }}
@@ -270,7 +309,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
               return (
                 <Marker
                   key={`cluster-${pin.id}`}
-                  coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
+                  point={{ lat: pin.latitude, lon: pin.longitude }}
                   onPress={() => {
                     markClusterOrMarkerPress();
                     mapDebugInfo('marker.pressed', {
@@ -295,7 +334,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasHandle, RealtyMapCanvasPr
             return (
               <Marker
                 key={`marker-${marker.listingId}`}
-                coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
+                point={{ lat: marker.latitude, lon: marker.longitude }}
                 onPress={() => {
                   markClusterOrMarkerPress();
                   mapDebugInfo('marker.pressed', {

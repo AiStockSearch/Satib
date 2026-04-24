@@ -1,7 +1,22 @@
 import type { RefObject } from 'react';
-import type MapView from 'react-native-maps';
 
 import { vs } from '@/utils/scale';
+
+type MapView = {
+  fitToCoordinates: (
+    coordinates: ReactNativeMapCoordinate[],
+    options: { edgePadding: { top: number; bottom: number; left: number; right: number }; animated: boolean }
+  ) => void;
+  animateToRegion: (
+    region: {
+      latitude: number;
+      longitude: number;
+      latitudeDelta: number;
+      longitudeDelta: number;
+    },
+    durationMs?: number
+  ) => void;
+};
 
 /** Минимальная пара широта/долгота для imperative API `react-native-maps`. */
 export type ReactNativeMapCoordinate = Readonly<{ latitude: number; longitude: number }>;

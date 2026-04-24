@@ -1,4 +1,5 @@
 export type {
+  GeoPoint,
   LocationAddressParts,
   LocationAddressProvider,
   ResolveAddressFromLatLngOptions,

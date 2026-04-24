@@ -1,5 +1,10 @@
 export type LocationAddressProvider = 'backend' | 'yandex' | 'osm' | 'expo' | 'fallback';
 
+export type GeoPoint = {
+  lat: number;
+  lng: number;
+};
+
 export type LocationAddressParts = {
   label: string;
   cityName?: string;

@@ -1,6 +1,6 @@
 import { memo, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import MapView, { Marker as RnmMarker } from 'react-native-maps';
+import { Marker, Yamap, type YamapRef } from 'react-native-yamap-plus';
 
 import { MapPriceBubbleMarker } from '@/components/Molecules/MapPriceBubbleMarker';
 import { MAP_PRICE_BUBBLE_MARKER_ANCHOR } from '@/components/Molecules/MapPriceBubbleMarker/MapPriceBubbleMarker.styles';
@@ -22,25 +22,27 @@ export type MarketingMapBlockProps = {
 export const MarketingMapBlock = memo(function MarketingMapBlock({
   testID,
 }: MarketingMapBlockProps) {
-  const mapRef = useRef<MapView | null>(null);
+  const mapRef = useRef<YamapRef | null>(null);
   const mapServiceRef = useRef(
     createMapService({
       debugScreen: 'MarketingMapBlock',
-      debugEngineKind: 'react-native-maps',
+      debugEngineKind: 'react-native-yamap-plus',
     }),
   );
   const [state, setState] = useState<MarketingMapOfficeMarker | undefined>(undefined);
   const mapEngineAdapter = useMemo(
     () =>
       createMapEngineAdapter({
-        kind: 'react-native-maps',
-        getReactNativeMap: () => mapRef.current as unknown as {
-          animateToRegion: MapView['animateToRegion'];
-          fitToCoordinates: MapView['fitToCoordinates'];
-          getCamera: MapView['getCamera'];
-          animateCamera: MapView['animateCamera'];
-          getMapBoundaries: MapView['getMapBoundaries'];
-        } | null,
+        kind: 'react-native-yamap-plus',
+        getYamapMap: () =>
+          mapRef.current as unknown as {
+            setCenter?: (center: { lat: number; lon: number }, zoom?: number) => void;
+            fitAllMarkers?: (points: Array<{ lat: number; lon: number }>) => void;
+            getVisibleRegion?: () => Promise<{
+              topLeft?: { lat: number; lon: number };
+              bottomRight?: { lat: number; lon: number };
+            } | null>;
+          },
       }),
     [],
   );
@@ -75,20 +77,24 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
 
   return (
     <View style={[styles.root]} testID={testID}>
-      <MapView
+      <Yamap
         ref={mapRef}
         testID={testID ? `${testID}-rnm-map` : undefined}
         style={styles.mapFill}
-        onMapReady={onMapReady}
-        rotateEnabled={false}
-        pitchEnabled={false}
-        toolbarEnabled={false}
+        initialRegion={{
+          lat: MARKETING_MAP_OFFICE_MARKERS[0]?.latitude ?? 55.7558,
+          lon: MARKETING_MAP_OFFICE_MARKERS[0]?.longitude ?? 37.6176,
+          zoom: 12,
+        }}
+        onMapLoaded={onMapReady}
+        rotateGesturesDisabled
+        tiltGesturesDisabled
       >
         {MARKETING_MAP_OFFICE_MARKERS.map((item, index) => (
-          <RnmMarker
+          <Marker
             key={[item.latitude, item.longitude].join('-')}
             testID={testID ? `${testID}-marker-${index}` : undefined}
-            coordinate={item}
+            point={{ lat: item.latitude, lon: item.longitude }}
             onPress={() => {
               if (state?.latitude === item.latitude && state?.longitude === item.longitude) return;
               mapServiceRef.current.enqueuePostReadyRequest({
@@ -106,7 +112,6 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
               });
             }}
             anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-            tracksViewChanges={false}
           >
             <View pointerEvents='none' collapsable={false}>
               <MapPriceBubbleMarker
@@ -115,9 +120,9 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
                 testID={testID ? `${testID}-rnm-bubble` : undefined}
               />
             </View>
-          </RnmMarker>
+          </Marker>
         ))}
-      </MapView>
+      </Yamap>
       {state?.address ? (
         <MarketingMapCaption caption={state.address} testID={testID ? `${testID}-caption` : undefined} />
       ) : null}

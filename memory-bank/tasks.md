@@ -1,8 +1,136 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-flow-context-promotion-calculator-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-step1-modals-locale-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-icons-toggle-2026-04-13`** *(ARCHIVED 2026-04-14)*
-**Updated**: 2026-04-22 — **`/reflect` `details-complaint-submit-contract-alignment-2026-04-22`** (Level 2, complaints payload contract aligned to backend `objectType/objectId/reason`; Details report flow decoupled from chat fallback copy; targeted tests + runtime API probe green) **|** 2026-04-22 — **`/van` `listing-location-snapshot-rollout-2026-04-22`** (source: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, complexity: Level 2, route: `/plan`, focus: persisted `locationSnapshot` rollout for `CreateListing/Home/HomeSearch/Details`) **|** 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
+**Updated**: 2026-04-24 — **`/van` `mobile-release-fastlane-secrets-hardening-2026-04-24`** (source: `@Untitled-1 (1-130)` + follow-up priority уточнение, complexity: Level 3, route: RFC-first `/step1_business`, focus: единое изолированное secret-storage вне доступа AI tools/cloud/git + безопасная ссылка на секреты в build-time для iOS/Android release pipeline) **|** 2026-04-22 — **`/reflect` `details-complaint-submit-contract-alignment-2026-04-22`** (Level 2, complaints payload contract aligned to backend `objectType/objectId/reason`; Details report flow decoupled from chat fallback copy; targeted tests + runtime API probe green) **|** 2026-04-22 — **`/van` `listing-location-snapshot-rollout-2026-04-22`** (source: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, complexity: Level 2, route: `/plan`, focus: persisted `locationSnapshot` rollout for `CreateListing/Home/HomeSearch/Details`) **|** 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
 **Updated**: 2026-04-16 — **`/reflect` `faq-grouped-my-profile-2026-04-16`** (Level 2, grouped `my-profile` nested accordion + mode-based FAQ contract + grouped-aware search/filter/tests)
+
+## VAN init (2026-04-24) — `mobile-release-fastlane-secrets-hardening-2026-04-24`
+
+- [x] Source context: `/van @Untitled-1 (1-130)` — запрос на боевой automation-flow для mobile релизов: Fastlane setup (iOS TestFlight + Android release lane), базовые ignore-политики для секретов (`.gitignore`/`.cursorignore`) и pre-commit gate на утечки.
+- [x] Complexity: **Level 3** (кросс-платформенный release/devops поток + security architecture boundary: единое хранилище секретов, ограничения доступа AI/cloud/git, build-time инъекция для iOS/Android и CI).
+- [x] Route decision: **RFC-first** — scope содержит открытые security/ops решения; следующий шаг: `/step1_business` → `/step2_scan` → `/step3_data` → `/step4_edge` → `/generate_rfc` → `/sync_rfc` → `/microtasks`.
+- [x] Business intent captured:
+  - сократить время ручного релиза до one-command lane для каждой платформы;
+  - снизить риск случайной утечки секретов в git и в индекс AI-ассистента;
+  - ввести базовую автоматическую защиту на этапе commit.
+- [x] Priority clarification (2026-04-24 follow-up):
+  - единое централизованное место для release-секретов/групп/доступов (вплоть до отдельной локальной папки/volume), недоступное для Cursor/Copilot/GitHub/облачных агентов;
+  - сборка должна брать секреты по ссылке/пути только в build-time, без хранения в репозитории.
+- [x] Scope draft for planning:
+  - Fastlane bootstrap: `ios/fastlane/Fastfile` (`beta` lane) + `android/fastlane/Fastfile` (`build_release`/`deploy_to_playstore` lane strategy);
+  - repository hygiene: ревизия `.gitignore`/`.cursorignore` на секреты мобильных сертификатов и env;
+  - secret scanning gate: внедрение pre-commit сканера (например, `gitleaks` или эквивалент) с fail-fast политикой;
+  - acceptance checks: smoke-run lanes + policy checks для секретов.
+- [x] Risks identified (for `/plan` детализацию):
+  - R1: lane-конфиг может не совпасть с фактическими `scheme`/gradle task names в текущем проекте;
+  - R2: прямой `sudo gem install` без pinning/repo-bundler может дать неповторяемое окружение между dev/CI;
+  - R3: слишком агрессивные secret-rules могут блокировать валидные commit-паттерны без baseline/allowlist;
+  - R4: отсутствие CI-secret inventory приведёт к “локально работает, CI падает” для signing/upload шагов.
+- [ ] Next command: **`/step1_business`** — зафиксировать бизнес/NFR/security ограничения и выбрать допустимую модель изолированного secret-storage (local vault path vs encrypted artifact vs CI-only secrets).
+- [x] **`/step1_business` (2026-04-24) — business/NFR decisions captured:**
+  - target secret storage: локальный каталог **`@.securuty`** (вне git, вне облачных синков, вне индекса AI tooling);
+  - primary scope v1: хранить только **signing secrets** (`.p12`, `.mobileprovision`, `.jks`, `google-services.json`, `GoogleService-Info.plist`);
+  - build-time contract: сборка читает секреты только по локальному пути/ссылке, без копирования в репозиторий;
+  - security intent: исключить доступ Cursor/Copilot/GitHub/Cloud agents к контейнеру секретов.
+- [ ] Open decision (step1): включать ли в тот же локальный контейнер release metadata/access groups, или держать их отдельно от signing secrets.
+- [x] **`/step2_scan` (2026-04-24) — Impact Analysis (codebase scan):**
+  - **Current build stack:** repo uses **Expo/EAS managed workflow** (`satib/eas.json`, `satib/EAS-SETUP.md`), with no committed native signing config files (`android/*.gradle`, `*.properties`, `ios/*.xcconfig` not present in tracked tree).
+  - **Secret exposure surfaces found:**
+    - ignore policy files: `.gitignore`, `satib/.gitignore`, `.cursorignore`, `.agentignore`;
+    - runtime/env docs: `satib/docs/maps-keys.md`, `satib/.env.local.example`, `satib/app.config.ts` (`EXPO_PUBLIC_*` usage);
+    - process docs: `satib/EAS-SETUP.md` (credential upload/build guidance).
+  - **Critical observation:** `EXPO_PUBLIC_*` keys in `app.config.ts` are client-exposed by design; signing secrets must not flow through this channel.
+  - **Integration impact points for `@.securuty`:**
+    - local pre-build/validation script layer (read-only path to `@.securuty`);
+    - local release wrapper commands (inject env path refs only, no file copy to repo);
+    - optional CI bridge (CI secrets mapped independently; no dependency on local path in cloud runs).
+  - **Files/modules likely to change in build phase:** `.gitignore`, `.cursorignore`, `.agentignore`, `satib/.gitignore`, `satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`, new local scripts under `satib/scripts/*` (path guards + preflight).
+  - **Step2 risks captured:**
+    - R5: ambiguity in local-folder boundary (`@.securuty` inside/outside workspace) can still expose via IDE indexing if path is not excluded globally;
+    - R6: mixing signing secrets with `EXPO_PUBLIC_*` env flow may accidentally leak into client bundle;
+    - R7: EAS cloud builds cannot read local filesystem paths, so local-only model requires explicit split policy for local vs CI.
+- [ ] Backlog candidate `[discovered-by: step2_scan]`: добавить policy-check script, который fail-fast проверяет, что signing файлы отсутствуют в repo/worktree и доступны только по `@.securuty` path.
+- [x] **`/step3_data` (2026-04-24) — Data contracts and flow design:**
+  - **Canonical storage model:** `@.securuty/signing/` как единственный SoT для локальных signing secrets; repo содержит только path references и policy docs, без бинарных секретов.
+  - **Secret manifest contract (local-only, non-committed):**
+    - file: `@.securuty/manifest.json` (или `manifest.local.json`);
+    - schema draft:
+      - `version: string`
+      - `profiles: { development|preview|production: ProfileSecretSet }`
+      - `ProfileSecretSet: { iosP12Path?, iosProvisionPath?, androidJksPath?, googleServicesJsonPath?, googleServiceInfoPlistPath? }`
+      - `checksums?: { [secretKey]: sha256 }` (optional integrity guard).
+  - **Path-reference contract (repo-safe):**
+    - environment variable pointer only, e.g. `SATIB_SIGNING_MANIFEST_PATH=/absolute/path/to/@.securuty/manifest.json`;
+    - no raw secret bytes in env, no base64 blobs in committed scripts;
+    - scripts read manifest path at runtime, validate existence/permissions, then map files to build tool inputs.
+  - **Local flow lifecycle:**
+    1) user sets `SATIB_SIGNING_MANIFEST_PATH`;
+    2) preflight script validates manifest schema + file presence + extensions;
+    3) release wrapper injects file paths to local build command;
+    4) wrapper redacts absolute paths in logs.
+  - **CI flow contract (separated):**
+    - CI must not depend on local `@.securuty` path;
+    - CI uses platform-native secret store (EAS credentials / CI secrets) with equivalent logical fields;
+    - parity requirement: local manifest keys must map 1:1 to CI secret names (documented mapping table).
+  - **Performance/operational constraints:**
+    - preflight target runtime < 300ms for existence/schema checks;
+    - zero-copy policy for secrets (read path, do not duplicate into workspace);
+    - fail-fast on missing/invalid secret before expensive build starts.
+  - **New constraints discovered in step3:**
+    - C1: абсолютный путь к `@.securuty` чувствителен и должен редактироваться/маскироваться в debug output;
+    - C2: manifest schema versioning required, иначе migration между release profile contracts будет неуправляемой;
+    - C3: local manifest и CI secret naming drift создаст разъезд release behavior.
+- [ ] Backlog candidate `[discovered-by: step3_data]`: добавить `satib/scripts/validate-signing-manifest.(js|ts)` + `satib/scripts/check-secrets-boundary.(js|ts)` (schema + repo leak guard + log redaction checks).
+- [x] **`/step4_edge` (2026-04-24) — Edge Cases, failure handling, race conditions, acceptance criteria:**
+  - **Edge cases (functional/security):**
+    - E1: `SATIB_SIGNING_MANIFEST_PATH` не задан -> preflight завершает процесс с actionable ошибкой до запуска сборки.
+    - E2: путь задан, но файл отсутствует/недоступен (permission denied) -> fail-fast, без fallback к repo файлам.
+    - E3: manifest валиден как JSON, но отсутствуют обязательные ключи профиля (`production`/`preview`) -> fail-fast с указанием missing fields.
+    - E4: путь в manifest указывает на файл неправильного типа/расширения (например, `.txt` вместо `.p12`) -> fail-fast + typed validation error.
+    - E5: signing файл существует внутри workspace/repo вместо `@.securuty` -> leak guard блокирует сборку.
+    - E6: accidental stdout/stderr логирует абсолютный путь/секретный идентификатор -> redaction layer обязателен, raw-path запрещён.
+    - E7: одновременно локальная и CI-конфигурации активны -> deterministic precedence (CI mode игнорирует local manifest и наоборот).
+    - E8: профиль сборки запрошен, но секция профиля отсутствует в manifest -> fail-fast с перечислением доступных профилей.
+  - **Error handling policy:**
+    - P1: все ошибки preflight классифицируются (`ENV_MISSING`, `MANIFEST_NOT_FOUND`, `MANIFEST_INVALID`, `SECRET_PATH_VIOLATION`, `PROFILE_MISSING`, `PERMISSION_DENIED`);
+    - P2: сообщение об ошибке не содержит raw secret paths и содержимого файлов;
+    - P3: exit code non-zero единообразен для CI/local wrappers (скрипты не продолжают pipeline после preflight failure).
+  - **Potential race/concurrency conditions:**
+    - RACE-1: параллельные build jobs читают и изменяют один manifest одновременно -> manifest read-only во время build; любые mutations запрещены runtime-скриптом.
+    - RACE-2: rotate secrets в `@.securuty` во время активной сборки -> preflight фиксирует snapshot путей/checksum; при рассинхроне build abort.
+    - RACE-3: preflight и leak-check запускаются в разном порядке в разных wrapper scripts -> enforce deterministic chain: `boundary check -> manifest validate -> build`.
+  - **Degradation/operational behavior:**
+    - D1: при недоступности local storage build не деградирует в insecure mode, а останавливается;
+    - D2: CI окружение без local filesystem path использует только CI secret mapping (никаких silent локальных fallback).
+  - **Observability requirements:**
+    - O1: логировать только event-коды и profile (`secrets.preflight.started|failed|passed`, `secrets.boundary.violation`, `secrets.profile.selected`);
+    - O2: в логах маскировать чувствительные фрагменты путей (`/Users/.../@.securuty/***`).
+  - **Acceptance criteria (DoD for RFC):**
+    - A1: локальная сборка без `SATIB_SIGNING_MANIFEST_PATH` гарантированно блокируется до build start;
+    - A2: любой signing файл, попавший в workspace/repo, детектируется и блокирует pipeline;
+    - A3: local и CI pipelines имеют документированный и проверяемый mapping-паритет секретов;
+    - A4: ни один лог preflight/release wrapper не выводит raw-path к `@.securuty` и не содержит secret payload;
+    - A5: проверка edge-case matrix проходит для профилей `preview` и `production`.
+- [ ] Backlog candidate `[discovered-by: step4_edge]`: добавить automated test matrix для `validate-signing-manifest` (`missing env`, `bad json`, `wrong extension`, `repo leakage`, `profile mismatch`, `redaction`) и smoke-check в release wrapper.
+- [x] **`/generate_rfc` (2026-04-24)** — итоговый implementation RFC сохранён: `memory-bank/rfc/rfc-mobile-release-fastlane-secrets-hardening-2026-04-24.md` (Summary + Business Requirements + Scope/Impact + Data Contracts + Edge Cases + Execution Plan).
+- [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован: добавлены ADR/R&D ссылки, feature hub (`README/contracts/impact/test-matrix/runbook`), execution plan переведён в microtask table (M1..M10), coverage checklist доведён до self-contained состояния.
+- [ ] Backlog `[discovered-by: sync_rfc]`: определить отдельное постоянное local-хранилище для release metadata/access groups (вне `@.securuty/signing`) и policy на retention/доступ.
+- [ ] Next command: **`/microtasks`** — разложить M1..M10 в actionable build queue с owner/deps/status updates.
+
+### Microtasks — `mobile-release-fastlane-secrets-hardening-2026-04-24`
+
+| # | Microtask | Depends on | Owner | Status |
+|---|-----------|------------|-------|--------|
+| M1 | Define `manifest.json` schema `v1.0.0` | — | mobile-infra | [ ] |
+| M2 | Implement `validate-signing-manifest` | M1 | mobile-infra | [ ] |
+| M3 | Implement `check-secrets-boundary` | M1 | mobile-infra | [ ] |
+| M4 | Implement log redaction helper | M2,M3 | mobile-infra | [ ] |
+| M5 | Implement release wrapper (`boundary -> validate -> build`) | M2,M3,M4 | mobile-infra | [ ] |
+| M6 | Update ignore policies (`.gitignore/.cursorignore/.agentignore/satib/.gitignore`) | M3 | mobile-infra | [ ] |
+| M7 | Update setup docs (`satib/EAS-SETUP.md`, `satib/docs/maps-keys.md`) | M1,M5 | mobile-infra | [ ] |
+| M8 | Add local↔CI mapping table | M1 | mobile-infra | [ ] |
+| M9 | Add tests for validator/boundary/redaction | M2,M3,M4 | qa | [ ] |
+| M10 | Verification gate for `preview` and `production` | M5,M6,M7,M8,M9 | qa | [ ] |
 
 ## VAN init (2026-04-24) — `maps-yamap-plus-migration-unified-map-service-2026-04-24`
 

@@ -31,6 +31,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.satib.app',
+    minSdkVersion: 26,
     adaptiveIcon: {
       // Aligned with easyappicon `ic_launcher_background` (#ffffff) + foreground layer
       backgroundColor: '#E6F4FE',

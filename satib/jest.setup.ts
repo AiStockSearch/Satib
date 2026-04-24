@@ -236,7 +236,7 @@ jest.mock('react-native-yamap-plus', () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { Pressable, View } = require('react-native');
 
-  const YaMap = React.forwardRef(
+  const Yamap = React.forwardRef(
     ({ children, ...props }: { children?: unknown }, ref: unknown) => {
       React.useImperativeHandle(ref, () => ({
         fitAllMarkers: jest.fn(),
@@ -250,16 +250,17 @@ jest.mock('react-native-yamap-plus', () => {
   const Marker = ({ children, ...props }: { children?: unknown }) => {
     const markerProps = {
       ...props,
-      testID: props.testID ?? 'yamap-marker',
+      testID: props.testID ?? 'map-marker',
     };
     return React.createElement(Pressable, markerProps, children);
   };
 
   return {
     __esModule: true,
-    YaMap,
+    Yamap,
+    YaMap: Yamap,
     Marker,
-    default: YaMap,
+    default: Yamap,
   };
 }, { virtual: true });
 

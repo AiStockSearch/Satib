@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-22 (`/reflect` details-complaint-submit-contract-alignment-2026-04-22)  
+**Updated**: 2026-04-24 (`/sync_rfc` mobile-release-fastlane-secrets-hardening-2026-04-24)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-24) — `mobile-release-fastlane-secrets-hardening-2026-04-24`
+
+- **[ADR-20260424-local-signing-secrets-boundary-and-build-contract](decisions/adr-20260424-local-signing-secrets-boundary-and-build-contract.md)** — зафиксирован secure boundary: локальный `@.securuty` как единственный источник signing secrets, path-pointer контракт `SATIB_SIGNING_MANIFEST_PATH`, deterministic preflight chain и разделение local/CI secret контуров.
+
+### R&D (2026-04-24) — `mobile-release-fastlane-secrets-hardening-2026-04-24`
+
+- **2026-04-24** | `rnd-mobile-release-local-secrets-boundary-and-ci-contract-2026-04-24.md` | Рассмотрены local-only, CI-only и hybrid модели; выбран hybrid boundary (локальный secure container + CI-native secrets) с parity mapping и log redaction.
 
 ### ADR (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
 

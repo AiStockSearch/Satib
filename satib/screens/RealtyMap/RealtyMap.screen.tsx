@@ -1,7 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { Trans } from '@lingui/macro';
 import { StyleSheet, View } from 'react-native';
-import type { Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MapListingCardOverlay } from '@/components/Organisms/MapListingCardOverlay';
@@ -17,6 +16,13 @@ import {
   type RealtyMapCanvasProps,
 } from './components/RealtyMapCanvas/RealtyMapCanvas';
 import { RealtyMapCrashBoundary } from './components/RealtyMapCrashBoundary/RealtyMapCrashBoundary';
+
+type Region = {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+};
 
 type Props = {
   controller: RealtyMapController;

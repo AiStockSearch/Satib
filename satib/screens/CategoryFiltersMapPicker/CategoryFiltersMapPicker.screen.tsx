@@ -109,6 +109,10 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
             zoomInLabel: vm.zoomInLabel,
             zoomOutLabel: vm.zoomOutLabel,
             mapCardNoPhotoLabel: vm.mapCardNoPhotoLabel,
+            mapCardCallLabel: vm.mapCardCallLabel,
+            mapCardChatLabel: vm.mapCardChatLabel,
+            mapCardFallbackTitle: vm.mapCardFallbackTitle,
+            mapCardFallbackAddressLine: vm.mapCardFallbackAddressLine,
           }}
           zoomAnchor={zoomAnchor}
           onPickCoordinate={onPickFromMap}
