@@ -108,7 +108,7 @@
 - [x] **MAP-M17** — Extract `MapAddressPickerField` из `MapsSelectWizard/connected.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: search/open-address блок переиспользуемый и без screen duplication`.
 - [x] **MAP-M18** — Extract `MapAddressEditorModal` из `MapsSelectWizard/AddressModal.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: modal editor вынесен в global organism + подключен обратно`.
 - [x] **MAP-M19** — Extract `MapListingCardOverlay` из `RealtyMap.screen.tsx` selected-card блока. `deps: MAP-M6, MAP-M16` `tags: mobile-ui|tests` `DoD: listing card overlay reusable и отвязан от screen-local layout`.
-- [ ] **MAP-M21** — Cleanup/deletion gate: удалить legacy screen-local UI blocks. `deps: MAP-M9, MAP-M16, MAP-M17, MAP-M18, MAP-M19, MAP-M20` `tags: mobile-ui|cleanup|tests` `DoD: deletion list удалён, дубли не остались`.
+- [x] **MAP-M21** — Cleanup/deletion gate: удалить legacy screen-local UI blocks. `deps: MAP-M9, MAP-M16, MAP-M17, MAP-M18, MAP-M19, MAP-M20` `tags: mobile-ui|cleanup|tests` `DoD: deletion list удалён, дубли не остались`.
 
 #### Phase 4 — Logging, tests, verification gate
 

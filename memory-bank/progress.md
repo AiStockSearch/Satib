@@ -4523,3 +4523,18 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest core/maps/fabric/mapService.test.ts --runInBand --watchman=false`
   - Результат: **1/1 suite passed**, **8 tests passed**.
 - Следующий шаг `/build`: **MAP-M21** cleanup/deletion gate, затем **MAP-M10/M11/M12/M22** verification wave.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M21)
+
+- Закрыт **MAP-M21** (cleanup/deletion gate legacy screen-local UI):
+  - В `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.tsx` перенесена полная реализация модального редактора адреса (без re-export из screen слоя).
+  - Удалён legacy файл `satib/screens/CreateListing/components/MapsSelectWizard/AddressModal.tsx`.
+  - Тесты переведены на shared organism API:
+    - `satib/screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.order.test.ts`
+    - `satib/screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx`
+- Deletion gate check:
+  - Поиск по `screens/CreateListing/components/MapsSelectWizard/AddressModal` и `from '../AddressModal'` не вернул совпадений.
+- Verification:
+  - `pnpm --dir satib exec jest screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.order.test.ts screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx --runInBand --watchman=false`
+  - Результат: **3/3 suites passed**, **13 tests passed**.
+- Следующий шаг `/build`: **MAP-M10** (map debug logging helper + instrumentation), затем **MAP-M11/M12/M22** verification wave.
