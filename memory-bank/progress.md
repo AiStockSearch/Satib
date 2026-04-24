@@ -4494,3 +4494,16 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.order.test.ts --runInBand --watchman=false`
   - Результат: **3/3 suites passed**, **13 tests passed**.
 - Следующий шаг `/build`: **MAP-M19** (`MapListingCardOverlay` extraction), затем **MAP-M21** cleanup gate.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M19)
+
+- Закрыт **MAP-M19** (`MapListingCardOverlay` extraction):
+  - Добавлен глобальный organism:
+    - `satib/components/Organisms/MapListingCardOverlay/MapListingCardOverlay.tsx`
+    - `satib/components/Organisms/MapListingCardOverlay/index.ts`
+  - `satib/screens/RealtyMap/RealtyMap.screen.tsx` очищен от screen-local selected-card composition/state (`DetailsMapCardOverlayState`, `DetailsMapListingCard`, `ListingImageGalleryModal` + локальные favorite/gallery state handlers) и переведён на `MapListingCardOverlay`.
+  - Извлечённый organism инкапсулирует card/gallery/favorite поведение и принимает только необходимые данные/handlers (`selectedCard`, `selectedPoint`, `selectedListingId`, `onToggleFavorite`, `bottomInset`, `markerCount`, `isPointLoading`).
+- Verification:
+  - `pnpm --dir satib exec jest screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx --runInBand --watchman=false`
+  - Результат: **2/2 suites passed**, **12 tests passed**.
+- Следующий шаг `/build`: **MAP-M21** cleanup/deletion gate, затем MAP-M20/M10/M11/M12/M22 verification wave.
