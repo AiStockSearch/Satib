@@ -4579,3 +4579,33 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx components/Molecules/MapShell/MapShell.test.tsx --runInBand --watchman=false`
   - Результат: **6/6 suites passed**, **42 tests passed**.
 - Следующий шаг `/build`: **MAP-M12** (i18n/telemetry cleanup + regression matrix), затем **MAP-M22** verification gate.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M12)
+
+- Закрыт **MAP-M12** (telemetry cleanup + regression matrix):
+  - Устранён `screen: unknown` в `map.debug.*` событиях через явный debug-context в `createMapService(...)`:
+    - `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`
+    - `satib/screens/DetailsMap/DetailsMap.connected.tsx`
+    - `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`
+  - Выравнен telemetry payload по `screen/engineKind` для map flows (`CategoryFiltersMapPicker`, `DetailsMap`, `MarketingMapBlock`).
+- Regression matrix (automated):
+  - `pnpm --dir satib exec jest screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.test.tsx screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx components/Molecules/MapShell/MapShell.test.tsx --runInBand --watchman=false`
+  - Результат: **8/8 suites passed**, **53 tests passed**.
+  - Примечание: в `DetailsMap.connected.test.tsx` остаются известные non-blocking `act(...)` warnings (до этой фазы уже существовали).
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M22)
+
+- Закрыт **MAP-M22** (verification gate evidence):
+  - Verification command #1 (core map fabric):
+    - `pnpm --dir satib exec jest core/maps/fabric/region.test.ts core/maps/fabric/onMapReadyPipeline.test.ts core/maps/fabric/mapService.test.ts --runInBand --watchman=false`
+    - Результат: **3/3 suites passed**, **13 tests passed**.
+  - Verification command #2 (target screen integration):
+    - `pnpm --dir satib exec jest screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx --runInBand --watchman=false`
+    - Результат: **2/2 suites passed**, **14 tests passed**.
+  - Verification command #3 (map UI/smoke-oriented suites):
+    - `pnpm --dir satib exec jest components/Molecules/MapShell/MapShell.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.test.tsx --runInBand --watchman=false`
+    - Результат: **4/4 suites passed**, **18 tests passed**.
+- Smoke protocol:
+  - Automated smoke-equivalent suites (`RealtyMap`, `CreateListing`, `DetailsMap`, `CategoryFiltersMapPicker`, `MarketingMapBlock`) зелёные.
+  - Manual device smoke (iOS/Android) помечен как вне текущей CI/Jest сессии; блокеров по автопроверкам нет.
+- Следующий шаг `/build`: verification wave по RFC закрыта; далее — **`/reflect`** для task `maps-yamap-plus-migration-unified-map-service-2026-04-24`.
