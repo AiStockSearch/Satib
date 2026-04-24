@@ -4,6 +4,97 @@
 **Updated**: 2026-04-22 — **`/reflect` `details-complaint-submit-contract-alignment-2026-04-22`** (Level 2, complaints payload contract aligned to backend `objectType/objectId/reason`; Details report flow decoupled from chat fallback copy; targeted tests + runtime API probe green) **|** 2026-04-22 — **`/van` `listing-location-snapshot-rollout-2026-04-22`** (source: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, complexity: Level 2, route: `/plan`, focus: persisted `locationSnapshot` rollout for `CreateListing/Home/HomeSearch/Details`) **|** 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
 **Updated**: 2026-04-16 — **`/reflect` `faq-grouped-my-profile-2026-04-16`** (Level 2, grouped `my-profile` nested accordion + mode-based FAQ contract + grouped-aware search/filter/tests)
 
+## VAN init (2026-04-24) — `maps-yamap-plus-migration-unified-map-service-2026-04-24`
+
+- [x] Source context: `/van @Untitled-1:1-1129` — миграция `react-native-maps` → `react-native-yamap-plus` + унификация карты через общий `MapService`/factory слой, инвентаризация экранов/маркеров/map-функций, выравнивание BBOX/cluster и тестового покрытия.
+- [x] Complexity: **Level 4** (кросс-модульный refactor картографического стека, смена runtime API карты, риски Android/iOS parity, архитектурное решение по shared service и повторному использованию между экранами).
+- [x] Route decision: **RFC-first** (`/step1_business` → `/step2_scan` → `/step3_data` → `/step4_edge` → `/generate_rfc` → `/sync_rfc` → `/microtasks`), т.к. scope широкий и содержит открытые продуктовые/архитектурные вопросы.
+- [x] **`/step1_business` (2026-04-24)** — baseline business decisions зафиксированы: целевой map provider = **`react-native-yamap-plus`** (без мульти-engine fallback в первой волне), source-of-truth для map state/points = **централизованный shared store/service**.
+- [x] Open questions (step1 gate): закрыты ответом пользователя (provider strategy + centralized shared store/service).
+- [x] **`/step2_scan` (2026-04-24)** — выполнен impact analysis:
+  - **Runtime surfaces (`react-native-maps`)**: `components/Molecules/MapShell/MapShell.tsx` (auto `osm|rnm`), `screens/CategoryFiltersMapPicker/...MapCanvas.tsx` + `...MapEngine.tsx`, `screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx` (через `react-native-map-clustering`), `screens/DetailsMap/DetailsMap.connected.tsx`, `components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx`.
+  - **Shared map abstractions**: `core/maps/fabric/*` (`createMapEngineAdapter`, `types`, `pinFlow`, `pins`, `bounds`) — сейчас `MapEngineKind = 'react-native-maps'` и adapter жёстко заточен под RNM imperative API (`animateToRegion`, `fitToCoordinates`, `getMapBoundaries`, `getCamera`).
+  - **Imperative utility coupling**: `utils/reactNativeMapViewRef.ts` содержит helper-API только для RNM (`fitReactNativeMapToCoordinates`, `animateReactNativeMapToCoordinate`).
+  - **Test/mocks coupling**: глобальный mock `react-native-maps` в `satib/jest.setup.ts`; локальные моки в `RealtyMap`, `DetailsMap`, `CategoryFiltersMapPicker` тестах.
+  - **Dependency state**: `react-native-yamap-plus` уже установлен (`satib/package.json`), но активных runtime imports/use-cases в app-коде нет.
+  - **i18n/copy coupling**: строки с `react-native-maps` присутствуют в `locales/*.json` и hint-логике `CategoryFiltersMapPicker.connected.tsx`.
+- [x] Step2 risks identified:
+  - **R1 (High):** переход с RNM на YaMap затрагивает imperative-контракт (camera/region/bounds) и может сломать `MapShell`, `RealtyMapCanvas`, `DetailsMap`, `MarketingMapBlock`.
+  - **R2 (High):** кластеризация в `RealtyMapCanvas` завязана на `react-native-map-clustering` (RNM-based), требуется отдельная стратегия для `react-native-yamap-plus` + shared store/service.
+  - **R3 (Medium):** смешанный стек (`MapShell` с OSM WebView fallback) конфликтует с решением «provider only yamap-plus» и требует migration cutover policy.
+  - **R4 (Medium):** тестовая база жёстко мокает RNM; без адаптера тестов миграция даст массовые false-red.
+  - **R5 (Low/Medium):** локализованные provider-hints и telemetry events содержат RNM-терминологию; нужен copy/log contract update.
+- [x] **`/step3_data` (2026-04-24)** — data-first контракт и flow-драфт зафиксирован:
+  - **Canonical provider contract:** `MapEngineKind` расширяется до engine-agnostic enum с целевым runtime `yamap-plus`; `MapEngineAdapter` остаётся единым фасадом для screen-layer (`setCenter/fitBounds/zoom/getBounds`) + capability flags.
+  - **Shared service/store boundary (SoT):** единый `MapService` поверх `core/maps/fabric/*` + centralized state (`sourcePins`, `clusteredPins`, `selectedPinId`, `focusedPinId`, `viewportBounds`, `viewportCenter`, `markerCardStack`), базовый shape уже частично покрыт `pinController.types.ts` и `pinFlow.ts`.
+  - **Data contracts (markers/clusters/cards):**
+    - marker input: `MapRecommendationPinSource` -> normalized `ClusterableListingPin` (`buildRecommendationPinDataset`);
+    - cluster output: deterministic `pinId`, `byPinId`, `dropped(reason)` как диагностический канал;
+    - card stack VM: `MapMarkerCardStackVm` + machine events (`MARKER_PRESSED`, `MAP_PRESSED`, `CARD_INDEX_CHANGED`).
+  - **Camera/bounds lifecycle:**
+    - вход: user gesture, search candidate, my-location, external focus;
+    - трансформации: `MapEngineAdapter` + `centerOfBounds/visibleRegionToBounds`;
+    - выход: debounced viewport commit в centralized store и последующий query/filter pipeline.
+  - **Screen integration flow:** `CategoryFiltersMapPicker`, `CreateListing/MapsSelectWizard`, `RealtyMap`, `DetailsMap`, `MarketingMapBlock` переходят на единый service API без прямых RNM imperative helpers в screen-layer.
+  - **Test contract:** единый jest harness для map-engine adapter + shared store reducers/selectors (без прямой зависимости тестов экранов от RNM-specific mock surface).
+- [x] New constraints/dependencies discovered in step3:
+  - `react-native-map-clustering` (RNM-bound) конфликтует с целевым provider-only подходом и требует explicit replacement contract.
+  - Текущий `utils/reactNativeMapViewRef.ts` должен быть заменён/обёрнут engine-agnostic service API, иначе сохранится скрытая RNM-зависимость.
+  - Existing `pinFlow/pinController` already form nucleus of centralized model; migration должна reuse эти типы вместо параллельной store-модели.
+- [x] **`/step4_edge` (2026-04-24)** — edge cases, degradation, race conditions и acceptance criteria зафиксированы:
+  - **Edge case matrix (functional):**
+    - E1: пустой/битый marker dataset (`missing/invalid/out-of-bounds`) -> экран не падает, `dropped(reason)` логируется, интерактивность карты сохраняется.
+    - E2: дубли координат (stacked markers) -> deterministic jitter/group behavior без "скачков" между рендерами (reuse `detailsMapMarkerJitter` invariants).
+    - E3: переходы selected/focused pin при смене viewport/source pins -> `selectedPinId/focusedPinId` не остаются на удалённом pin после recluster.
+    - E4: bounds unavailable/engine lag (`getBounds()` null/late) -> безопасный debounce/skip без отправки невалидного viewport в query pipeline.
+    - E5: map not ready + early camera commands -> команды буферизуются/игнорируются детерминированно, без краша и без infinite retries.
+    - E6: theme/platform differences (iOS/Android) -> provider-only `yamap-plus` работает без legacy OSM/RNM fallback веток.
+  - **Failure & degradation scenarios:**
+    - F1: engine adapter method unsupported (fitBounds/zoom/getBounds) -> capability-guard + fallback strategy на service-уровне.
+    - F2: clustering backend/library unavailable -> graceful fallback to non-cluster pins с ограничением количества и явным UX/telemetry сигналом.
+    - F3: network/data latency в marker streams -> stale viewport/pin selection не должен перезаписывать актуальный user-intent.
+    - F4: telemetry/i18n drift -> provider labels/events остаются консистентными после cutover (нет RNM-specific copy).
+  - **Race conditions to close before build:**
+    - RACE-1: `SET_SOURCE_PINS` vs `SET_VIEWPORT` (pin controller) — порядок событий может приводить к transient mismatch visible vs selected; нужен deterministic reducer policy + tests.
+    - RACE-2: marker tap vs map press suppression (current `skipNextMapPressRef`) — исключить двойные переходы/сбросы выбора.
+    - RACE-3: async bounds commit debounce vs rapid camera moves — не допускать устаревшего bounds commit после нового viewport.
+    - RACE-4: selected marker focus vs stream item replacement (`DetailsMap`) — не терять актуальный `selectedId` при обновлении списка.
+  - **Observability requirements:**
+    - `map.engine.selected`, `map.engine.capability_missing`, `map.viewport.commit`, `map.pin.selection_changed`, `map.pin.cluster_fallback`, `map.dataset.drop_reason`, `map.race.guard_triggered`.
+    - Логировать `task_id`, `screen`, `engineKind`, `datasetCount`, `selectedPinId`, `boundsHash`.
+  - **Acceptance criteria (DoD for RFC):**
+    - A1: единый centralized map store/service покрывает `CategoryFiltersMapPicker`, `CreateListing`, `RealtyMap`, `DetailsMap`, `MarketingMapBlock` без прямого RNM imperative API.
+    - A2: все критичные map flows проходят regression matrix (map ready, marker tap, cluster select, zoom, fitBounds, recenter, back/forward navigation).
+    - A3: deterministic pin/jitter behavior подтверждён тестами (повторяемость координат + stable selection after data refresh).
+    - A4: при любых деградациях (bounds null, cluster unavailable, empty dataset) UI остаётся интерактивным и не блокирует пользовательский путь.
+    - A5: test harness на `yamap-plus` заменяет RNM-only mocks в ключевых suite.
+- [x] **`/generate_rfc` (2026-04-24)** — финальный implementation plan сохранён: `memory-bank/rfc/rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md`.
+- [x] **`/sync_rfc` (2026-04-24)** — RFC синхронизирован с детальным marker inventory, centralized map location, screen-level integration files, test matrix, feature hub, ADR/R&D ссылками.
+- [x] Open questions resolved in RFC sync:
+  - RealtyMap clustering strategy: **JS precluster bridge в wave 1**, native clustering evaluation after parity.
+  - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
+- [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M10) в атомарные build-микротаски с deps и owner.
+
+### Microtasks draft (from `/sync_rfc`, 2026-04-24)
+
+- [ ] **MAP-M1** — Engine contract v2 (`MapEngineKind` + `MapEngineAdapter` capabilities). `scope: shared|contracts|tests`
+- [ ] **MAP-M2** — `Yamap` adapter bridge в `core/maps/fabric`. `deps: MAP-M1` `scope: shared|mobile|tests`
+- [ ] **MAP-M3** — Centralized `MapService` (store + facade API). `deps: MAP-M1` `scope: shared|mobile|tests`
+- [ ] **MAP-M4** — Интеграция `CategoryFiltersMapPicker` на `MapService`. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
+- [ ] **MAP-M5** — Интеграция `CreateListing/MapShell`, removal dual-engine branch. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
+- [ ] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
+- [ ] **MAP-M7** — `RealtyMap` cluster migration (`react-native-map-clustering` replacement). `deps: MAP-M2, MAP-M3` `scope: mobile|perf|tests`
+- [ ] **MAP-M8** — Интеграция `MarketingMapBlock` через adapter/service helpers. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
+- [ ] **MAP-M9** — Unified jest harness for `yamap-plus`, remove RNM-only mocks from critical suites. `deps: MAP-M2, MAP-M4..MAP-M8` `scope: tests|dx`
+- [ ] **MAP-M10** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M4..MAP-M9` `scope: mobile|qa|observability`
+
+### Backlog `[discovered-by: step2_scan 2026-04-24]`
+
+- [ ] **Map engine contract v2 (RNM -> YaMap adapter)** — расширить `core/maps/fabric/types.ts` и adapter-контракт под `react-native-yamap-plus` (center/zoom/bounds/camera capabilities), сохранив единый interface для screen-layer. `scope: shared|mobile|contracts|tests` `[discovered-by: step2_scan]`
+- [ ] **RealtyMap clustering migration strategy** — выбрать и зафиксировать рабочую стратегию кластеризации для YaMap (native clustering vs JS precluster) вместо `react-native-map-clustering`, с performance gate и parity checklist. `scope: mobile|perf|architecture|tests` `[discovered-by: step2_scan]`
+- [ ] **Jest map harness migration** — добавить shared mock/harness для `react-native-yamap-plus` и перевести критичные map suites (`MapShell`, `CategoryFiltersMapPicker`, `RealtyMap`, `DetailsMap`) на единый test adapter. `scope: tests|mobile|dx` `[discovered-by: step2_scan]`
+- [ ] **Map provider copy/telemetry cleanup** — заменить RNM-specific provider hints/log keys на engine-agnostic или YaMap-specific формулировки в `locales/*` + connected screens. `scope: mobile|i18n|observability` `[discovered-by: step2_scan]`
+
 ## VAN init (2026-04-23) — `create-listing-wizard-promotion-ux-epic-2026-04-23`
 
 - [x] Source context: `/van` intake — единый эпик по флоу создания объявления + продвижение + инвестиционный слой (UI-Kit / Cosmos / GEST). Пункты 1–8 (адрес/модалка, контакты, alert заголовка, категории без «уточнения», publish bottom sheet, back на список объявлений, скрыть Reels/блог-превью, инверсия выбора объявления на шаге 2 продвижения); п.9 — качество экранов продвижения (UI-Kit → Cosmos → сценарные тесты).

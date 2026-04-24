@@ -1,10 +1,11 @@
 # Active Context
 
-**Updated:** 2026-04-23 (`/van` — **`create-listing-wizard-promotion-ux-epic-2026-04-23`**)
+**Updated:** 2026-04-24 (`/van` — **`maps-yamap-plus-migration-unified-map-service-2026-04-24`**)
 
 ## Current Focus
 
 - 🚧 **RFC 2026-04-23:** **`create-listing-wizard-promotion-ux-epic-2026-04-23`** — **`/build` Phase 1 закрыт** (CL-PUX-A5, A8, A9): bottom sheet confirm publish + keyboard dismiss; back с продвижения на `Advertisement`; выбор объявлений ADR-PUX-3 + API-guard + toast. **Следующий шаг:** **`/build` Phase 1b** (A1–A2 карта) и Phase 2 (A6–A7); A3–A4 — после ответа продукта.
+- 🚧 **RFC SYNCED 2026-04-24:** **`maps-yamap-plus-migration-unified-map-service-2026-04-24`** — RFC обновлён до self-contained вида: marker inventory (перенос/удаление), centralized map location и конкретные integration file touch points, детальный test matrix, feature hub (`features/.../README|contracts|impact|test-matrix|runbook`), ADR + R&D. Открытые вопросы закрыты (JS precluster wave1 + screen-level flags). **Следующий шаг:** **`/microtasks`** (атомизация MAP-M1..MAP-M10 перед `/build`).
 - ✅ **GEO backend migration 2026-04-23:** **`create-listing-geo-backend-yandex-replacement-2026-04-23`** — RFC `memory-bank/rfc/rfc-create-listing-geo-backend-yandex-replacement-2026-04-23.md`, build CL-GEO-B1–B7 + observability; **осталось:** `/reflect` (и при необходимости `/archive`).
 
 - ✅ **REFLECTED 2026-04-22:** **`details-complaint-submit-contract-alignment-2026-04-22`** (Level 2) — устранён complaints submit regression в `Details`: fallback copy развязан от chat-domain, `complaintsApi` переведён на runtime-контракт (`objectType/objectId/reason`), builder payload обновлён, таргетные tests green, runtime API probe подтверждает `201` для нового shape. **Reflection:** `memory-bank/reflection/reflection-details-complaint-submit-contract-alignment-2026-04-22.md` · **ADR:** `memory-bank/decisions/adr-20260422-details-complaint-submit-contract-alignment.md` · **R&D:** `memory-bank/creative/rnd-details-complaint-submit-contract-alignment-2026-04-22.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-details-complaint-submit-contract-alignment-2026-04-22.md`. **Следующий шаг:** при необходимости `/archive` для этого инкремента или возврат к приоритету `listing-location-snapshot-rollout-2026-04-22` (`/plan`).

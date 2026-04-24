@@ -1,0 +1,43 @@
+# ADR: Map Service + Yamap Plus Single Provider
+
+**Date:** 2026-04-24  
+**Status:** Accepted  
+**RFC:** `memory-bank/rfc/rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md`  
+**Task ID:** `maps-yamap-plus-migration-unified-map-service-2026-04-24`
+
+## Context
+
+Картографический слой распределен по нескольким экранам и завязан на `react-native-maps` imperative API и локальные screen-level состояния.
+
+Нужно:
+
+- перейти на `react-native-yamap-plus`,
+- унифицировать camera/bounds/pin/cluster поведение,
+- снизить риск регрессий при обновлениях marker datasets.
+
+## Decision
+
+1. В wave 1 использовать только `react-native-yamap-plus` как map provider.
+2. Ввести единый centralized `MapService` как source of truth для map state.
+3. Не создавать новый параллельный map-domain; расширять `satib/core/maps/fabric/*`.
+4. Для `RealtyMap` в wave 1 использовать JS precluster bridge (вместо немедленного native clustering), затем переоценить native path.
+5. Выполнять staged rollout через screen-level feature flags для безопасного cutover/rollback.
+
+## Consequences
+
+### Positive
+
+- Единый map API для экранов.
+- Прозрачный контроль деградаций через capability flags.
+- Предсказуемый rollback на уровне конкретного экрана.
+
+### Negative / Tradeoffs
+
+- Временный рост сложности из-за coexistence migration code.
+- JS precluster может быть менее эффективен на high-density datasets до native-оптимизации.
+
+## Required follow-up
+
+- Реализовать microtasks M1-M10 из RFC.
+- Перевести map-тесты с RNM mocks на unified yamap harness.
+- Удалить legacy RNM helper/mocks после завершения migration gates.

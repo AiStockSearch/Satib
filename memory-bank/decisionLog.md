@@ -1,8 +1,28 @@
 # Decision Log
 
-**Updated**: 2026-04-22 (`/rnd` listing-location-persistence-and-cache-validation-2026-04-22 addendum)  
+**Updated**: 2026-04-22 (`/reflect` details-complaint-submit-contract-alignment-2026-04-22)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
+
+- **[ADR-20260422-details-complaint-submit-contract-alignment](decisions/adr-20260422-details-complaint-submit-contract-alignment.md)** — зафиксировано выравнивание complaints submit контракта в `Details` по runtime backend (`objectType/objectId/reason`) с удалением legacy полей `type/text` и разделением complaints/chat fallback copy.
+
+### R&D (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
+
+- **2026-04-22** | `rnd-details-complaint-submit-contract-alignment-2026-04-22.md` | Сравнены 3 подхода (UI-only, contract-first, dual-shape fallback); выбран Option 2 — contract-first alignment + targeted tests.
+
+### Reflection (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
+
+- **Reflection:** `memory-bank/reflection/reflection-details-complaint-submit-contract-alignment-2026-04-22.md` — устранён details complaints regression: исправлены copy boundaries и payload shape, подтверждён runtime `201` для нового request contract. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-details-complaint-submit-contract-alignment-2026-04-22.md`.
+
+### Archive (2026-04-22) — `location-kit-unified-history-cache-2026-04-22`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-22T2350-location-kit-unified-history-cache-2026-04-22/README.md` — archived unified `location-kit` history-cache policy rollout (typed `LocationCacheStore` + singleton config + reverse/forward history integration) with snapshots reflection/ADR/R&D/cursor/tasks/progress and targeted verify run.
+
+### ADR (2026-04-22) — `location-kit-unified-history-cache-2026-04-22`
+
+- **[ADR-20260422-location-kit-unified-history-cache](decisions/adr-20260422-location-kit-unified-history-cache.md)** — принята единая cache policy для `location-kit` через typed `LocationCacheStore` (TTL/LRU/dedup/schemaVersion) и singleton configuration для history path.
 
 ### R&D addendum (2026-04-22) — `listing-location-persistence-and-cache-validation-2026-04-22`
 
@@ -1536,6 +1556,15 @@
 ## 2026-04-22
 
 - `rnd-listing-location-persistence-and-cache-validation-2026-04-22.md` | `CreateListing` + `Home/HomeSearch` + `Details`: рекомендован Option 2 — persisted listing-level `locationSnapshot` как SoT для `lat/lng + address`, с обязательной валидацией соответствия перед submit.
+- `adr-20260422-location-kit-unified-history-cache.md` — принято решение унифицировать history-кэш `location-kit` через единый singleton policy (`LocationCacheStore` + TTL/LRU/dedup) для reverse/forward путей вместо разрозненных map-level cache.
+
+---
+
+## 2026-04-24
+
+- `rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` — `/sync_rfc` обновил RFC до self-contained: marker inventory, centralized map service location, touch points интеграции, test matrix, rollout runbook, feature hub links.
+- `adr-20260424-map-service-yamap-plus-single-provider.md` — принято решение: provider only `react-native-yamap-plus`, centralized `MapService` как SoT, JS precluster bridge для RealtyMap в wave 1, screen-level feature flags для rollout/rollback.
+- `rnd-20260424-map-markers-and-clustering-migration-strategy.md` — выбран Option 2 (JS precluster wave 1), с post-parity оценкой native clustering.
 
 ---
 
