@@ -81,6 +81,42 @@ describe('mapService', () => {
     expect(service.getState().markerCardStack.isVisible).toBe(false);
   });
 
+  it('selects pin when marker exists', () => {
+    const service = createMapService({
+      initialPins: [
+        { id: 'pin-a', latitude: 41.3, longitude: 69.2, priceLabel: '1' },
+      ],
+    });
+
+    const result = service.handleMarkerInteraction({
+      pinId: 'pin-a',
+      fallbackCenter: { lat: 41.3, lng: 69.2 },
+    });
+
+    expect(result).toEqual({ mode: 'marker' });
+    expect(service.getState().selectedPinId).toBe('pin-a');
+    expect(service.getState().focusedPinId).toBe('pin-a');
+  });
+
+  it('falls back to initial region when marker is missing', () => {
+    const service = createMapService();
+    service.bootstrapMyPinInitialCoordinate({ fallback: { lat: 40.1, lng: 71.2 } });
+
+    const result = service.handleMarkerInteraction({
+      pinId: 'missing-pin',
+      routeCoordinate: null,
+      cachedLocation: null,
+      fallbackCenter: { lat: 39, lng: 70 },
+    });
+
+    expect(result.mode).toBe('fallback');
+    if (result.mode === 'fallback') {
+      expect(result.region.latitude).toBe(40.1);
+      expect(result.region.longitude).toBe(71.2);
+    }
+    expect(service.getState().initialRegion?.latitude).toBe(40.1);
+  });
+
   it('marks map ready and flushes queued requests', () => {
     const requestRun = jest.fn();
     const syncRun = jest.fn();

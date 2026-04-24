@@ -99,7 +99,7 @@
 - [x] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: marker/card sync стабилен при refresh/selection`. **Build 2026-04-24:** `DetailsMap.connected` подключён к `createMapService` + `useSyncExternalStore` (`isMapReady` из сервиса); `onMapReady` → `markMapReady` + `flushPostReadyRequests`; фокус камеры через `enqueuePostReadyRequest`; выбор маркера в stream-mode синхронизируется `dispatchPinEvent(SELECT_PIN)`; suite `screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx` green.
 - [x] **MAP-M7** — Миграция `RealtyMap` кластеризации (замена `react-native-map-clustering`). `deps: MAP-M2, MAP-M3` `tags: mobile|perf|tests` `DoD: кластерный сценарий parity-pass и fallback path работает`.
 - [x] **MAP-M8** — Интеграция `MarketingMapBlock` на общий adapter/service. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: ready/fit/marker сценарии проходят без screen-local map hacks`.
-- [ ] **MAP-M20** — Unified marker interaction fallback (`marker press` -> select, marker miss -> initial backend flow). `deps: MAP-M3, MAP-M13, MAP-M15` `tags: mobile-core|tests` `DoD: marker-miss стабильно переводит карту в initial flow + debug event`.
+- [x] **MAP-M20** — Unified marker interaction fallback (`marker press` -> select, marker miss -> initial backend flow). `deps: MAP-M3, MAP-M13, MAP-M15` `tags: mobile-core|tests` `DoD: marker-miss стабильно переводит карту в initial flow + debug event`.
 
 #### Phase 3 — Global UI kit extraction (anti-duplication)
 

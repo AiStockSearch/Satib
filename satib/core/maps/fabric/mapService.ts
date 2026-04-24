@@ -50,6 +50,16 @@ export type MapService = {
   dispatchMarkerCardEvent: (event: MapMarkerCardMachineEvent) => void;
   patchMarkerCardStack: (updater: (previous: MapMarkerCardStackVm) => MapMarkerCardStackVm) => void;
   setInitialRegionFromLocationKit: (params: BuildInitialRegionParams) => MapRegion;
+  handleMarkerInteraction: (params: {
+    pinId: string | null;
+    routeCoordinate?: MapGeoPoint | null;
+    cachedLocation?: Pick<CachedLocation, 'lat' | 'lng'> | null;
+    fallbackCenter: MapGeoPoint;
+    fallbackDelta?: {
+      latitudeDelta: number;
+      longitudeDelta: number;
+    };
+  }) => { mode: 'marker' } | { mode: 'fallback'; region: MapRegion };
   bootstrapMyPinInitialCoordinate: (params?: {
     locationCacheEntry?: Pick<CachedLocation, 'lat' | 'lng'> | null;
     seedCoordinate?: MapGeoPoint | null;
@@ -124,6 +134,28 @@ export function createMapService(params: CreateMapServiceParams = {}): MapServic
       };
       emit();
       return nextRegion;
+    },
+    handleMarkerInteraction(params) {
+      const pinId = params.pinId?.trim() ?? '';
+      const hasPin = pinId.length > 0 && state.sourcePins.some((pin) => pin.id === pinId);
+
+      if (hasPin) {
+        state = {
+          ...state,
+          ...reducePinControllerState(state, { type: 'SELECT_PIN', pinId }),
+        };
+        emit();
+        return { mode: 'marker' };
+      }
+
+      const region = this.setInitialRegionFromLocationKit({
+        routeCoordinate: params.routeCoordinate,
+        cachedLocation: params.cachedLocation,
+        fallbackCenter: params.fallbackCenter,
+        fallbackDelta: params.fallbackDelta,
+      });
+
+      return { mode: 'fallback', region };
     },
     bootstrapMyPinInitialCoordinate(bootstrapParams = {}) {
       const locationCacheEntryFromArgs = bootstrapParams.locationCacheEntry;

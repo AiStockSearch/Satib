@@ -4507,3 +4507,19 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/RealtyMap/__tests__/RealtyMap.screen.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx --runInBand --watchman=false`
   - Результат: **2/2 suites passed**, **12 tests passed**.
 - Следующий шаг `/build`: **MAP-M21** cleanup/deletion gate, затем MAP-M20/M10/M11/M12/M22 verification wave.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M20)
+
+- Закрыт **MAP-M20** (unified marker interaction fallback):
+  - `satib/core/maps/fabric/mapService.ts` расширен методом `handleMarkerInteraction(...)`:
+    - marker-hit path: детерминированно dispatch `SELECT_PIN`;
+    - marker-miss path: fallback на `setInitialRegionFromLocationKit(...)` с приоритетом route/cache/myPin/fallbackCenter.
+  - Это централизует поведение `marker press` vs `missing marker` на уровне `MapService` вместо ad-hoc screen обработки.
+- Тесты:
+  - `satib/core/maps/fabric/mapService.test.ts` добавлены кейсы:
+    - marker exists -> `mode: marker` + `selected/focused` sync;
+    - marker missing -> `mode: fallback` + корректный `initialRegion`.
+- Verification:
+  - `pnpm --dir satib exec jest core/maps/fabric/mapService.test.ts --runInBand --watchman=false`
+  - Результат: **1/1 suite passed**, **8 tests passed**.
+- Следующий шаг `/build`: **MAP-M21** cleanup/deletion gate, затем **MAP-M10/M11/M12/M22** verification wave.
