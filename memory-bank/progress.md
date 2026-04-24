@@ -4481,3 +4481,16 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx --runInBand --watchman=false`
   - Результат: **2/2 suites passed**, **16 tests passed**.
 - Следующий шаг `/build`: **MAP-M18** (`MapAddressEditorModal`), затем **MAP-M19**.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M18)
+
+- Закрыт **MAP-M18** (`MapAddressEditorModal` extraction):
+  - Добавлен глобальный organism-экспорт:
+    - `satib/components/Organisms/MapAddressEditorModal/MapAddressEditorModal.tsx`
+    - `satib/components/Organisms/MapAddressEditorModal/index.ts`
+  - `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx` переведён на использование `MapAddressEditorModal` и `MapAddressEditorModalFieldId` из shared слоя.
+  - Поведение сохранено полностью (modal session key, initial focus, submit/reset/error flow), без изменения контрактных `testID`.
+- Verification:
+  - `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.connected.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.validation.test.tsx screens/CreateListing/components/MapsSelectWizard/__tests__/AddressModal.order.test.ts --runInBand --watchman=false`
+  - Результат: **3/3 suites passed**, **13 tests passed**.
+- Следующий шаг `/build`: **MAP-M19** (`MapListingCardOverlay` extraction), затем **MAP-M21** cleanup gate.

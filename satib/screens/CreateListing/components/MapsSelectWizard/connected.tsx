@@ -1,14 +1,14 @@
 import { MapAddressPickerField } from '@/components/Molecules/MapAddressPickerField';
+import {
+  MapAddressEditorModal,
+  type MapAddressEditorModalFieldId,
+} from '@/components/Organisms/MapAddressEditorModal';
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 import { useTheme } from '@shopify/restyle';
 import { useCallback, useMemo, useState } from 'react';
 import { Keyboard, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  AddressModal,
-  type AddressModalFieldId
-} from './AddressModal';
 import { MapsSelectWizardMap } from './screen';
 import { createMapsSelectWizardStyles } from './styles';
 import type { MapsSelectWizardProps } from './types';
@@ -34,7 +34,7 @@ export function MapsSelectWizard({
   myLocationAccessibilityLabel,
 }: MapsSelectWizardProps) {
   const [addressModalOpen, setAddressModalOpen] = useState(false);
-  const [addressModalInitialFocus, setAddressModalInitialFocus] = useState<AddressModalFieldId | null>(null);
+  const [addressModalInitialFocus, setAddressModalInitialFocus] = useState<MapAddressEditorModalFieldId | null>(null);
   const [addressModalSession, setAddressModalSession] = useState(0);
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createMapsSelectWizardStyles(theme.colors), [theme.colors]);
@@ -45,7 +45,7 @@ export function MapsSelectWizard({
   );
 
   const openAddressModal = useCallback(
-    (initialFocus: AddressModalFieldId | null = null) => {
+    (initialFocus: MapAddressEditorModalFieldId | null = null) => {
       Keyboard.dismiss();
       onClearManualAddressMapSubmitError();
       setAddressModalInitialFocus(initialFocus);
@@ -92,7 +92,7 @@ export function MapsSelectWizard({
         />
       </View>
       {addressModalOpen ? (
-        <AddressModal
+        <MapAddressEditorModal
           key={addressModalSession}
           copy={copy}
           initialForm={addressForm}
