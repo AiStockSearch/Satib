@@ -4441,3 +4441,17 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib exec jest components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.test.tsx --runInBand --watchman=false`
   - Результат: **1/1 suite passed**, **2 tests passed**.
 - Следующий шаг `/build`: **MAP-M9** (marker UI migration в Atomic Design), затем MAP-M16/17/18/19.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M9)
+
+- Закрыт **MAP-M9** (marker UI migration в Atomic Design):
+  - Добавлены глобальные молекулы `satib/components/Molecules/RealtyMarker/RealtyMarker.tsx` и `satib/components/Molecules/RealtyMarker/RealtyMarkerBubble.tsx` + публичный `index.ts`.
+  - `satib/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas.tsx` и `satib/screens/DetailsMap/DetailsMap.connected.tsx` переведены на импорты из `@/components/Molecules/RealtyMarker`.
+  - Тест `satib/screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx` обновлён на новый shared import.
+  - Удалены screen-local marker компоненты:
+    - `satib/screens/RealtyMap/components/RealtyMarker/RealtyMarker.tsx`
+    - `satib/screens/RealtyMap/components/RealtyMarker/RealtyMarkerBubble.tsx`
+- Verification:
+  - `pnpm --dir satib exec jest screens/RealtyMap/components/__tests__/RealtyMarkerAndCluster.test.tsx screens/DetailsMap/__tests__/DetailsMap.connected.test.tsx --runInBand --watchman=false`
+  - Результат: **2/2 suites passed**, **11 tests passed**.
+- Следующий шаг `/build`: **MAP-M16** (extract `MapControlsKit`), затем **MAP-M17/M18/M19**.

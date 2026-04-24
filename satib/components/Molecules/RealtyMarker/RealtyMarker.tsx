@@ -1,10 +1,11 @@
 import React, { memo } from 'react';
+import { View } from 'react-native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { View } from 'react-native';
 
 import type { MapMarker } from '@/api/ads/ads.types';
 import { shouldShowFavoriteHeart } from '@/screens/RealtyMap/domain/markerFavoriteSemantics';
+
 import { RealtyMarkerBubble } from './RealtyMarkerBubble';
 
 type Props = {

@@ -103,7 +103,7 @@
 
 #### Phase 3 — Global UI kit extraction (anti-duplication)
 
-- [ ] **MAP-M9** — Marker UI migration в Atomic Design (`screens/*` -> `components/Molecules/*`). `deps: MAP-M4, MAP-M6, MAP-M7` `tags: mobile-ui|architecture|tests` `DoD: screen-local marker UI удалён, импорты только из shared components`.
+- [x] **MAP-M9** — Marker UI migration в Atomic Design (`screens/*` -> `components/Molecules/*`). `deps: MAP-M4, MAP-M6, MAP-M7` `tags: mobile-ui|architecture|tests` `DoD: screen-local marker UI удалён, импорты только из shared components`.
 - [ ] **MAP-M16** — Extract `MapControlsKit` из `RealtyMap.screen.tsx`. `deps: MAP-M7` `tags: mobile-ui|tests` `DoD: zoom/my-location/search controls вынесены в global organism`.
 - [ ] **MAP-M17** — Extract `MapAddressPickerField` из `MapsSelectWizard/connected.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: search/open-address блок переиспользуемый и без screen duplication`.
 - [ ] **MAP-M18** — Extract `MapAddressEditorModal` из `MapsSelectWizard/AddressModal.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: modal editor вынесен в global organism + подключен обратно`.

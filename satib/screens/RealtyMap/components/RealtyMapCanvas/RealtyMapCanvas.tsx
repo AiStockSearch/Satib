@@ -4,13 +4,12 @@ import { StyleSheet, View } from 'react-native';
 import MapView, { Marker, type Camera, type MapPressEvent, type Region } from 'react-native-maps';
 
 import type { MapMarker as RealtyMapMarkerItem } from '@/api/ads/ads.types';
+import { RealtyMarker, RealtyMarkerBubble } from '@/components/Molecules/RealtyMarker';
 import type { RealtyMapCoordinate, RealtyMapRegion } from '@/screens/RealtyMap/RealtyMap.types';
 import { uiLogInfo } from '@/core/logger';
 import { clusterListingPinsAdaptive } from '@/core/maps/fabric';
 
 import { buildRegionFromCoordinate, isGesturePressBlocked } from './RealtyMapCanvas.helpers';
-import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
-import { RealtyMarkerBubble } from '../RealtyMarker/RealtyMarkerBubble';
 
 function resolveClusterLabelFromMemberIds(memberIds: string[], markers: RealtyMapMarkerItem[]): string {
   let minPrice: number | null = null;

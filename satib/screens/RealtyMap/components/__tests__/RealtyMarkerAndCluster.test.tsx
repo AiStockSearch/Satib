@@ -3,10 +3,10 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import type { MapMarker } from '@/api/ads/ads.types';
+import { RealtyMarker } from '@/components/Molecules/RealtyMarker';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { RealtyMapCanvas } from '../RealtyMapCanvas/RealtyMapCanvas';
-import { RealtyMarker } from '../RealtyMarker/RealtyMarker';
 
 jest.mock('react-native-maps', () => {
   const React = require('react');

@@ -9,7 +9,7 @@ import { ListingImageGalleryModal } from '@/components/Organisms/ListingImageGal
 import {
   MAP_PRICE_BUBBLE_MARKER_ANCHOR,
 } from '@/components/Molecules/MapPriceBubbleMarker';
-import { RealtyMarkerBubble } from '@/screens/RealtyMap/components/RealtyMarker/RealtyMarkerBubble';
+import { RealtyMarkerBubble } from '@/components/Molecules/RealtyMarker';
 import type { AppStackParamList } from '@/navigation/types';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { colors as colorConstants } from '@/constants/Colors';
