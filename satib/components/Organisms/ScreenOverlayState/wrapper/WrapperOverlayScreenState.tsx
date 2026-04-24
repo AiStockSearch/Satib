@@ -68,7 +68,6 @@ function AnimatedOverlay({
   pointerEventsMode?: 'auto' | 'none';
 }) {
 
-  console.log('component', customStyles);
   return (
     <Animated.View
       entering={FadeIn.duration(320)}
@@ -103,7 +102,7 @@ export function WrapperOverlayScreenState({
     children
   );
 
-  if (mode === 'none') return <View style={customStyles}>{safeChildren}</View>;
+  if (mode === 'none') return <>{safeChildren}</>;
 
   if (mode === 'refreshing') {
     return <>
@@ -185,7 +184,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     flex: 1,
     width: Dimensions.get('window').width,
-    backgroundColor: 'red'
   },
   overlay: {
     zIndex: 1000,
