@@ -7,20 +7,6 @@ import type { RealtyMapCanvasProps } from '@/screens/RealtyMap/components/Realty
 
 import { RealtyMapScreen } from '../RealtyMap.screen';
 
-jest.mock('react-native-maps', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-
-  const MockMapView = React.forwardRef(({ children, ...props }: any, _ref) => (
-    <View {...props}>{children}</View>
-  ));
-
-  return {
-    __esModule: true,
-    default: MockMapView,
-  };
-});
-
 function createController(overrides?: Partial<RealtyMapController>): RealtyMapController {
   return {
     mapReady: false,

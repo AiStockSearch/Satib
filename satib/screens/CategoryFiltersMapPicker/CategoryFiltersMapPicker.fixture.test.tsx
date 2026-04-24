@@ -9,21 +9,6 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
 }));
 
-jest.mock('react-native-maps', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  const MockMap = React.forwardRef(({ children, ...props }: { children?: unknown }, _ref: unknown) => (
-    <View {...props}>{children}</View>
-  ));
-  const MockMarker = ({ children, ...props }: { children?: unknown }) => <View {...props}>{children}</View>;
-  return {
-    __esModule: true,
-    default: MockMap,
-    Marker: MockMarker,
-    PROVIDER_GOOGLE: 'google',
-  };
-});
-
 jest.mock('react-native-webview', () => {
   const React = require('react');
   const { View } = require('react-native');

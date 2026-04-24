@@ -8,20 +8,6 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { RealtyMapCanvas } from '../RealtyMapCanvas/RealtyMapCanvas';
 
-jest.mock('react-native-maps', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-
-  const MockMarker = ({ children }: any) => <View>{children}</View>;
-  const MockMapView = React.forwardRef(({ children, ...props }: any, _ref) => <View {...props}>{children}</View>);
-
-  return {
-    __esModule: true,
-    default: MockMapView,
-    Marker: MockMarker,
-  };
-});
-
 function renderWithLingui(ui: React.ReactElement) {
   return render(<LinguiProvider>{ui}</LinguiProvider>);
 }

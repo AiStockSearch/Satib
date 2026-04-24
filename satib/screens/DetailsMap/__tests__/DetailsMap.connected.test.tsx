@@ -22,26 +22,6 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-jest.mock('react-native-maps', () => {
-  const React = require('react');
-  const { View, Pressable } = require('react-native');
-  const MapView = React.forwardRef((props: { children?: React.ReactNode }, ref: React.Ref<unknown>) => {
-    React.useImperativeHandle(ref, () => ({
-      animateCamera: jest.fn(),
-    }));
-    return <View testID='map-view'>{props.children}</View>;
-  });
-  return {
-    __esModule: true,
-    default: MapView,
-    Marker: (props: { onPress?: () => void; children?: React.ReactNode }) => (
-      <Pressable testID='map-marker' onPress={props.onPress}>
-        {props.children}
-      </Pressable>
-    ),
-  };
-});
-
 jest.mock('@/hooks/useBottomTabsVisibility', () => ({
   useBottomTabsVisibility: () => ({ hideBottomTabs: jest.fn(), showBottomTabs: jest.fn() }),
 }));

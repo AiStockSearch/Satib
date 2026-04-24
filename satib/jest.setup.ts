@@ -35,13 +35,13 @@ globalThis.TextDecoder = globalThis.TextDecoder ?? (TextDecoder as any);
 
 // StatusBar (через Modal) ожидает пару setImmediate/clearImmediate; в части Jest-окружений их нет.
 const g = globalThis as typeof globalThis & {
-  setImmediate?: (cb: () => void) => number;
-  clearImmediate?: (id: number) => void;
+  setImmediate?: typeof setImmediate;
+  clearImmediate?: typeof clearImmediate;
 };
 if (typeof g.clearImmediate !== 'function') {
   const handles = new Map<number, ReturnType<typeof setTimeout>>();
   let nextId = 1;
-  g.setImmediate = (cb: () => void) => {
+  g.setImmediate = ((cb: () => void) => {
     const id = nextId++;
     handles.set(
       id,
@@ -51,12 +51,12 @@ if (typeof g.clearImmediate !== 'function') {
       }, 0),
     );
     return id;
-  };
-  g.clearImmediate = (id: number) => {
+  }) as typeof setImmediate;
+  g.clearImmediate = ((id: number) => {
     const t = handles.get(id);
     if (t !== undefined) clearTimeout(t);
     handles.delete(id);
-  };
+  }) as typeof clearImmediate;
 }
 
 // Prevent react-native-worklets native init in Jest.
@@ -200,20 +200,68 @@ jest.mock('react-native-maps', () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const React = require('react');
   // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { View } = require('react-native');
+  const { Pressable, View } = require('react-native');
+
   const MockMap = React.forwardRef(
-    ({ children, ...props }: { children?: unknown }, _ref: unknown) =>
-      React.createElement(View, props, children),
+    ({ children, ...props }: { children?: unknown }, ref: unknown) => {
+      React.useImperativeHandle(ref, () => ({
+        animateCamera: jest.fn(),
+        animateToRegion: jest.fn(),
+        fitToCoordinates: jest.fn(),
+        getCamera: jest.fn(async () => null),
+      }));
+      return React.createElement(View, props, children);
+    },
   );
-  const MockMarker = ({ children, ...props }: { children?: unknown }) =>
-    React.createElement(View, props, children);
+
+  const MockMarker = ({ children, ...props }: { children?: unknown }) => {
+    const markerProps = {
+      ...props,
+      testID: props.testID ?? 'map-marker',
+    };
+    return React.createElement(Pressable, markerProps, children);
+  };
+
   return {
     __esModule: true,
     default: MockMap,
     Marker: MockMarker,
     PROVIDER_GOOGLE: 'google',
   };
-});
+}, { virtual: true });
+
+jest.mock('react-native-yamap-plus', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const React = require('react');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { Pressable, View } = require('react-native');
+
+  const YaMap = React.forwardRef(
+    ({ children, ...props }: { children?: unknown }, ref: unknown) => {
+      React.useImperativeHandle(ref, () => ({
+        fitAllMarkers: jest.fn(),
+        setCenter: jest.fn(),
+        setZoom: jest.fn(),
+      }));
+      return React.createElement(View, props, children);
+    },
+  );
+
+  const Marker = ({ children, ...props }: { children?: unknown }) => {
+    const markerProps = {
+      ...props,
+      testID: props.testID ?? 'yamap-marker',
+    };
+    return React.createElement(Pressable, markerProps, children);
+  };
+
+  return {
+    __esModule: true,
+    YaMap,
+    Marker,
+    default: YaMap,
+  };
+}, { virtual: true });
 
 jest.mock('@react-native-community/netinfo', () => ({
   __esModule: true,
