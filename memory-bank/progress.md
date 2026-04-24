@@ -4332,3 +4332,65 @@ Moving into requirements gathering phase.
 - **Dev:** при необходимости ручной проверки включить `EXPO_PUBLIC_ENABLE_GEO_BACKEND_IN_DEV=1`.
 - **Jest / CI:** для сценариев с реальным fetch-mock backend — `EXPO_PUBLIC_ENABLE_GEO_BACKEND_IN_TEST=1`.
 - **Дашборды / алерты:** считать rate по `geo.reverse.http_error`, `geo.suggest.http_error`, `geo.provider.fallback`, `geo.suggest.short_query`; коррелировать с `locationKit.reverse.*` / `createListing.step1.*`.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, Phase 1 slice)
+
+- Выполнен foundation slice по microtasks `MAP-M1`, `MAP-M13`, `MAP-M14`:
+  - `core/location-kit/types.ts` + `core/location-kit/index.ts`: введён канонический `GeoPoint` (`lat/lng`).
+  - `core/maps/fabric/types.ts`: engine-kind расширен до `react-native-maps | react-native-yamap-plus`, добавлены `MapGeoPoint`/`MapRegion`.
+  - `core/maps/fabric/createMapEngineAdapter.ts`: capabilities зависят от engine-kind, `resolveMapEngineKind` переключён на `react-native-yamap-plus`, RNM-типы отвязаны от прямого импорта `react-native-maps` (локальный `MapViewLike` контракт).
+  - `core/maps/fabric/region.ts`: `buildInitialRegionFromLocationKit` с приоритетом `route -> cache -> myPin -> fallback`, плюс converters `toMapLatLng`/`toGeoPoint`.
+  - `core/maps/fabric/onMapReadyPipeline.ts`: queue/mark/flush/sync pipeline с one-shot viewport sync.
+- Добавлены unit suites:
+  - `core/maps/fabric/mapEngineAdapter.test.ts`
+  - `core/maps/fabric/region.test.ts`
+  - `core/maps/fabric/onMapReadyPipeline.test.ts`
+- Verification:
+  - Запуск: `pnpm test -- --runInBand core/maps/fabric/mapEngineAdapter.test.ts core/maps/fabric/region.test.ts core/maps/fabric/onMapReadyPipeline.test.ts`
+  - Статус: **blocked** (pre-existing jest env issue — `Cannot find module 'react-native-maps' from 'jest.setup.ts'`).
+  - Дополнительно: `ReadLints` по изменённым файлам — ошибок нет.
+- Следующий шаг `/build`:
+  - закрыть `MAP-M2` + `MAP-M3` (yamap adapter bridge + centralized `MapService`);
+  - продолжить `MAP-M15`/`MAP-M20` после внедрения service layer;
+  - отдельно устранить test blocker `react-native-maps` в jest env, чтобы открыть verification gate.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, Phase 1 continuation)
+
+- Закрыты microtasks:
+  - `MAP-M2`: `core/maps/fabric/createMapEngineAdapter.ts` расширен YaMap bridge (`getYamapMap`) и runtime routing camera/bounds (`setCenter`, `fitBounds`, `zoomBy`, `getBounds`) по `engine kind`.
+  - `MAP-M3`: введён `core/maps/fabric/mapService.ts` как centralized store/facade (`getState/subscribe`, pin reducer events, `initialRegion`, `myPinInitialCoordinate`, `isMapReady`, post-ready queue hooks).
+- Экспорты обновлены в `core/maps/fabric/index.ts`.
+- Test env blocker снят:
+  - `jest.setup.ts`: mock `react-native-maps` переведён на virtual module (`{ virtual: true }`), чтобы suite не падали без установленного RNM пакета.
+- Verification (targeted):
+  - `pnpm test -- --runInBand core/maps/fabric/mapEngineAdapter.test.ts core/maps/fabric/mapService.test.ts core/maps/fabric/region.test.ts core/maps/fabric/onMapReadyPipeline.test.ts`
+  - Результат: **4/4 suites passed**, **13 tests passed**.
+- Краткий статус фазы:
+  - Foundation contract layer (`MAP-M1`, `MAP-M2`, `MAP-M3`, `MAP-M13`, `MAP-M14`) в рабочем состоянии.
+  - Следующий шаг: `MAP-M15` (bootstrap `myPinInitialCoordinate`) и переход к screen migration (`MAP-M4`/`MAP-M5`).
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M15)
+
+- Закрыт `MAP-M15`:
+  - `core/maps/fabric/mapService.ts`: `bootstrapMyPinInitialCoordinate` теперь использует `core/location-kit` history cache (`locationHistoryCacheStore`) через `readLocationCache` abstraction;
+  - добавлен deterministic policy:
+    - приоритет `locationCacheEntry` (explicit) -> cache by `seedCoordinate` -> `fallback` -> `null`.
+- Test coverage:
+  - `core/maps/fabric/mapService.test.ts`: добавлены кейсы cache hit/miss для bootstrap my-pin.
+- Verification:
+  - `pnpm test -- --runInBand core/maps/fabric/mapService.test.ts core/maps/fabric/mapEngineAdapter.test.ts core/maps/fabric/region.test.ts core/maps/fabric/onMapReadyPipeline.test.ts`
+  - Результат: **4/4 suites passed**, **15 tests passed**.
+- Следующий шаг `/build`:
+  - начать Phase 2 (`MAP-M4` CategoryFiltersMapPicker integration на `MapService`) и частично `MAP-M5` для CreateListing map shell branch cleanup.
+
+## Build Update (2026-04-24, maps-yamap-plus-migration-unified-map-service-2026-04-24, MAP-M4)
+
+- Закрыт **MAP-M4** (экранный слой на `MapService`):
+  - `satib/core/maps/fabric/mapService.ts`: добавлены `dispatchMarkerCardEvent` и `patchMarkerCardStack` для стека карточек маркеров рядом с pin reducer.
+  - `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`: локальный `useReducer` pin controller + `useState` marker stack заменены на один экземпляр `createMapService()` + `useSyncExternalStore`; все вызовы идут через `dispatchPinEvent` / `patchMarkerCardStack` / `dispatchMarkerCardEvent`.
+- Тесты:
+  - `core/maps/fabric/mapService.test.ts`: кейс для marker card API.
+- Verification:
+  - `pnpm test -- --runInBand core/maps/fabric/mapService.test.ts screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx`
+  - Результат: **2/2 suites passed**, **20 tests passed**.
+- Следующий шаг `/build`: **MAP-M5** (CreateListing / MapShell), затем MAP-M6–M8 по RFC.

@@ -3,7 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import * as Location from 'expo-location';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, Platform } from 'react-native';
 import type {
   CategoryFiltersMapPickerRouteParams,
@@ -21,13 +21,12 @@ import {
   buildMarkerCardStackVm,
   centerOfBounds,
   createInitialMarkerCardStackVm,
-  createInitialPinControllerState,
+  createMapService,
   getClusteredVisiblePins,
   isCoordinateInBounds,
   resolveMapTopBarInputValue,
   normalizeMapSearchQuery,
   reduceMarkerCardStackVm,
-  reducePinControllerState,
   resolveDeterministicGeocodeCandidate,
   type MapGeocodePort,
   type MapLatLng,
@@ -35,6 +34,7 @@ import {
   type MapPinFlowMode,
   type MapPinSearchStage,
   type PinNearestLimit,
+  type MapService,
   shouldSkipMapTopBarSubmit,
 } from '@/core/maps/fabric';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
@@ -152,12 +152,13 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const lastTopBarSubmitRef = useRef<{ stage: MapPinSearchStage; normalizedQuery: string } | null>(null);
   const [resolvedCityBounds, setResolvedCityBounds] = useState<MapLatLngBounds | null>(null);
   const [mapModeModalVisible, setMapModeModalVisible] = useState(false);
-  const [markerCardStack, setMarkerCardStack] = useState(() => createInitialMarkerCardStackVm());
-  const [pinControllerState, dispatchPinController] = React.useReducer(
-    reducePinControllerState,
-    undefined,
-    () => createInitialPinControllerState([])
-  );
+  const mapServiceRef = useRef<MapService | null>(null);
+  if (!mapServiceRef.current) {
+    mapServiceRef.current = createMapService();
+  }
+  const mapService = mapServiceRef.current;
+  const mapFabricState = useSyncExternalStore(mapService.subscribe, mapService.getState, mapService.getState);
+  const { markerCardStack } = mapFabricState;
 
   useFocusEffect(
     useCallback(() => {
@@ -251,10 +252,10 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     boundsDebounceRef.current = setTimeout(() => {
       setCommittedBounds(bounds);
       setLastViewportCenter(centerOfBounds(bounds));
-      dispatchPinController({ type: 'SET_VIEWPORT', bounds });
+      mapService.dispatchPinEvent({ type: 'SET_VIEWPORT', bounds });
       boundsDebounceRef.current = null;
     }, VIEWPORT_DEBOUNCE_MS);
-  }, []);
+  }, [mapService]);
 
   const listingsAfterLocation = useMemo(
     () => filterListingsByLocation(selectedCity, selectedDistrict, MAP_PICKER_LISTINGS),
@@ -300,7 +301,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   );
 
   useEffect(() => {
-    setMarkerCardStack((previous) => {
+    mapService.patchMarkerCardStack((previous) => {
       if (!previous.markerId) {
         return previous;
       }
@@ -328,11 +329,11 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         previous,
       });
     });
-  }, [exploreListingById, recommendationPinDataset.byPinId]);
+  }, [exploreListingById, recommendationPinDataset.byPinId, mapService]);
 
   useEffect(() => {
-    dispatchPinController({ type: 'SET_SOURCE_PINS', pins: recommendationPinDataset.pins });
-  }, [recommendationPinDataset.pins]);
+    mapService.dispatchPinEvent({ type: 'SET_SOURCE_PINS', pins: recommendationPinDataset.pins });
+  }, [recommendationPinDataset.pins, mapService]);
 
   useEffect(() => {
     if (!__DEV__) {
@@ -351,7 +352,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     });
   }, [recommendationPinDataset.dropped]);
 
-  const listingPins = useMemo(() => getClusteredVisiblePins(pinControllerState), [pinControllerState]);
+  const listingPins = useMemo(() => getClusteredVisiblePins(mapFabricState), [mapFabricState]);
 
   const exploreTitle = useMemo(() => {
     const n = exploreListingsDisplay.length;
@@ -524,7 +525,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         setLng(cityFlow.coordinate.longitude.toFixed(6));
         setAddress(cityFlow.addressLabel);
         bumpMarkerCamera(cityFlow.coordinate.latitude, cityFlow.coordinate.longitude);
-        dispatchPinController({
+        mapService.dispatchPinEvent({
           type: 'SEARCH_BY_COORDINATE',
           latitude: cityFlow.coordinate.latitude,
           longitude: cityFlow.coordinate.longitude,
@@ -557,7 +558,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       setLng(addressFlow.coordinate.longitude.toFixed(6));
       setAddress(addressFlow.addressLabel);
       bumpMarkerCamera(addressFlow.coordinate.latitude, addressFlow.coordinate.longitude);
-      dispatchPinController({
+      mapService.dispatchPinEvent({
         type: 'SEARCH_BY_COORDINATE',
         latitude: addressFlow.coordinate.latitude,
         longitude: addressFlow.coordinate.longitude,
@@ -570,6 +571,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       mapSearchStage,
       resolvedCityBounds,
       selectedCity,
+      mapService,
     ]
   );
 
@@ -599,7 +601,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     );
     setZoomAnchor(flow.coordinate);
     setLastMyLocation(flow.coordinate);
-    dispatchPinController({
+    mapService.dispatchPinEvent({
       type: 'SEARCH_BY_COORDINATE',
       latitude: flow.coordinate.latitude,
       longitude: flow.coordinate.longitude,
@@ -619,7 +621,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       lat: flow.coordinate.latitude,
       lng: flow.coordinate.longitude,
     });
-  }, [geocodePort, i18n, mapTopBarMode]);
+  }, [geocodePort, i18n, mapTopBarMode, mapService]);
 
   const onChangeNearestLimit = useCallback(
     (limit: PinNearestLimit) => {
@@ -628,27 +630,27 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       if (!origin) {
         return;
       }
-      dispatchPinController({
+      mapService.dispatchPinEvent({
         type: 'AUTOFOCUS_NEAREST',
         origin,
         limit,
       });
     },
-    [lastMyLocation, lastViewportCenter]
+    [lastMyLocation, lastViewportCenter, mapService]
   );
 
   const onFocusNextPin = useCallback(() => {
-    dispatchPinController({ type: 'FOCUS_NEXT' });
-  }, []);
+    mapService.dispatchPinEvent({ type: 'FOCUS_NEXT' });
+  }, [mapService]);
 
   const onFocusPrevPin = useCallback(() => {
-    dispatchPinController({ type: 'FOCUS_PREV' });
-  }, []);
+    mapService.dispatchPinEvent({ type: 'FOCUS_PREV' });
+  }, [mapService]);
 
   const onSelectListingPin = useCallback(
     (pinId: string) => {
-      dispatchPinController({ type: 'SELECT_PIN', pinId });
-      setMarkerCardStack((previous) => {
+      mapService.dispatchPinEvent({ type: 'SELECT_PIN', pinId });
+      mapService.patchMarkerCardStack((previous) => {
         const itemIds = resolveListingIdsForPinId(pinId, recommendationPinDataset.byPinId);
         const sourceItems = itemIds
           .map((id) => exploreListingById.get(id))
@@ -672,12 +674,12 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         return reduceMarkerCardStackVm(stackWithItems, { type: 'MARKER_PRESSED', markerId: pinId });
       });
     },
-    [exploreListingById, recommendationPinDataset.byPinId]
+    [exploreListingById, recommendationPinDataset.byPinId, mapService]
   );
 
   const onMarkerCardIndexChange = useCallback((index: number) => {
-    setMarkerCardStack((previous) => reduceMarkerCardStackVm(previous, { type: 'CARD_INDEX_CHANGED', index }));
-  }, []);
+    mapService.dispatchMarkerCardEvent({ type: 'CARD_INDEX_CHANGED', index });
+  }, [mapService]);
 
   const onTopBarSubmitQuery = useCallback(async () => {
     if (mapTopBarMode !== 'search-by-address') {
@@ -717,15 +719,15 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
           setAddress(flow.addressLabel);
         });
         bumpMarkerCamera(la, ln);
-        dispatchPinController({
+        mapService.dispatchPinEvent({
           type: 'SEARCH_BY_COORDINATE',
           latitude: la,
           longitude: ln,
         });
-        setMarkerCardStack((previous) => reduceMarkerCardStackVm(previous, { type: 'MAP_PRESSED' }));
+        mapService.dispatchMarkerCardEvent({ type: 'MAP_PRESSED' });
       }
     },
-    [bumpMarkerCamera, geocodePort]
+    [bumpMarkerCamera, geocodePort, mapService]
   );
 
   const onChangeLat = useCallback((v: string) => setLat(v), []);
@@ -811,7 +813,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       exploreListings={exploreListingsDisplay}
       exploreSearchQuery={exploreSearchQuery}
       onChangeExploreSearchQuery={setExploreSearchQuery}
-      focusedListingPinId={pinControllerState.focusedPinId}
+      focusedListingPinId={mapFabricState.focusedPinId}
       onFocusNextPin={onFocusNextPin}
       onFocusPrevPin={onFocusPrevPin}
       onSelectListingPin={onSelectListingPin}

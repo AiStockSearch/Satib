@@ -79,30 +79,48 @@
   - Rollout strategy: **screen-level feature flags** для staged rollout и rollback.
 - [ ] Next command: **`/microtasks`** — разложить RFC execution plan (M1-M22) в атомарные build-микротаски с deps и owner.
 
-### Microtasks draft (from `/sync_rfc`, 2026-04-24)
+### Microtasks — `maps-yamap-plus-migration-unified-map-service-2026-04-24`
 
-- [ ] **MAP-M1** — Engine contract v2 (`MapEngineKind` + `MapEngineAdapter` capabilities). `scope: shared|contracts|tests`
-- [ ] **MAP-M2** — `Yamap` adapter bridge в `core/maps/fabric`. `deps: MAP-M1` `scope: shared|mobile|tests`
-- [ ] **MAP-M3** — Centralized `MapService` (store + facade API). `deps: MAP-M1` `scope: shared|mobile|tests`
-- [ ] **MAP-M4** — Интеграция `CategoryFiltersMapPicker` на `MapService`. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
-- [ ] **MAP-M5** — Интеграция `CreateListing/MapShell`, removal dual-engine branch. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
-- [ ] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
-- [ ] **MAP-M7** — `RealtyMap` cluster migration (`react-native-map-clustering` replacement). `deps: MAP-M2, MAP-M3` `scope: mobile|perf|tests`
-- [ ] **MAP-M8** — Интеграция `MarketingMapBlock` через adapter/service helpers. `deps: MAP-M2, MAP-M3` `scope: mobile|tests`
-- [ ] **MAP-M9** — Marker UI migration: `MapPickerPickPointMarker` + `RealtyMarker` из `satib/screens/*` в `satib/components/Molecules/*` (Atomic Design alignment). `deps: MAP-M4..MAP-M8` `scope: mobile-ui|architecture|tests`
-- [ ] **MAP-M10** — Map debug logging helper (`map.debug.*`) + instrumentation across integrated screens. `deps: MAP-M4..MAP-M8` `scope: mobile|observability|tests`
-- [ ] **MAP-M11** — Unified jest harness for `yamap-plus`, remove RNM-only mocks from critical suites. `deps: MAP-M2, MAP-M4..MAP-M10` `scope: tests|dx`
-- [ ] **MAP-M12** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M4..MAP-M11` `scope: mobile|qa|observability`
-- [ ] **MAP-M13** — Unified initial region builder (`buildInitialRegionFromLocationKit`) + shared `GeoPoint` adapters. `deps: MAP-M1..MAP-M3` `scope: shared|mobile-core|tests`
-- [ ] **MAP-M14** — `onMapReady` request pipeline (mark/queue/flush/sync) и отказ от focus-first запросов. `deps: MAP-M3, MAP-M13` `scope: mobile-core|observability|tests`
-- [ ] **MAP-M15** — Bootstrap `myPinInitialCoordinate` через `satib/core/location-kit` cache/history + fallback policy. `deps: MAP-M3, MAP-M13` `scope: mobile|location-kit|tests`
-- [ ] **MAP-M16** — Extract `MapControlsKit` from `RealtyMap.screen.tsx` (`onZoomIn`, `onZoomOut`, `onMyLocation`, `onOpenAddressSearch`) в global organism. `deps: MAP-M7` `scope: mobile-ui|tests`
-- [ ] **MAP-M17** — Extract `MapAddressPickerField` from `MapsSelectWizard/connected.tsx` search/open-address block. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
-- [ ] **MAP-M18** — Extract `MapAddressEditorModal` from `MapsSelectWizard/AddressModal.tsx` в global organism + reuse contract. `deps: MAP-M5, MAP-M13` `scope: mobile-ui|tests`
-- [ ] **MAP-M19** — Extract `MapListingCardOverlay` from `RealtyMap.screen.tsx` selected point card block. `deps: MAP-M6, MAP-M16` `scope: mobile-ui|tests`
-- [ ] **MAP-M20** — Implement unified marker interaction fallback (marker hit -> select, marker miss -> initial backend flow via location-kit). `deps: MAP-M3, MAP-M13, MAP-M15` `scope: mobile-core|tests`
-- [ ] **MAP-M21** — Legacy cleanup and deletion-gates: remove extracted screen-local map UI blocks after migration wiring. `deps: MAP-M16..MAP-M20` `scope: mobile-ui|cleanup|tests`
-- [ ] **MAP-M22** — Verification gate: run target tests + smoke checklist and store evidence before close. `deps: MAP-M21` `scope: qa|mobile|tests`
+**Канон:** `memory-bank/rfc/rfc-maps-yamap-plus-migration-unified-map-service-2026-04-24.md` § `Execution Plan (Microtasks)` (`M1..M22`).
+
+#### Phase 1 — Core contracts and engine foundation
+
+- [x] **MAP-M1** — Engine contract v2 (`MapEngineKind`, `MapEngineAdapter`, capability flags). `deps: —` `tags: shared|contracts|tests` `DoD: compile-safe adapter contract + capability tests green`. **Build 2026-04-24:** `MapEngineKind` расширен (`react-native-maps | react-native-yamap-plus`), adapter capabilities зависят от engine-kind, добавлен unit suite `core/maps/fabric/mapEngineAdapter.test.ts` (заблокирован общим jest env: `react-native-maps` module-mock resolution в `jest.setup.ts`).
+- [x] **MAP-M2** — Реализовать `yamap-plus` adapter bridge в `core/maps/fabric`. `deps: MAP-M1` `tags: shared|mobile|tests` `DoD: camera/bounds ops работают через новый adapter и покрыты unit tests`. **Build 2026-04-24:** `createMapEngineAdapter` расширен `getYamapMap` bridge (`setCenter/fitAllMarkers/getVisibleRegion`) + capability routing по `kind`; coverage: `core/maps/fabric/mapEngineAdapter.test.ts` (RNM+YaMap paths).
+- [x] **MAP-M3** — Ввести centralized `MapService` (store + facade API + state shape). `deps: MAP-M1` `tags: shared|mobile|tests` `DoD: единый service API используется без прямых RNM imperative helpers`. **Build 2026-04-24:** добавлен `core/maps/fabric/mapService.ts` (`getState/subscribe`, pin reducer dispatch, initialRegion/myPin state, onMapReady queue facade); coverage: `core/maps/fabric/mapService.test.ts`.
+- [x] **MAP-M13** — Unified initial-region builder + shared `GeoPoint` adapters (`buildInitialRegionFromLocationKit`). `deps: MAP-M1, MAP-M3` `tags: shared|mobile-core|tests` `DoD: initial region формируется по приоритетам route->cache->myPin->fallback`. **Build 2026-04-24:** добавлены `GeoPoint` (`core/location-kit/types.ts`), helper `core/maps/fabric/region.ts` (`route -> cache -> myPin -> fallback`), converters `toMapLatLng/toGeoPoint`, unit tests `core/maps/fabric/region.test.ts` (runtime green локально не подтверждён из-за глобального jest blocker).
+- [x] **MAP-M14** — `onMapReady` pipeline (`mark/queue/flush/sync`) вместо focus-first semantics. `deps: MAP-M3, MAP-M13` `tags: mobile-core|observability|tests` `DoD: post-ready actions flush один раз без дублирования`. **Build 2026-04-24:** добавлен `core/maps/fabric/onMapReadyPipeline.ts` с `enqueue/mark/flush/sync` и id-dedup queue; unit tests `core/maps/fabric/onMapReadyPipeline.test.ts` (green).
+- [x] **MAP-M15** — Bootstrap `myPinInitialCoordinate` через `core/location-kit` cache/history. `deps: MAP-M3, MAP-M13` `tags: mobile|location-kit|tests` `DoD: my-pin инициализируется детерминированно с fallback`. **Build 2026-04-24:** `MapService.bootstrapMyPinInitialCoordinate` расширен до location-kit cache lookup (`locationHistoryCacheStore` через `readLocationCache`) по seed coordinate + fallback policy; coverage: `core/maps/fabric/mapService.test.ts` (cache hit/miss paths).
+
+#### Phase 2 — Screen migration to service/API
+
+- [x] **MAP-M4** — Интеграция `CategoryFiltersMapPicker` на `MapService`. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: picker flow работает через service API + интеграционные тесты`.
+- [ ] **MAP-M5** — Интеграция `CreateListing/MapShell`, удалить dual-engine branch. `deps: MAP-M2, MAP-M3, MAP-M13` `tags: mobile|tests` `DoD: create-listing map flow работает без legacy `osm|rnm` ветки`.
+- [ ] **MAP-M6** — Интеграция `DetailsMap` marker/card/focus flow. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: marker/card sync стабилен при refresh/selection`.
+- [ ] **MAP-M7** — Миграция `RealtyMap` кластеризации (замена `react-native-map-clustering`). `deps: MAP-M2, MAP-M3` `tags: mobile|perf|tests` `DoD: кластерный сценарий parity-pass и fallback path работает`.
+- [ ] **MAP-M8** — Интеграция `MarketingMapBlock` на общий adapter/service. `deps: MAP-M2, MAP-M3` `tags: mobile|tests` `DoD: ready/fit/marker сценарии проходят без screen-local map hacks`.
+- [ ] **MAP-M20** — Unified marker interaction fallback (`marker press` -> select, marker miss -> initial backend flow). `deps: MAP-M3, MAP-M13, MAP-M15` `tags: mobile-core|tests` `DoD: marker-miss стабильно переводит карту в initial flow + debug event`.
+
+#### Phase 3 — Global UI kit extraction (anti-duplication)
+
+- [ ] **MAP-M9** — Marker UI migration в Atomic Design (`screens/*` -> `components/Molecules/*`). `deps: MAP-M4, MAP-M6, MAP-M7` `tags: mobile-ui|architecture|tests` `DoD: screen-local marker UI удалён, импорты только из shared components`.
+- [ ] **MAP-M16** — Extract `MapControlsKit` из `RealtyMap.screen.tsx`. `deps: MAP-M7` `tags: mobile-ui|tests` `DoD: zoom/my-location/search controls вынесены в global organism`.
+- [ ] **MAP-M17** — Extract `MapAddressPickerField` из `MapsSelectWizard/connected.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: search/open-address блок переиспользуемый и без screen duplication`.
+- [ ] **MAP-M18** — Extract `MapAddressEditorModal` из `MapsSelectWizard/AddressModal.tsx`. `deps: MAP-M5, MAP-M13` `tags: mobile-ui|tests` `DoD: modal editor вынесен в global organism + подключен обратно`.
+- [ ] **MAP-M19** — Extract `MapListingCardOverlay` из `RealtyMap.screen.tsx` selected-card блока. `deps: MAP-M6, MAP-M16` `tags: mobile-ui|tests` `DoD: listing card overlay reusable и отвязан от screen-local layout`.
+- [ ] **MAP-M21** — Cleanup/deletion gate: удалить legacy screen-local UI blocks. `deps: MAP-M9, MAP-M16, MAP-M17, MAP-M18, MAP-M19, MAP-M20` `tags: mobile-ui|cleanup|tests` `DoD: deletion list удалён, дубли не остались`.
+
+#### Phase 4 — Logging, tests, verification gate
+
+- [ ] **MAP-M10** — Ввести map debug logging helper + instrumentation (`map.debug.*`). `deps: MAP-M4, MAP-M5, MAP-M6, MAP-M7, MAP-M8` `tags: mobile|observability|tests` `DoD: controls/address/marker/ready/fallback события логируются единообразно`.
+- [ ] **MAP-M11** — Unified jest harness (`yamap-plus`) и удаление RNM-only mocks из target suites. `deps: MAP-M2, MAP-M4, MAP-M5, MAP-M6, MAP-M7, MAP-M8, MAP-M10` `tags: tests|dx` `DoD: map suites не зависят от RNM mocks`.
+- [ ] **MAP-M12** — i18n/telemetry cleanup + regression matrix pass (iOS/Android). `deps: MAP-M10, MAP-M11` `tags: mobile|qa|observability` `DoD: copy/events выровнены, regression checklist без блокеров`.
+- [ ] **MAP-M22** — Verification gate: run target tests + smoke, приложить evidence. `deps: MAP-M21, MAP-M11, MAP-M12` `tags: qa|mobile|tests` `DoD: обязательные команды тестов зелёные + smoke протокол заполнен`.
+
+### Backlog `[discovered-by: microtasks 2026-04-25]`
+
+- [ ] **Native clustering benchmark gate (post-wave)** — после стабилизации JS precluster провести профилирование и сравнение с native clustering в `yamap-plus`, зафиксировать выбор в ADR update. `priority: medium` `scope: perf|architecture|tests` `[discovered-by: microtasks]`
+- [ ] **Deletion-gate automation** — добавить скрипт/проверку, валидирующую отсутствие legacy map UI blocks в `satib/screens/*` после MAP-M21. `priority: low` `scope: infra|dx|tests` `[discovered-by: microtasks]`
 
 ### Backlog `[discovered-by: step2_scan 2026-04-24]`
 
